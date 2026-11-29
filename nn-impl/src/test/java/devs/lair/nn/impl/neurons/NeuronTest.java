@@ -1,5 +1,7 @@
 package devs.lair.nn.impl.neurons;
 
+import devs.lair.nn.impl.model.neurons.HistoricNeuron;
+import devs.lair.nn.impl.model.neurons.TransparentNeuron;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

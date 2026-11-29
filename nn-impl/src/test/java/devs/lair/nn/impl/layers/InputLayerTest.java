@@ -1,5 +1,6 @@
 package devs.lair.nn.impl.layers;
 
+import devs.lair.nn.impl.model.layers.InputLayer;
 import devs.lair.nn.intefaces.enums.NeuronType;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

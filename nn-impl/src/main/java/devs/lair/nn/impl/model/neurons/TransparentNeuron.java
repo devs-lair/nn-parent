@@ -1,4 +1,4 @@
-package devs.lair.nn.impl.neurons;
+package devs.lair.nn.impl.model.neurons;
 
 import devs.lair.nn.intefaces.enums.NeuronType;
 import devs.lair.nn.intefaces.model.LayerModel;

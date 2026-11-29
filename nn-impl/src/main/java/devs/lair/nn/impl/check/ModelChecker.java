@@ -1,10 +1,10 @@
 package devs.lair.nn.impl.check;
 
-import devs.lair.nn.impl.layers.checks.LayerEmptyCheck;
-import devs.lair.nn.impl.models.checks.NetworkEmptyCheck;
-import devs.lair.nn.impl.models.checks.NetworkHasOutputLayerCheck;
-import devs.lair.nn.impl.neurons.checks.HolderActivationFunctionSetCheck;
-import devs.lair.nn.impl.neurons.checks.HolderWeightInitSetCheck;
+import devs.lair.nn.impl.model.layers.checks.LayerEmptyCheck;
+import devs.lair.nn.impl.model.network.checks.NetworkEmptyCheck;
+import devs.lair.nn.impl.model.network.checks.NetworkHasOutputLayerCheck;
+import devs.lair.nn.impl.model.neurons.checks.HolderActivationFunctionSetCheck;
+import devs.lair.nn.impl.model.neurons.checks.HolderWeightInitSetCheck;
 import devs.lair.nn.intefaces.item.ChildOf;
 import devs.lair.nn.intefaces.item.ModelItem;
 import devs.lair.nn.intefaces.item.ParentFor;

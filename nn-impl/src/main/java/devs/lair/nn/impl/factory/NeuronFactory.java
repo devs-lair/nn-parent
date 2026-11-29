@@ -1,8 +1,8 @@
 package devs.lair.nn.impl.factory;
 
-import devs.lair.nn.impl.neurons.BasicNeuron;
-import devs.lair.nn.impl.neurons.HistoricNeuron;
-import devs.lair.nn.impl.neurons.TransparentNeuron;
+import devs.lair.nn.impl.model.neurons.BasicNeuron;
+import devs.lair.nn.impl.model.neurons.HistoricNeuron;
+import devs.lair.nn.impl.model.neurons.TransparentNeuron;
 import devs.lair.nn.intefaces.enums.NeuronType;
 import devs.lair.nn.intefaces.model.NeuronModel;
 import org.jetbrains.annotations.NotNull;

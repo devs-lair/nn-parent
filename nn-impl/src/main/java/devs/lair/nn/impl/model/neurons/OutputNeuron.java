@@ -1,4 +1,4 @@
-package devs.lair.nn.impl.neurons;
+package devs.lair.nn.impl.model.neurons;
 
 @Deprecated
 public class OutputNeuron extends HistoricNeuron {

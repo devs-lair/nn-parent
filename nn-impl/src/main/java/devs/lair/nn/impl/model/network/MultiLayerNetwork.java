@@ -1,6 +1,6 @@
-package devs.lair.nn.impl.models;
+package devs.lair.nn.impl.model.network;
 
-import devs.lair.nn.impl.layers.OutputLayer;
+import devs.lair.nn.impl.model.layers.OutputLayer;
 import devs.lair.nn.intefaces.base.BaseNetworkModel;
 import devs.lair.nn.intefaces.base.BaseNeuronParameters;
 import devs.lair.nn.intefaces.enums.ActivationFunctionName;

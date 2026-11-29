@@ -1,6 +1,7 @@
 package devs.lair.nn.impl.layers;
 
 import devs.lair.nn.impl.check.*;
+import devs.lair.nn.impl.model.layers.DenseLayer;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

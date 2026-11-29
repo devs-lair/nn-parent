@@ -1,4 +1,4 @@
-package devs.lair.nn.impl.neurons.checks;
+package devs.lair.nn.impl.model.neurons.checks;
 
 import devs.lair.nn.impl.check.ItemCheckResult;
 import devs.lair.nn.impl.check.ItemCheckResultLevel;

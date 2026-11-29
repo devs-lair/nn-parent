@@ -1,4 +1,4 @@
-package devs.lair.nn.impl.models.checks;
+package devs.lair.nn.impl.model.network.checks;
 
 import devs.lair.nn.impl.check.CriticalCheck;
 import devs.lair.nn.impl.check.ItemCheckResult;

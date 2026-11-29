@@ -1,11 +1,12 @@
-package devs.lair.nn.impl.models;
+package devs.lair.nn.impl.network;
 
 import devs.lair.nn.impl.check.ItemCheckResult;
 import devs.lair.nn.impl.check.ModelChecker;
-import devs.lair.nn.impl.layers.DenseLayer;
-import devs.lair.nn.impl.layers.OutputLayer;
-import devs.lair.nn.impl.models.checks.NetworkEmptyCheck;
-import devs.lair.nn.impl.models.checks.NetworkHasOutputLayerCheck;
+import devs.lair.nn.impl.model.layers.DenseLayer;
+import devs.lair.nn.impl.model.layers.OutputLayer;
+import devs.lair.nn.impl.model.network.MultiLayerNetwork;
+import devs.lair.nn.impl.model.network.checks.NetworkEmptyCheck;
+import devs.lair.nn.impl.model.network.checks.NetworkHasOutputLayerCheck;
 import devs.lair.nn.intefaces.enums.LossFunction;
 import org.junit.jupiter.api.Test;
 
