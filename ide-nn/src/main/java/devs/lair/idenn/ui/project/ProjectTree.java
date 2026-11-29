@@ -1,6 +1,8 @@
 package devs.lair.idenn.ui.project;
 
+import devs.lair.idenn.IdeMainFrame;
 import devs.lair.idenn.actions.IdeActions;
+import devs.lair.idenn.bus.RemoveProjectItemEvent;
 import devs.lair.idenn.model.project.ProjectCategory;
 import devs.lair.idenn.model.project.ProjectItem;
 import devs.lair.idenn.ui.IdeSizes;
@@ -8,18 +10,22 @@ import devs.lair.idenn.ui.componets.IdePopupMenu;
 import devs.lair.idenn.ui.componets.tree.IdeTreeCellRenderer;
 import devs.lair.idenn.ui.keys.IdeUIKeys;
 import devs.lair.idenn.ui.keys.IdeUiNames;
+import devs.lair.idenn.ui.maincontent.HasTabComponent;
 import devs.lair.idenn.ui.project.actions.AddProjectItemAction;
 import devs.lair.idenn.ui.project.actions.CloneProjectItemAction;
 import devs.lair.idenn.ui.project.actions.RemoveProjectItemAction;
-import devs.lair.idenn.ui.project.actions.RenameAction;
+import devs.lair.idenn.ui.project.actions.RenameProjectItemAction;
 import devs.lair.idenn.ui.project.nodes.ProjectItemNode;
 import devs.lair.idenn.ui.project.nodes.ProjectTreeCategoryNode;
 import devs.lair.idenn.ui.project.nodes.ProjectTreeRoot;
+import org.greenrobot.eventbus.EventBus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import javax.swing.*;
 import javax.swing.tree.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.Arrays;
 import java.util.Enumeration;
 
@@ -38,9 +44,30 @@ public class ProjectTree extends JTree {
         setCellRenderer(new IdeTreeCellRenderer());
         getSelectionModel().setSelectionMode(TreeSelectionModel.SINGLE_TREE_SELECTION);
 
-        addTreeSelectionListener(e ->
-                IdeActions.updateActions(IdeUIKeys.PROJECT_TREE));
+        addTreeSelectionListener(e -> IdeActions.updateActions(IdeUIKeys.PROJECT_TREE));
+
+        addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if (e.getButton() == 1 && e.getClickCount() == 2) {
+                    openSelectedItem();
+                }
+            }
+        });
+
         expandAll();
+    }
+
+    public void openSelectedItem() {
+        DefaultMutableTreeNode selectedNode = getSelectedNode();
+        if (selectedNode == null) {
+            return;
+        }
+
+        Object userObject = selectedNode.getUserObject();
+        if (userObject instanceof HasTabComponent hasTabComponent) {
+            IdeMainFrame.getByKeyOrThrow(IdeUIKeys.MAIN_CONTENT).open(hasTabComponent);
+        }
     }
 
     public @NotNull DefaultTreeModel getMyModel() {
@@ -64,7 +91,7 @@ public class ProjectTree extends JTree {
         popupMenu.add(IdeActions.getAction(CloneProjectItemAction.class), false);
 
         //Only popup items
-        popupMenu.add(IdeActions.getAction(RenameAction.class));
+        popupMenu.add(IdeActions.getAction(RenameProjectItemAction.class));
 
         return popupMenu;
     }
@@ -85,7 +112,6 @@ public class ProjectTree extends JTree {
     }
 
     public void collapseAll() {
-        TreeNode root = (TreeNode) getModel().getRoot();
         collapseAll(new TreePath(root));
     }
 
@@ -103,7 +129,7 @@ public class ProjectTree extends JTree {
         }
     }
 
-    public @NotNull TreePath addItem(@NotNull ProjectItem projectItem) {
+    public @NotNull TreePath addItem(@NotNull ProjectItem<?> projectItem) {
         ProjectTreeCategoryNode categoryNode = findCategoryNode(projectItem.getType().getCategory());
         ProjectItemNode projectItemNode = new ProjectItemNode(projectItem);
 
@@ -126,6 +152,7 @@ public class ProjectTree extends JTree {
 
     public void removeItem(@NotNull ProjectItemNode projectItemNode) {
         getMyModel().removeNodeFromParent(projectItemNode);
+        EventBus.getDefault().post(new RemoveProjectItemEvent(projectItemNode.getProjectItem()));
     }
 
     public void updateNode(@NotNull ProjectItemNode projectItemNode) {

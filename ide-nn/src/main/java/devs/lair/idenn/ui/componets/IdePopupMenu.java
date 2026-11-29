@@ -1,6 +1,6 @@
 package devs.lair.idenn.ui.componets;
 
-import devs.lair.idenn.ui.project.actions.RenameAction;
+import devs.lair.idenn.ui.project.actions.RenameProjectItemAction;
 import devs.lair.idenn.utils.ActionUtils;
 import org.jetbrains.annotations.NotNull;
 
@@ -20,7 +20,7 @@ public class IdePopupMenu extends JPopupMenu {
     @Override
     public JMenuItem add(@NotNull Action action) {
         JMenuItem add = super.add(action);
-        if (action instanceof RenameAction ideAction) {
+        if (action instanceof RenameProjectItemAction ideAction) {
             ActionUtils.registerIdeActionKeyStroke(ideAction, owner);
         }
 

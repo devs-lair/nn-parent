@@ -18,9 +18,9 @@ import javax.swing.*;
 import javax.swing.tree.DefaultMutableTreeNode;
 import java.awt.event.ActionEvent;
 
-public class RenameAction extends IdeAction implements UpdatableAction {
+public class RenameProjectItemAction extends IdeAction implements UpdatableAction {
 
-    public RenameAction() {
+    public RenameProjectItemAction() {
         super(IdeStrings.Actions.RENAME,
                 IdeStrings.Actions.RENAME_TOOLTIP,
                 null,
@@ -40,7 +40,7 @@ public class RenameAction extends IdeAction implements UpdatableAction {
         DefaultMutableTreeNode selectedNode = projectTree.getSelectedNode();
 
         if (selectedNode instanceof ProjectItemNode projectItemNode) {
-            ProjectItem projectItem = projectItemNode.getProjectItem();
+            ProjectItem<?> projectItem = projectItemNode.getProjectItem();
             RenameDialog dialog = new RenameDialog(projectItem);
             dialog.setVisible(true);
 

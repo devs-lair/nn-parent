@@ -10,7 +10,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 //TODO :getInstance() for diff project?
 public class IdeActions {
-    private final static Map<String, IdeAction> actions = new ConcurrentHashMap<>();
+    private static final Map<String, IdeAction> actions = new ConcurrentHashMap<>();
 
     static {
         //TODO find class by reflection?
@@ -20,7 +20,7 @@ public class IdeActions {
         registerAction(new ExpandProjectTreeAction());
         registerAction(new CollapseProjectTreeAction());
         registerAction(new ProjectTreeToggleAction());
-        registerAction(new RenameAction());
+        registerAction(new RenameProjectItemAction());
     }
 
     private IdeActions() {

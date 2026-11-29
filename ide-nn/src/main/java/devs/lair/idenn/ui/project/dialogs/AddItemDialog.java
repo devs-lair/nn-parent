@@ -15,11 +15,11 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.Objects;
 
-public class AddItemDialog extends IdeDialog<ProjectItem> {
+public class AddItemDialog extends IdeDialog<ProjectItem<?>> {
     private final ProjectItemType preferType;
     private JTextField nameTextField;
     private JComboBox<?> typeCombox;
-    private ProjectItem result;
+    private ProjectItem<?> result;
 
     public AddItemDialog(@Nullable ProjectItemType preferType) {
         super(IdeStrings.Dialogs.ADD_PROJECT_ITEM_DIALOG, true, true);
@@ -87,7 +87,7 @@ public class AddItemDialog extends IdeDialog<ProjectItem> {
     }
 
     @Override
-    public ProjectItem getResult() {
+    public ProjectItem<?> getResult() {
         return result;
     }
 

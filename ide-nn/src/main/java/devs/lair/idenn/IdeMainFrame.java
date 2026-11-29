@@ -6,6 +6,7 @@ import devs.lair.idenn.ui.IdeStrings;
 import devs.lair.idenn.ui.componets.IdeSpliter;
 import devs.lair.idenn.ui.keys.IdeUiNames;
 import devs.lair.idenn.ui.keys.UiKey;
+import devs.lair.idenn.ui.maincontent.MainContentComponent;
 import devs.lair.idenn.ui.mainframe.StateLine;
 import devs.lair.idenn.ui.mainframe.toolbars.WestToolbar;
 import devs.lair.idenn.ui.mainmenu.MainMenu;
@@ -27,7 +28,6 @@ public class IdeMainFrame extends JFrame {
     private final JSplitPane topBottom = new IdeSpliter(JSplitPane.VERTICAL_SPLIT);
     private final JSplitPane leftRight = new IdeSpliter(JSplitPane.HORIZONTAL_SPLIT);
 
-    private final JPanel contentPanel = new JPanel(new BorderLayout());
     private JPanel bottomPanel;
 
     private StateLine stateLine;
@@ -118,7 +118,7 @@ public class IdeMainFrame extends JFrame {
 
     private JComponent createCenterPanel() {
         leftRight.setLeftComponent(new ProjectComponent());
-        leftRight.setRightComponent(contentPanel);
+        leftRight.setRightComponent(new MainContentComponent());
         leftRight.setResizeWeight(0.1);
 
         topBottom.setLeftComponent(leftRight);

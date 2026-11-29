@@ -44,6 +44,7 @@ public class IdeStrings {
 
     public interface Labels {
         String READY = bundle.getString("labels.ready");
+        String SELECT_PROJECT_ITEM = bundle.getString("labels.selectProjectToOpenIt");
     }
 
     public interface Project {

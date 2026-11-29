@@ -8,9 +8,9 @@ import org.jetbrains.annotations.Nullable;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 
-abstract public class IdeSimpleAction extends AbstractAction {
+public abstract class IdeSimpleAction extends AbstractAction {
 
-    public IdeSimpleAction(@NotNull String name) {
+    protected IdeSimpleAction(@NotNull String name) {
         super(name);
     }
 

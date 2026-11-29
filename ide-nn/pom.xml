@@ -20,6 +20,13 @@
     </properties>
 
     <dependencies>
+        <!-- Core -->
+        <dependency>
+            <groupId>devs.lair.nn</groupId>
+            <artifactId>nn-impl</artifactId>
+            <version>0.0.1</version>
+        </dependency>
+
         <!-- Engines -->
         <dependency>
             <groupId>devs.lair.nn</groupId>

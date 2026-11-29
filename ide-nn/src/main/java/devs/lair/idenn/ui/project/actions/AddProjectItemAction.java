@@ -42,9 +42,10 @@ public class AddProjectItemAction extends IdeAction implements GlobalAction {
         addItemDialog.setVisible(true);
 
         if (!addItemDialog.isCanceled()) {
-            ProjectItem projectItem = addItemDialog.getResult();
+            ProjectItem<?> projectItem = addItemDialog.getResult();
             TreePath addPath = projectTree.addItem(projectItem);
             projectTree.setSelectionPath(addPath);
+            projectTree.openSelectedItem();
 
             postEvent(e, "Project Item ('%s', %s) was added"
                     .formatted(projectItem.getName(), projectItem.getType()));
