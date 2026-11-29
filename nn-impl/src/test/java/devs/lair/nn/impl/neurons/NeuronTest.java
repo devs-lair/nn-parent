@@ -16,4 +16,14 @@ class NeuronTest {
         assertThat(transparentNeuron.isEnabled()).isTrue();
         assertThrows(UnsupportedOperationException.class, () -> transparentNeuron.setEnabled(false));
     }
+
+    @Test
+    @DisplayName("Historic neuron")
+    void historicNeuron() {
+        HistoricNeuron historicNeuron = new HistoricNeuron();
+        assertThat(historicNeuron.isHoldHistory()).isTrue();
+
+        historicNeuron.setHoldHistory(false);
+        assertThat(historicNeuron.isHoldHistory()).isFalse();
+    }
 }

@@ -27,11 +27,11 @@ public class OutputLayer extends BasicLayer {
         addNeurons(neuronCount, type);
     }
 
-    public LossFunction getLossFunction() {
+    public @NotNull LossFunction getLossFunction() {
         return lossFunction;
     }
 
-    public void setLossFunction(LossFunction lossFunction) {
+    public void setLossFunction(@NotNull LossFunction lossFunction) {
         this.lossFunction = lossFunction;
     }
 }

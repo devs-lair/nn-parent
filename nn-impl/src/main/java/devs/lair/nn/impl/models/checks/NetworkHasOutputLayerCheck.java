@@ -24,11 +24,13 @@ public class NetworkHasOutputLayerCheck extends CriticalCheck<NetworkModel> {
                     network + " has not Output layer");
         }
 
+        //Unhappened
         if (count == 1 && network.getLayers().getLast().getType() != LayerType.OUTPUT) {
             return new ItemCheckResult(this, network, ItemCheckResultLevel.ERROR,
                     network + " has Output layer not on last");
         }
 
+        //Unhappened
         if (count > 1) {
             return new ItemCheckResult(this, network, ItemCheckResultLevel.ERROR,
                     network + " has more one Output layer");
