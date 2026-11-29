@@ -1,4 +1,4 @@
-package devs.lair.nn.impl.layers;
+package devs.lair.nn.impl.model.layers;
 
 import devs.lair.nn.impl.check.*;
 import devs.lair.nn.impl.model.layers.DenseLayer;

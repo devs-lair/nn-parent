@@ -1,4 +1,4 @@
-package devs.lair.nn.impl.network;
+package devs.lair.nn.impl.model.network;
 
 import devs.lair.nn.impl.model.layers.DenseLayer;
 import devs.lair.nn.impl.model.layers.OutputLayer;
