@@ -15,14 +15,16 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public class MultiLayerNetwork extends BaseNetworkModel
-        implements NeuronParametersHolder {
+        implements NeuronParametersHolder, NetworkParametersHolder {
 
     private final NeuronParameters neuronParameters;
+    private final NetworkParameters networkParameters;
 
     public MultiLayerNetwork() {
         super(NetworkType.MULTILAYER);
 
         this.neuronParameters = new BaseNeuronParameters();
+        this.networkParameters = new NetworkParameters();
     }
 
     @Override
@@ -65,6 +67,11 @@ public class MultiLayerNetwork extends BaseNetworkModel
         return neuronParameters;
     }
 
+    @Override
+    public @NotNull NetworkParameters getNetworkParameters() {
+        return networkParameters;
+    }
+
     public MultiLayerNetwork setWeightInitStrategy(@NotNull WeightInitStrategy weightInitStrategy) {
         neuronParameters.setWeightInitStrategy(weightInitStrategy);
         return this;
@@ -73,5 +80,14 @@ public class MultiLayerNetwork extends BaseNetworkModel
     public MultiLayerNetwork setActivationFunction(@Nullable ActivationFunctionName activationFunction) {
         neuronParameters.setActivationFunction(activationFunction);
         return this;
+    }
+
+    public MultiLayerNetwork setSeed(@NotNull Integer value) {
+        networkParameters.setSeed(value);
+        return this;
+    }
+
+    public @Nullable Integer getSeed() {
+        return networkParameters.getSeed();
     }
 }

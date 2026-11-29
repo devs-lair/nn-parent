@@ -45,6 +45,10 @@ public class ItemCheckResult {
         return level == ItemCheckResultLevel.ERROR;
     }
 
+    public boolean isInfo() {
+        return level == ItemCheckResultLevel.INFO;
+    }
+
     @Override
     public String toString() {
         return "[%s] (%s) : %s".formatted(level, check.getName(), message);

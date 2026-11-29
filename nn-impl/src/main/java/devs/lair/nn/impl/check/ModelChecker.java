@@ -1,8 +1,10 @@
 package devs.lair.nn.impl.check;
 
 import devs.lair.nn.impl.model.layers.checks.LayerEmptyCheck;
+import devs.lair.nn.impl.model.network.NetworkParametersHolder;
 import devs.lair.nn.impl.model.network.checks.NetworkEmptyCheck;
 import devs.lair.nn.impl.model.network.checks.NetworkHasOutputLayerCheck;
+import devs.lair.nn.impl.model.network.checks.NetworkSeedCheck;
 import devs.lair.nn.impl.model.neurons.checks.HolderActivationFunctionSetCheck;
 import devs.lair.nn.impl.model.neurons.checks.HolderWeightInitSetCheck;
 import devs.lair.nn.intefaces.item.ChildOf;
@@ -34,6 +36,10 @@ public class ModelChecker {
         putCheckers(NetworkModel.class, List.of(
                 new NetworkEmptyCheck(),
                 new NetworkHasOutputLayerCheck()));
+
+        putCheckers(NetworkParametersHolder.class, List.of(
+                new NetworkSeedCheck()
+        ));
     }
 
     private ModelChecker() {
@@ -66,6 +72,11 @@ public class ModelChecker {
         if (modelItem instanceof NetworkModel layer) {
             List<ItemCheck<NetworkModel>> checks = getChecks(NetworkModel.class, type);
             checks.forEach(check -> results.add(check.runCheck(layer)));
+        }
+
+        if (modelItem instanceof NetworkParametersHolder holder) {
+            List<ItemCheck<NetworkParametersHolder>> checks = getChecks(NetworkParametersHolder.class, type);
+            checks.forEach(check -> results.add(check.runCheck(holder)));
         }
 
         if (modelItem instanceof ParentFor<?> parent) {

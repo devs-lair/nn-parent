@@ -4,10 +4,11 @@ import devs.lair.nn.impl.check.ItemCheckResult;
 import devs.lair.nn.impl.check.ModelChecker;
 import devs.lair.nn.impl.model.layers.DenseLayer;
 import devs.lair.nn.impl.model.layers.OutputLayer;
-import devs.lair.nn.impl.model.network.MultiLayerNetwork;
 import devs.lair.nn.impl.model.network.checks.NetworkEmptyCheck;
 import devs.lair.nn.impl.model.network.checks.NetworkHasOutputLayerCheck;
+import devs.lair.nn.impl.model.network.checks.NetworkSeedCheck;
 import devs.lair.nn.intefaces.enums.LossFunction;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -47,5 +48,27 @@ public class NetworkChecksTest
         ItemCheckResult itemCheckResult = networkCheck.runCheck(network);
         assertThat(itemCheckResult.isOk()).isTrue();
         assertThat(itemCheckResult.getCheck().getName()).isNotNull();
+    }
+
+    @Test
+    @DisplayName("Seed is set?")
+    void seedTest() {
+        MultiLayerNetwork network = new MultiLayerNetwork();
+        List<ItemCheckResult> check = ModelChecker.check(network);
+        ItemCheckResult itemCheckResult = check.stream()
+                .filter(c -> c.getCheck() instanceof NetworkSeedCheck).findFirst().orElse(null);
+        assertThat(itemCheckResult).isNotNull();
+        assertThat(itemCheckResult.isInfo()).isTrue();
+        assertThat(itemCheckResult.isOk()).isFalse();
+        assertThat(itemCheckResult.isError()).isFalse();
+
+        network.setSeed(101);
+        Integer seed = network.getSeed();
+        assertThat(seed).isEqualTo(101);
+
+        ItemCheckResult okCheck = new NetworkSeedCheck().runCheck(network);
+        assertThat(okCheck.isOk()).isTrue();
+        assertThat(okCheck.isInfo()).isFalse();
+        assertThat(okCheck.getCheck().getName()).isNotNull();
     }
 }
