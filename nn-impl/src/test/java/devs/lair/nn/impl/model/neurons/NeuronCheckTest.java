@@ -4,9 +4,8 @@ import devs.lair.nn.impl.check.ItemCheckResult;
 import devs.lair.nn.impl.check.ItemCheckResultLevel;
 import devs.lair.nn.impl.check.ItemCheckType;
 import devs.lair.nn.impl.check.ModelChecker;
-import devs.lair.nn.impl.model.neurons.BasicNeuron;
 import devs.lair.nn.impl.model.neurons.checks.HolderActivationFunctionSetCheck;
-import devs.lair.nn.intefaces.enums.ActivationFunctionName;
+import devs.lair.nn.intefaces.enums.ActivationFunction;
 import devs.lair.nn.intefaces.enums.WeightInitStrategy;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -41,7 +40,7 @@ class NeuronCheckTest {
         List<ItemCheckResult> check = ModelChecker.check(neuron, ItemCheckType.CRITICAL);
         assertThat(check).isEmpty();
 
-        neuron.setActivationFunction(ActivationFunctionName.CUSTOM);
+        neuron.setActivationFunction(ActivationFunction.CUSTOM);
         neuron.setWeightInitStrategy(WeightInitStrategy.XAVIER);
 
         List<ItemCheckResult> newChecks = ModelChecker.check(neuron);

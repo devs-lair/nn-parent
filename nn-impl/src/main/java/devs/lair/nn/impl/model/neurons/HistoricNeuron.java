@@ -1,9 +1,9 @@
 package devs.lair.nn.impl.model.neurons;
 
-import devs.lair.nn.intefaces.base.BaseNeuronModel;
+import devs.lair.nn.intefaces.abstracts.AbstractNeuronModel;
 import devs.lair.nn.intefaces.enums.NeuronType;
 
-public class HistoricNeuron extends BaseNeuronModel {
+public class HistoricNeuron extends AbstractNeuronModel {
     private boolean holdHistory = true;
 
     public HistoricNeuron() {

@@ -2,8 +2,7 @@ package devs.lair.nn.intefaces.item;
 
 import org.jetbrains.annotations.NotNull;
 
-public interface NamedItem extends ModelItem {
+public interface NameHolder extends ModelItem {
     @NotNull String getName();
-
-    @NotNull NamedItem setName(@NotNull String name);
+    @NotNull NameHolder setName(@NotNull String name);
 }

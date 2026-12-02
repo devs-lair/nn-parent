@@ -1,11 +1,9 @@
 package devs.lair.nn.impl.model.layers;
 
-import devs.lair.nn.impl.model.layers.BasicLayer;
-import devs.lair.nn.impl.model.layers.DenseLayer;
 import devs.lair.nn.impl.model.neurons.BasicNeuron;
 import devs.lair.nn.impl.model.neurons.HistoricNeuron;
 import devs.lair.nn.impl.model.neurons.TransparentNeuron;
-import devs.lair.nn.intefaces.enums.ActivationFunctionName;
+import devs.lair.nn.intefaces.enums.ActivationFunction;
 import devs.lair.nn.intefaces.enums.LayerType;
 import devs.lair.nn.intefaces.enums.NeuronType;
 import devs.lair.nn.intefaces.enums.WeightInitStrategy;
@@ -23,10 +21,10 @@ class DenseLayerTest {
     @DisplayName("Create instance")
     void createInstance() {
         BasicLayer denseLayer = new DenseLayer()
-                .setActivationFunction(ActivationFunctionName.SIGMOID)
+                .setActivationFunction(ActivationFunction.SIGMOID)
                 .setWeightInitStrategy(WeightInitStrategy.XAVIER);
 
-        assertThat(denseLayer.getNeuronParameters().getActivationFunction()).isEqualTo(ActivationFunctionName.SIGMOID);
+        assertThat(denseLayer.getNeuronParameters().getActivationFunction()).isEqualTo(ActivationFunction.SIGMOID);
         assertThat(denseLayer.getNeuronParameters().getWeightInitStrategy()).isEqualTo(WeightInitStrategy.XAVIER);
 
         assertThat(denseLayer.getType()).isEqualTo(LayerType.DENSE);

@@ -4,6 +4,6 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
 
-public interface UuidIdentity {
+public interface UuidHolder {
     @NotNull UUID getUuid();
 }

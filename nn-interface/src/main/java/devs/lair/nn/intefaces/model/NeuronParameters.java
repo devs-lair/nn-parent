@@ -1,20 +1,20 @@
 package devs.lair.nn.intefaces.model;
 
-import devs.lair.nn.intefaces.enums.ActivationFunctionName;
+import devs.lair.nn.intefaces.enums.ActivationFunction;
 import devs.lair.nn.intefaces.enums.WeightInitStrategy;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 
-public interface NeuronParameters {
+public interface NeuronParameters extends NeuronParametersHolder {
     @Nullable WeightInitStrategy getWeightInitStrategy();
 
     @NotNull NeuronParameters setWeightInitStrategy(@Nullable WeightInitStrategy weightInitStrategy);
 
-    @Nullable ActivationFunctionName getActivationFunction();
+    @Nullable ActivationFunction getActivationFunction();
 
-    @NotNull NeuronParameters setActivationFunction(@Nullable ActivationFunctionName activationFunction);
+    @NotNull NeuronParameters setActivationFunction(@Nullable ActivationFunction activationFunction);
 
     @NotNull NeuronParameters setCustomParameter(@NotNull String key, @Nullable Object value);
 
@@ -24,6 +24,11 @@ public interface NeuronParameters {
 
     @NotNull Map<String, Object> getCustomParameters();
 
+    @Override
+    default @NotNull NeuronParameters getNeuronParameters() {
+        return this;
+    }
+
     interface Keys {
         String CUSTOM_WEIGHT_INIT_STRATEGY = "CUSTOM_WEIGHT_INIT";
         String CUSTOM_ACTIVATION_FUNCTION = "CUSTOM_ACTIVATION_FUNCTION";
@@ -31,6 +36,6 @@ public interface NeuronParameters {
 
     interface Defaults {
         WeightInitStrategy DEFAULT_WEIGHT_INIT_STRATEGY = WeightInitStrategy.XAVIER;
-        ActivationFunctionName DEFAULT_ACTIVATION_FUNCTION = ActivationFunctionName.SIGMOID;
+        ActivationFunction DEFAULT_ACTIVATION_FUNCTION = ActivationFunction.SIGMOID;
     }
 }

@@ -1,9 +1,8 @@
-package devs.lair.nn.intefaces.base;
+package devs.lair.nn.intefaces.abstracts;
 
-import devs.lair.nn.intefaces.enums.ActivationFunctionName;
+import devs.lair.nn.intefaces.enums.ActivationFunction;
 import devs.lair.nn.intefaces.enums.WeightInitStrategy;
 import devs.lair.nn.intefaces.model.NeuronParameters;
-import devs.lair.nn.intefaces.model.NeuronParametersHolder;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -12,10 +11,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-public class BaseNeuronParameters implements NeuronParameters, NeuronParametersHolder {
+public class BaseNeuronParameters implements NeuronParameters {
     private Map<String, Object> customParameters;
     private WeightInitStrategy weightInitStrategy;
-    private ActivationFunctionName activationFunction;
+    private ActivationFunction activationFunction;
 
     @Override
     public @Nullable WeightInitStrategy getWeightInitStrategy() {
@@ -32,12 +31,12 @@ public class BaseNeuronParameters implements NeuronParameters, NeuronParametersH
     }
 
     @Override
-    public @Nullable ActivationFunctionName getActivationFunction() {
+    public @Nullable ActivationFunction getActivationFunction() {
         return activationFunction;
     }
 
     @Override
-    public @NotNull NeuronParameters setActivationFunction(@Nullable ActivationFunctionName activationFunction) {
+    public @NotNull NeuronParameters setActivationFunction(@Nullable ActivationFunction activationFunction) {
         if (!Objects.equals(this.activationFunction, activationFunction)) {
             this.activationFunction = activationFunction;
         }
@@ -77,11 +76,6 @@ public class BaseNeuronParameters implements NeuronParameters, NeuronParametersH
             setActivationFunction(other.getActivationFunction());
         }
 
-        return this;
-    }
-
-    @Override
-    public @NotNull NeuronParameters getNeuronParameters() {
         return this;
     }
 }

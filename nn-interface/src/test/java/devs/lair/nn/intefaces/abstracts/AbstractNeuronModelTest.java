@@ -1,8 +1,8 @@
-package devs.lair.nn.intefaces.base;
+package devs.lair.nn.intefaces.abstracts;
 
-import devs.lair.nn.intefaces.base.proto.LayerWithParameters;
-import devs.lair.nn.intefaces.base.proto.NetworkWithParameters;
-import devs.lair.nn.intefaces.base.proto.TestNeuron;
+import devs.lair.nn.intefaces.abstracts.proto.LayerWithParameters;
+import devs.lair.nn.intefaces.abstracts.proto.NetworkWithParameters;
+import devs.lair.nn.intefaces.abstracts.proto.TestNeuron;
 import devs.lair.nn.intefaces.enums.LayerType;
 import devs.lair.nn.intefaces.enums.NetworkType;
 import devs.lair.nn.intefaces.enums.NeuronType;
@@ -14,12 +14,12 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class BaseNeuronModelTest {
+class AbstractNeuronModelTest {
 
     @Test
     @DisplayName("Create Instance")
     void createInstance() {
-        BaseNeuronModel neuronModel = new BaseNeuronModel(NeuronType.BASIC) {
+        AbstractNeuronModel neuronModel = new AbstractNeuronModel(NeuronType.BASIC) {
         };
 
         assertThat(neuronModel.getParent()).isNull();
@@ -33,7 +33,7 @@ class BaseNeuronModelTest {
     @Test
     @DisplayName("Work with enabled")
     void workWithEnabled() {
-        BaseNeuronModel neuronModel = new BaseNeuronModel(NeuronType.BASIC) {
+        AbstractNeuronModel neuronModel = new AbstractNeuronModel(NeuronType.BASIC) {
         };
 
         assertThat(neuronModel.isEnabled()).isTrue();
@@ -47,10 +47,10 @@ class BaseNeuronModelTest {
     @Test
     @DisplayName("Link to Layer")
     void linkToLayer() {
-        BaseNeuronModel neuronModel = new BaseNeuronModel(NeuronType.BASIC) {
+        AbstractNeuronModel neuronModel = new AbstractNeuronModel(NeuronType.BASIC) {
         };
 
-        BaseLayerModel layerModel = new BaseLayerModel(LayerType.DENSE) {
+        AbstractLayerModel layerModel = new AbstractLayerModel(LayerType.DENSE) {
         };
         layerModel.addNeuron(neuronModel);
 
@@ -64,7 +64,7 @@ class BaseNeuronModelTest {
     @Test
     @DisplayName("Link to Layer with parameters")
     void mergeParameters() {
-        BaseNeuronModel neuronModel = new BaseNeuronModel(NeuronType.BASIC) {
+        AbstractNeuronModel neuronModel = new AbstractNeuronModel(NeuronType.BASIC) {
         };
         assertThat(neuronModel.getWeightInitStrategy()).isNull();
 
@@ -74,7 +74,7 @@ class BaseNeuronModelTest {
         LayerWithParameters layerModel = new LayerWithParameters();
         layerModel.getNeuronParameters().setWeightInitStrategy(WeightInitStrategy.CUSTOM);
 
-        BaseNetworkModel network = new BaseNetworkModel(NetworkType.MULTILAYER) {
+        AbstractNetworkModel network = new AbstractNetworkModel(NetworkType.MULTILAYER) {
         };
         network.addLayer(layerModel);
 
@@ -87,12 +87,12 @@ class BaseNeuronModelTest {
     @Test
     @DisplayName("Relationships")
     void directCaleSetParent() {
-        LayerModel firstLayer = new BaseLayerModel(LayerType.DENSE) {
+        LayerModel firstLayer = new AbstractLayerModel(LayerType.DENSE) {
         };
-        LayerModel secondLayer = new BaseLayerModel(LayerType.DENSE) {
+        LayerModel secondLayer = new AbstractLayerModel(LayerType.DENSE) {
         };
 
-        BaseNeuronModel neuron = new BaseNeuronModel(NeuronType.BASIC) {
+        AbstractNeuronModel neuron = new AbstractNeuronModel(NeuronType.BASIC) {
         };
 
         firstLayer.addNeuron(neuron);
@@ -110,12 +110,12 @@ class BaseNeuronModelTest {
     @DisplayName("toString()")
     void toStringTest() {
         TestNeuron testNeuron = new TestNeuron();
-        assertThat(testNeuron).hasToString(BaseNeuronModel.UNPARENT_NEURON);
+        assertThat(testNeuron).hasToString(AbstractNeuronModel.UNPARENT_NEURON);
 
         LayerModel layerModel = new LayerWithParameters();
-        assertThat(layerModel).hasToString(BaseLayerModel.UNPARENT_LAYER);
+        assertThat(layerModel).hasToString(AbstractLayerModel.UNPARENT_LAYER);
 
-        BaseNetworkModel networkModel = new NetworkWithParameters();
+        AbstractNetworkModel networkModel = new NetworkWithParameters();
         assertThat(networkModel).hasToString("Network '%s'".formatted(NetworkModel.UNNAMED));
 
         String myNetwork = "MyNetwork";
@@ -123,7 +123,7 @@ class BaseNeuronModelTest {
         assertThat(networkModel).hasToString("Network '%s'".formatted(myNetwork));
 
         layerModel.addNeuron(testNeuron);
-        assertThat(testNeuron).hasToString("Neuron number 0 of " + BaseLayerModel.UNPARENT_LAYER);
+        assertThat(testNeuron).hasToString("Neuron number 0 of " + AbstractLayerModel.UNPARENT_LAYER);
 
         networkModel.addLayer(layerModel);
         assertThat(layerModel).hasToString("Layer number 0 of " + "Network '%s'".formatted(myNetwork));

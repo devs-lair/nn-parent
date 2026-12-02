@@ -1,6 +1,6 @@
-package devs.lair.nn.intefaces.base;
+package devs.lair.nn.intefaces.abstracts;
 
-import devs.lair.nn.intefaces.base.proto.LayerWithParameters;
+import devs.lair.nn.intefaces.abstracts.proto.LayerWithParameters;
 import devs.lair.nn.intefaces.enums.LayerType;
 import devs.lair.nn.intefaces.enums.NetworkType;
 import devs.lair.nn.intefaces.model.LayerModel;
@@ -12,12 +12,12 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class BaseNetworkModelTest {
+class AbstractNetworkModelTest {
 
     @Test
     @DisplayName("Create instance, check basic params")
     void getType() {
-        BaseNetworkModel network = new BaseNetworkModel(NetworkType.MULTILAYER) {
+        AbstractNetworkModel network = new AbstractNetworkModel(NetworkType.MULTILAYER) {
         };
 
         assertThat(network.getName()).isEqualTo(NetworkModel.UNNAMED);
@@ -34,11 +34,11 @@ class BaseNetworkModelTest {
 
     @Test
     void addLayer() {
-        BaseNetworkModel network = new BaseNetworkModel(NetworkType.MULTILAYER) {
+        AbstractNetworkModel network = new AbstractNetworkModel(NetworkType.MULTILAYER) {
         };
-        LayerModel firstLayer = new BaseLayerModel(LayerType.DENSE) {
+        LayerModel firstLayer = new AbstractLayerModel(LayerType.DENSE) {
         };
-        LayerModel secondLayer = new BaseLayerModel(LayerType.DENSE) {
+        LayerModel secondLayer = new AbstractLayerModel(LayerType.DENSE) {
         };
 
         network.addLayer(firstLayer)
@@ -56,11 +56,11 @@ class BaseNetworkModelTest {
 
     @Test
     void removeLayer() {
-        BaseNetworkModel network = new BaseNetworkModel(NetworkType.MULTILAYER) {
+        AbstractNetworkModel network = new AbstractNetworkModel(NetworkType.MULTILAYER) {
         };
-        LayerModel firstLayer = new BaseLayerModel(LayerType.DENSE) {
+        LayerModel firstLayer = new AbstractLayerModel(LayerType.DENSE) {
         };
-        LayerModel secondLayer = new BaseLayerModel(LayerType.DENSE) {
+        LayerModel secondLayer = new AbstractLayerModel(LayerType.DENSE) {
         };
 
         network.addLayer(firstLayer)
@@ -80,15 +80,15 @@ class BaseNetworkModelTest {
     @Test
     @DisplayName("Set Layer At")
     void setLayerAt() {
-        BaseNetworkModel network = new BaseNetworkModel(NetworkType.MULTILAYER) {};
+        AbstractNetworkModel network = new AbstractNetworkModel(NetworkType.MULTILAYER) {};
 
-        BaseLayerModel layer1 = new LayerWithParameters();
-        BaseLayerModel layer2 = new LayerWithParameters();
+        AbstractLayerModel layer1 = new LayerWithParameters();
+        AbstractLayerModel layer2 = new LayerWithParameters();
 
         network.addLayer(layer1);
         network.addLayer(layer2);
 
-        BaseLayerModel layer3 = new LayerWithParameters();
+        AbstractLayerModel layer3 = new LayerWithParameters();
 
         network.setLayerAt(1, layer3);
         network.setLayerAt(0, layer3);

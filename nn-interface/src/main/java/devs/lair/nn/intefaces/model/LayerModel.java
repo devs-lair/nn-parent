@@ -2,12 +2,13 @@ package devs.lair.nn.intefaces.model;
 
 import devs.lair.nn.intefaces.enums.LayerType;
 import devs.lair.nn.intefaces.item.ChildOf;
+import devs.lair.nn.intefaces.item.ModelItem;
 import devs.lair.nn.intefaces.item.ParentFor;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
-public interface LayerModel extends ChildOf<NetworkModel>, ParentFor<NeuronModel> {
+public interface LayerModel extends ChildOf<NetworkModel>, ParentFor<NeuronModel>, ModelItem {
     @NotNull LayerType getType();
 
     @NotNull LayerModel addNeuron(@NotNull NeuronModel neuron);

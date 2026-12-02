@@ -1,8 +1,8 @@
-package devs.lair.nn.intefaces.base;
+package devs.lair.nn.intefaces.abstracts;
 
-import devs.lair.nn.intefaces.base.proto.LayerWithParameters;
-import devs.lair.nn.intefaces.base.proto.NetworkWithParameters;
-import devs.lair.nn.intefaces.base.proto.TestNeuron;
+import devs.lair.nn.intefaces.abstracts.proto.LayerWithParameters;
+import devs.lair.nn.intefaces.abstracts.proto.NetworkWithParameters;
+import devs.lair.nn.intefaces.abstracts.proto.TestNeuron;
 import devs.lair.nn.intefaces.enums.*;
 import devs.lair.nn.intefaces.model.LayerModel;
 import devs.lair.nn.intefaces.model.NetworkModel;
@@ -15,7 +15,7 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-class BaseLayerModelTest {
+class AbstractLayerModelTest {
 
     @Test
     @DisplayName("Instance create and checkType")
@@ -49,15 +49,15 @@ class BaseLayerModelTest {
     void setParent() {
         NetworkWithParameters network = new NetworkWithParameters();
         network.getNeuronParameters().setWeightInitStrategy(WeightInitStrategy.CUSTOM);
-        network.getNeuronParameters().setActivationFunction(ActivationFunctionName.CUSTOM);
+        network.getNeuronParameters().setActivationFunction(ActivationFunction.CUSTOM);
 
         LayerWithParameters layer = new LayerWithParameters();
-        layer.getNeuronParameters().setActivationFunction(ActivationFunctionName.SIGMOID);
+        layer.getNeuronParameters().setActivationFunction(ActivationFunction.SIGMOID);
 
         network.addLayer(layer);
 
         //self, not override
-        assertThat(layer.getNeuronParameters().getActivationFunction()).isEqualTo(ActivationFunctionName.SIGMOID);
+        assertThat(layer.getNeuronParameters().getActivationFunction()).isEqualTo(ActivationFunction.SIGMOID);
         assertThat(layer.getNeuronParameters().getWeightInitStrategy()).isNull();
 
         assertThat(layer.getParent()).isEqualTo(network);
@@ -70,7 +70,7 @@ class BaseLayerModelTest {
     @Test
     @DisplayName("Remove neuron")
     void removeNeuron() {
-        LayerModel layerModel = new BaseLayerModel(LayerType.DENSE) {
+        LayerModel layerModel = new AbstractLayerModel(LayerType.DENSE) {
         };
 
         TestNeuron first;
@@ -92,7 +92,7 @@ class BaseLayerModelTest {
     @Test
     @DisplayName("Get children")
     void getItems() {
-        LayerModel layerModel = new BaseLayerModel(LayerType.DENSE) {
+        LayerModel layerModel = new AbstractLayerModel(LayerType.DENSE) {
         };
 
         assertThat(layerModel.getChildren()).isEmpty();
@@ -109,10 +109,10 @@ class BaseLayerModelTest {
     @Test
     @DisplayName("Relationships")
     void directCaleSetParent() {
-        NetworkModel firstModel = new BaseNetworkModel(NetworkType.MULTILAYER);
-        NetworkModel secondModel = new BaseNetworkModel(NetworkType.MULTILAYER);
+        NetworkModel firstModel = new AbstractNetworkModel(NetworkType.MULTILAYER);
+        NetworkModel secondModel = new AbstractNetworkModel(NetworkType.MULTILAYER);
 
-        LayerModel layer = new BaseLayerModel(LayerType.DENSE) {
+        LayerModel layer = new AbstractLayerModel(LayerType.DENSE) {
         };
 
         firstModel.addLayer(layer);
@@ -130,14 +130,14 @@ class BaseLayerModelTest {
     @Test
     @DisplayName("Set Neuron At")
     void setNeuronAt() {
-        BaseLayerModel layer = new BaseLayerModel(LayerType.DENSE) {};
+        AbstractLayerModel layer = new AbstractLayerModel(LayerType.DENSE) {};
 
         TestNeuron testNeuron = new TestNeuron();
         TestNeuron testNeuron2 = new TestNeuron();
         layer.addNeuron(testNeuron);
         layer.addNeuron(testNeuron2);
 
-        BaseNeuronModel historic = new BaseNeuronModel(NeuronType.HISTORIC) {};
+        AbstractNeuronModel historic = new AbstractNeuronModel(NeuronType.HISTORIC) {};
         layer.setNeuronAt(1, historic);
         layer.setNeuronAt(0, historic);
 

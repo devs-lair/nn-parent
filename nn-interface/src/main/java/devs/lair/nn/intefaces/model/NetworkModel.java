@@ -1,12 +1,13 @@
 package devs.lair.nn.intefaces.model;
 
 import devs.lair.nn.intefaces.enums.NetworkType;
+import devs.lair.nn.intefaces.item.ModelItem;
 import devs.lair.nn.intefaces.item.ParentFor;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
-public interface NetworkModel extends ParentFor<LayerModel> {
+public interface NetworkModel extends ParentFor<LayerModel>, ModelItem {
     String UNNAMED = "Unnamed Network Model";
 
     @NotNull NetworkType getType();

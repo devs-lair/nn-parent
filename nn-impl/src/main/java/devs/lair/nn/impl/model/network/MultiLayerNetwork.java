@@ -1,9 +1,9 @@
 package devs.lair.nn.impl.model.network;
 
 import devs.lair.nn.impl.model.layers.OutputLayer;
-import devs.lair.nn.intefaces.base.BaseNetworkModel;
-import devs.lair.nn.intefaces.base.BaseNeuronParameters;
-import devs.lair.nn.intefaces.enums.ActivationFunctionName;
+import devs.lair.nn.intefaces.abstracts.AbstractNetworkModel;
+import devs.lair.nn.intefaces.abstracts.BaseNeuronParameters;
+import devs.lair.nn.intefaces.enums.ActivationFunction;
 import devs.lair.nn.intefaces.enums.NetworkType;
 import devs.lair.nn.intefaces.enums.WeightInitStrategy;
 import devs.lair.nn.intefaces.model.LayerModel;
@@ -14,7 +14,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class MultiLayerNetwork extends BaseNetworkModel
+public class MultiLayerNetwork extends AbstractNetworkModel
         implements NeuronParametersHolder, NetworkParametersHolder {
 
     private final NeuronParameters neuronParameters;
@@ -77,7 +77,7 @@ public class MultiLayerNetwork extends BaseNetworkModel
         return this;
     }
 
-    public MultiLayerNetwork setActivationFunction(@Nullable ActivationFunctionName activationFunction) {
+    public MultiLayerNetwork setActivationFunction(@Nullable ActivationFunction activationFunction) {
         neuronParameters.setActivationFunction(activationFunction);
         return this;
     }

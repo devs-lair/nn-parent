@@ -2,8 +2,7 @@ package devs.lair.nn.impl.model.network;
 
 import devs.lair.nn.impl.model.layers.DenseLayer;
 import devs.lair.nn.impl.model.layers.OutputLayer;
-import devs.lair.nn.impl.model.network.MultiLayerNetwork;
-import devs.lair.nn.intefaces.enums.ActivationFunctionName;
+import devs.lair.nn.intefaces.enums.ActivationFunction;
 import devs.lair.nn.intefaces.enums.LossFunction;
 import devs.lair.nn.intefaces.enums.WeightInitStrategy;
 import devs.lair.nn.intefaces.model.LayerModel;
@@ -23,15 +22,15 @@ class MultiLayerNetworkTest {
     void create() {
         MultiLayerNetwork network = new MultiLayerNetwork()
                 .addLayer(new DenseLayer(3).setWeightInitStrategy(WeightInitStrategy.XAVIER))
-                .addLayer(new DenseLayer(5)).setActivationFunction(ActivationFunctionName.SIGMOID)
+                .addLayer(new DenseLayer(5)).setActivationFunction(ActivationFunction.SIGMOID)
                 .addLayer(new DenseLayer())
                 .addLayers(List.of(new DenseLayer(1), new DenseLayer(2)))
-                .setActivationFunction(ActivationFunctionName.CUSTOM)
+                .setActivationFunction(ActivationFunction.CUSTOM)
                 .setWeightInitStrategy(WeightInitStrategy.XAVIER);
 
 
         assertThat(network.getLayersCount()).isEqualTo(5);
-        assertThat(network.getNeuronParameters().getActivationFunction()).isEqualTo(ActivationFunctionName.CUSTOM);
+        assertThat(network.getNeuronParameters().getActivationFunction()).isEqualTo(ActivationFunction.CUSTOM);
         assertThat(network.getNeuronParameters().getWeightInitStrategy()).isEqualTo(WeightInitStrategy.XAVIER);
 
         LayerModel emptyLayer = network.getLayerAt(2);

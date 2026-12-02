@@ -1,4 +1,4 @@
-package devs.lair.nn.intefaces.base;
+package devs.lair.nn.intefaces.abstracts;
 
 import devs.lair.nn.intefaces.enums.LayerType;
 import devs.lair.nn.intefaces.model.LayerModel;
@@ -12,7 +12,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-public abstract class BaseLayerModel implements LayerModel {
+public abstract class AbstractLayerModel implements LayerModel {
     public static final String UNPARENT_LAYER = "Unparent layer";
 
     private final LayerType type;
@@ -20,7 +20,7 @@ public abstract class BaseLayerModel implements LayerModel {
 
     private NetworkModel network;
 
-    protected BaseLayerModel(@NotNull LayerType type) {
+    protected AbstractLayerModel(@NotNull LayerType type) {
         this.type = type;
     }
 
@@ -29,7 +29,6 @@ public abstract class BaseLayerModel implements LayerModel {
         return type;
     }
 
-    @Override
     public @NotNull LayerModel addNeuron(@NotNull NeuronModel neuron) {
         neurons.add(neuron);
 
@@ -40,7 +39,6 @@ public abstract class BaseLayerModel implements LayerModel {
         return this;
     }
 
-    @Override
     public boolean removeNeuron(@NotNull NeuronModel neuron) {
         boolean removed = neurons.remove(neuron);
         if (removed && neuron.getParent() != null
@@ -50,7 +48,6 @@ public abstract class BaseLayerModel implements LayerModel {
         return removed;
     }
 
-    @Override
     public void setNeuronAt(int index, @NotNull NeuronModel neuron) {
         NeuronModel exist = neurons.get(index);
         neurons.set(index, neuron);

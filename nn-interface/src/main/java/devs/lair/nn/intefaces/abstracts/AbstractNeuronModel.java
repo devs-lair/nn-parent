@@ -1,4 +1,4 @@
-package devs.lair.nn.intefaces.base;
+package devs.lair.nn.intefaces.abstracts;
 
 import devs.lair.nn.intefaces.enums.NeuronType;
 import devs.lair.nn.intefaces.model.LayerModel;
@@ -8,15 +8,13 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
 
-public abstract class BaseNeuronModel extends BaseNeuronParameters implements NeuronModel {
-    public static final String UNPARENT_NEURON = "Unparent neuron";
-
+public abstract class AbstractNeuronModel extends BaseNeuronParameters implements NeuronModel {
     private final NeuronType type;
 
     private LayerModel layer;
     private boolean enabled = true;
 
-    protected BaseNeuronModel(@NotNull NeuronType type) {
+    protected AbstractNeuronModel(@NotNull NeuronType type) {
         this.type = type;
     }
 
@@ -63,10 +61,8 @@ public abstract class BaseNeuronModel extends BaseNeuronParameters implements Ne
 
     @Override
     public String toString() {
-        if (layer == null) {
-            return UNPARENT_NEURON;
-        }
-
-        return "Neuron number " + layer.indexOf(this) + " of " + layer;
+        return layer == null
+                ? UNPARENT_NEURON
+                : "Neuron number " + layer.indexOf(this) + " of " + layer;
     }
 }

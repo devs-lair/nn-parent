@@ -1,9 +1,9 @@
 package devs.lair.nn.impl.model.layers;
 
 import devs.lair.nn.impl.factory.NeuronFactory;
-import devs.lair.nn.intefaces.base.BaseLayerModel;
-import devs.lair.nn.intefaces.base.BaseNeuronParameters;
-import devs.lair.nn.intefaces.enums.ActivationFunctionName;
+import devs.lair.nn.intefaces.abstracts.AbstractLayerModel;
+import devs.lair.nn.intefaces.abstracts.BaseNeuronParameters;
+import devs.lair.nn.intefaces.enums.ActivationFunction;
 import devs.lair.nn.intefaces.enums.LayerType;
 import devs.lair.nn.intefaces.enums.NeuronType;
 import devs.lair.nn.intefaces.enums.WeightInitStrategy;
@@ -15,7 +15,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class BasicLayer extends BaseLayerModel
+public class BasicLayer extends AbstractLayerModel
         implements NeuronParametersHolder {
 
     private final NeuronParameters neuronParameters;
@@ -53,7 +53,7 @@ public class BasicLayer extends BaseLayerModel
         return this;
     }
 
-    public BasicLayer setActivationFunction(@Nullable ActivationFunctionName activationFunction) {
+    public BasicLayer setActivationFunction(@Nullable ActivationFunction activationFunction) {
         neuronParameters.setActivationFunction(activationFunction);
         return this;
     }

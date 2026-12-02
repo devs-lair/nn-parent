@@ -81,7 +81,9 @@ public class ModelChecker {
 
         if (modelItem instanceof ParentFor<?> parent) {
             for (ChildOf<?> child : parent.getChildren()) {
-                check(child, type, results);
+                if (child instanceof ModelItem childModelItem) {
+                    check(childModelItem, type, results);
+                }
             }
         }
 

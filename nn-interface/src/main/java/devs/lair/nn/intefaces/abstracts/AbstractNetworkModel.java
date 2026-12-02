@@ -1,22 +1,22 @@
-package devs.lair.nn.intefaces.base;
+package devs.lair.nn.intefaces.abstracts;
 
 import devs.lair.nn.intefaces.enums.NetworkType;
-import devs.lair.nn.intefaces.item.NamedItem;
-import devs.lair.nn.intefaces.item.UuidIdentity;
+import devs.lair.nn.intefaces.item.NameHolder;
+import devs.lair.nn.intefaces.item.UuidHolder;
 import devs.lair.nn.intefaces.model.LayerModel;
 import devs.lair.nn.intefaces.model.NetworkModel;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
 
-public class BaseNetworkModel implements NetworkModel, NamedItem, UuidIdentity {
+public class AbstractNetworkModel implements NetworkModel, NameHolder, UuidHolder {
     private final UUID uuid;
     private final NetworkType type;
     private final List<LayerModel> layers = new ArrayList<>();
 
     private String name = NetworkModel.UNNAMED;
 
-    public BaseNetworkModel(@NotNull NetworkType type) {
+    public AbstractNetworkModel(@NotNull NetworkType type) {
         this.uuid = UUID.randomUUID();
         this.type = type;
     }
@@ -67,7 +67,7 @@ public class BaseNetworkModel implements NetworkModel, NamedItem, UuidIdentity {
     }
 
     @Override
-    public @NotNull BaseNetworkModel setName(@NotNull String newName) {
+    public @NotNull AbstractNetworkModel setName(@NotNull String newName) {
         if (!Objects.equals(this.name, newName)) {
             this.name = newName;
         }

@@ -1,7 +1,7 @@
-package devs.lair.nn.intefaces.base.proto;
+package devs.lair.nn.intefaces.abstracts.proto;
 
-import devs.lair.nn.intefaces.base.BaseLayerModel;
-import devs.lair.nn.intefaces.base.BaseNeuronParameters;
+import devs.lair.nn.intefaces.abstracts.AbstractLayerModel;
+import devs.lair.nn.intefaces.abstracts.BaseNeuronParameters;
 import devs.lair.nn.intefaces.enums.LayerType;
 import devs.lair.nn.intefaces.model.NetworkModel;
 import devs.lair.nn.intefaces.model.NeuronParameters;
@@ -9,7 +9,7 @@ import devs.lair.nn.intefaces.model.NeuronParametersHolder;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class LayerWithParameters extends BaseLayerModel implements NeuronParametersHolder {
+public class LayerWithParameters extends AbstractLayerModel implements NeuronParametersHolder {
     private final NeuronParameters neuronParameters;
 
     public LayerWithParameters() {

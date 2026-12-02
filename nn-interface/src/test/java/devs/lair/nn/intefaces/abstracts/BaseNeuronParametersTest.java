@@ -1,6 +1,6 @@
-package devs.lair.nn.intefaces.base;
+package devs.lair.nn.intefaces.abstracts;
 
-import devs.lair.nn.intefaces.enums.ActivationFunctionName;
+import devs.lair.nn.intefaces.enums.ActivationFunction;
 import devs.lair.nn.intefaces.enums.WeightInitStrategy;
 import devs.lair.nn.intefaces.model.NeuronParameters;
 import org.junit.jupiter.api.DisplayName;
@@ -27,12 +27,12 @@ class BaseNeuronParametersTest {
         String myParameter = "MyParameter";
 
         NeuronParameters params = new BaseNeuronParameters()
-                .setActivationFunction(ActivationFunctionName.SIGMOID)
+                .setActivationFunction(ActivationFunction.SIGMOID)
                 .setWeightInitStrategy(WeightInitStrategy.CUSTOM)
                 .setCustomParameter(NeuronParameters.Keys.CUSTOM_ACTIVATION_FUNCTION, Object.class)
                 .setCustomParameter(myParameter, 1);
 
-        assertThat(params.getActivationFunction()).isEqualTo(ActivationFunctionName.SIGMOID);
+        assertThat(params.getActivationFunction()).isEqualTo(ActivationFunction.SIGMOID);
         assertThat(params.getWeightInitStrategy()).isEqualTo(WeightInitStrategy.CUSTOM);
         assertThat(params.getCustomParameter(NeuronParameters.Keys.CUSTOM_ACTIVATION_FUNCTION)).isEqualTo(Object.class);
         assertThat(params.getCustomParameter(NeuronParameters.Keys.CUSTOM_WEIGHT_INIT_STRATEGY)).isNull();
@@ -45,18 +45,18 @@ class BaseNeuronParametersTest {
     void mergeWithOther() {
         NeuronParameters params = new BaseNeuronParameters();
         NeuronParameters other = new BaseNeuronParameters()
-                .setActivationFunction(ActivationFunctionName.SIGMOID)
+                .setActivationFunction(ActivationFunction.SIGMOID)
                 .setWeightInitStrategy(WeightInitStrategy.XAVIER);
 
         other.merge(params).merge(params);
 
         assertThat(other.getWeightInitStrategy()).isEqualTo(WeightInitStrategy.XAVIER);
-        assertThat(other.getActivationFunction()).isEqualTo(ActivationFunctionName.SIGMOID);
+        assertThat(other.getActivationFunction()).isEqualTo(ActivationFunction.SIGMOID);
 
         params.merge(other);
 
         assertThat(params.getWeightInitStrategy()).isEqualTo(WeightInitStrategy.XAVIER);
-        assertThat(params.getActivationFunction()).isEqualTo(ActivationFunctionName.SIGMOID);
+        assertThat(params.getActivationFunction()).isEqualTo(ActivationFunction.SIGMOID);
     }
 
     @Test
@@ -64,9 +64,9 @@ class BaseNeuronParametersTest {
     void doubleSets() {
         NeuronParameters params = new BaseNeuronParameters();
 
-        params.setActivationFunction(ActivationFunctionName.SIGMOID);
-        params.setActivationFunction(ActivationFunctionName.SIGMOID);
-        assertThat(params.getActivationFunction()).isEqualTo(ActivationFunctionName.SIGMOID);
+        params.setActivationFunction(ActivationFunction.SIGMOID);
+        params.setActivationFunction(ActivationFunction.SIGMOID);
+        assertThat(params.getActivationFunction()).isEqualTo(ActivationFunction.SIGMOID);
 
         params.setActivationFunction(null);
         params.setActivationFunction(null);
@@ -87,7 +87,7 @@ class BaseNeuronParametersTest {
     @DisplayName("Check defaults")
     void checkDefaults() {
         assertThat(NeuronParameters.Defaults.DEFAULT_ACTIVATION_FUNCTION)
-                .isEqualTo(ActivationFunctionName.SIGMOID);
+                .isEqualTo(ActivationFunction.SIGMOID);
         assertThat(NeuronParameters.Defaults.DEFAULT_WEIGHT_INIT_STRATEGY)
                 .isEqualTo(WeightInitStrategy.XAVIER);
     }
