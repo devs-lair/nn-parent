@@ -29,6 +29,12 @@ public class MultiLayerNetwork extends AbstractNetworkModel
     }
 
     @Override
+    public @NotNull MultiLayerNetwork setName(@NotNull String newName) {
+       super.setName(newName);
+       return this;
+    }
+
+    @Override
     public @NotNull MultiLayerNetwork addLayer(@NotNull LayerModel newLayer) {
         if (newLayer instanceof InputLayer && hasInputLayer()) {
             throw new IllegalStateException("Network can has only one Input Layer");

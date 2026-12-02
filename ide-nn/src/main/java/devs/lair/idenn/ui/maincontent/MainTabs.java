@@ -7,12 +7,11 @@ import javax.swing.*;
 public class MainTabs extends JTabbedPane {
 
     public void open(@NotNull HasTabComponent view) {
-        if (isOpen(view)) {
-            focusOn(view);
-            return;
+        if (!isOpen(view)) {
+            add(view.getTabTitle(), view.getComponent());
         }
 
-        add(view.getTabTitle(), view.getComponent());
+        focusOn(view);
     }
 
     public void focusOn(@NotNull HasTabComponent view) {

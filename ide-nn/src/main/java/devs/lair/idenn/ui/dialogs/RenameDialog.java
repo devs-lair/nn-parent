@@ -1,17 +1,17 @@
 package devs.lair.idenn.ui.dialogs;
 
-import devs.lair.idenn.model.common.NamedEntity;
 import devs.lair.idenn.ui.IdeStrings;
 import devs.lair.idenn.utils.DocumentAdapter;
+import devs.lair.nn.intefaces.item.NameHolder;
 import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
 
 public class RenameDialog extends IdeDialog<String> {
     private final JTextField name = new JTextField(20);
-    private final NamedEntity entity;
+    private final NameHolder entity;
 
-    public RenameDialog(@NotNull NamedEntity entity) {
+    public RenameDialog(@NotNull NameHolder entity) {
         super(IdeStrings.Dialogs.RENAME, true, true);
 
         this.entity = entity;

@@ -9,7 +9,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
 
-public class AbstractNetworkModel implements NetworkModel, NameHolder, UuidHolder {
+public class AbstractNetworkModel implements NetworkModel {
     private final UUID uuid;
     private final NetworkType type;
     private final List<LayerModel> layers = new ArrayList<>();

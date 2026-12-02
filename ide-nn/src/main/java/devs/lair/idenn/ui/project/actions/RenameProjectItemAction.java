@@ -41,7 +41,7 @@ public class RenameProjectItemAction extends IdeAction implements UpdatableActio
 
         if (selectedNode instanceof ProjectItemNode projectItemNode) {
             ProjectItem<?> projectItem = projectItemNode.getProjectItem();
-            RenameDialog dialog = new RenameDialog(projectItem);
+            RenameDialog dialog = new RenameDialog(projectItem.getContent());
             dialog.setVisible(true);
 
             if (!dialog.isCanceled()) {

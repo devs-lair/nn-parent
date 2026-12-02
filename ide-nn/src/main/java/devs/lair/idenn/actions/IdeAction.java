@@ -11,13 +11,13 @@ import java.awt.*;
 import java.awt.event.KeyEvent;
 
 
-abstract public class IdeAction extends IdeSimpleAction {
+public abstract class IdeAction extends IdeSimpleAction {
     protected final String id;
 
     protected Icon icon;
     protected Icon disabledIcon;
 
-    public IdeAction(@NotNull String name,
+    protected IdeAction(@NotNull String name,
                      @Nullable String tooltip,
                      @Nullable Icon icon,
                      @Nullable KeyStroke keyStroke,
@@ -38,20 +38,20 @@ abstract public class IdeAction extends IdeSimpleAction {
                 : KeyEvent.getExtendedKeyCodeForChar(mnemonic));
     }
 
-    public IdeAction(@NotNull String name,
+    protected IdeAction(@NotNull String name,
                      @NotNull String tooltip,
                      @NotNull Icon icon,
                      @NotNull KeyStroke keyStroke) {
         this(name, tooltip, icon, keyStroke, null);
     }
 
-    public IdeAction(@NotNull String name,
+    protected IdeAction(@NotNull String name,
                      @NotNull String tooltip,
                      @NotNull Icon icon) {
         this(name, tooltip, icon, null, null);
     }
 
-    public IdeAction(@NotNull String name,
+    protected IdeAction(@NotNull String name,
                      @NotNull String tooltip) {
         this(name, tooltip, null, null, null);
     }
