@@ -1,8 +1,8 @@
 package devs.lair.nn.impl.model.layers;
 
-import devs.lair.nn.impl.model.layers.OutputLayer;
 import devs.lair.nn.intefaces.enums.LossFunction;
 import devs.lair.nn.intefaces.enums.NeuronType;
+import devs.lair.nn.intefaces.model.LayerParameters;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -30,5 +30,8 @@ public class OutputLayerTest {
         assertThat(outputLayer2.getNeuronsCount()).isEqualTo(3);
         assertThat(outputLayer2.getNeurons().stream()
                 .filter(n->n.getType() == NeuronType.HISTORIC).count()).isEqualTo(3);
+
+        OutputLayer outputLayer3 = new OutputLayer(3);
+        assertThat(outputLayer3.getLossFunction()).isEqualTo(LayerParameters.Defaults.DEFAULT_LOSS_FUNCTION);
     }
 }

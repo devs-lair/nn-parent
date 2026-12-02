@@ -3,6 +3,7 @@ package devs.lair.nn.impl.model.layers;
 import devs.lair.nn.intefaces.enums.LayerType;
 import devs.lair.nn.intefaces.enums.LossFunction;
 import devs.lair.nn.intefaces.enums.NeuronType;
+import devs.lair.nn.intefaces.model.LayerParameters;
 import org.jetbrains.annotations.NotNull;
 
 public class OutputLayer extends BasicLayer {
@@ -11,6 +12,11 @@ public class OutputLayer extends BasicLayer {
     public OutputLayer(@NotNull LossFunction lossFunction) {
         super(LayerType.OUTPUT);
         this.lossFunction = lossFunction;
+    }
+
+    public OutputLayer(int neuronCount) {
+        this(LayerParameters.Defaults.DEFAULT_LOSS_FUNCTION);
+        addNeurons(neuronCount, NeuronType.BASIC);
     }
 
     public OutputLayer(int neuronCount,

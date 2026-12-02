@@ -3,6 +3,7 @@ package devs.lair.nn.impl.check;
 import devs.lair.nn.impl.model.layers.checks.LayerEmptyCheck;
 import devs.lair.nn.impl.model.network.NetworkParametersHolder;
 import devs.lair.nn.impl.model.network.checks.NetworkEmptyCheck;
+import devs.lair.nn.impl.model.network.checks.NetworkHasInputLayerCheck;
 import devs.lair.nn.impl.model.network.checks.NetworkHasOutputLayerCheck;
 import devs.lair.nn.impl.model.network.checks.NetworkSeedCheck;
 import devs.lair.nn.impl.model.neurons.checks.HolderActivationFunctionSetCheck;
@@ -26,19 +27,23 @@ public class ModelChecker {
     private static final Map<Class<?>, List<ItemCheck<?>>> chekersMap = new HashMap<>();
 
     static {
-        putCheckers(NeuronParametersHolder.class, List.of(
-                new HolderActivationFunctionSetCheck(),
-                new HolderWeightInitSetCheck()));
-
-        putCheckers(LayerModel.class, List.of(
-                new LayerEmptyCheck()));
-
         putCheckers(NetworkModel.class, List.of(
                 new NetworkEmptyCheck(),
-                new NetworkHasOutputLayerCheck()));
+                new NetworkHasOutputLayerCheck(),
+                new NetworkHasInputLayerCheck()
+        ));
 
         putCheckers(NetworkParametersHolder.class, List.of(
                 new NetworkSeedCheck()
+        ));
+
+        putCheckers(LayerModel.class, List.of(
+                new LayerEmptyCheck()
+        ));
+
+        putCheckers(NeuronParametersHolder.class, List.of(
+                new HolderActivationFunctionSetCheck(),
+                new HolderWeightInitSetCheck()
         ));
     }
 

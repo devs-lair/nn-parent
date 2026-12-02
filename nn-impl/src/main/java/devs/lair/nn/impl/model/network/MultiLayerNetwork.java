@@ -1,5 +1,6 @@
 package devs.lair.nn.impl.model.network;
 
+import devs.lair.nn.impl.model.layers.InputLayer;
 import devs.lair.nn.impl.model.layers.OutputLayer;
 import devs.lair.nn.intefaces.abstracts.AbstractNetworkModel;
 import devs.lair.nn.intefaces.abstracts.BaseNeuronParameters;
@@ -29,8 +30,12 @@ public class MultiLayerNetwork extends AbstractNetworkModel
 
     @Override
     public @NotNull MultiLayerNetwork addLayer(@NotNull LayerModel newLayer) {
+        if (newLayer instanceof InputLayer && hasInputLayer()) {
+            throw new IllegalStateException("Network can has only one Input Layer");
+        }
+
         if (hasOutputLayer()) {
-            throw new IllegalStateException("Can not add new layer after Output layer");
+            throw new IllegalStateException("Can not add a new layer after Output layer");
         }
 
         super.addLayer(newLayer);
@@ -48,6 +53,10 @@ public class MultiLayerNetwork extends AbstractNetworkModel
             throw new IllegalArgumentException("Output layer can be set only on last position");
         }
 
+        if (layer instanceof InputLayer && index != 0) {
+            throw new IllegalArgumentException("Input layer can be set only on first position");
+        }
+
         super.setLayerAt(index, layer);
     }
 
@@ -58,8 +67,18 @@ public class MultiLayerNetwork extends AbstractNetworkModel
                 : null;
     }
 
+    public @Nullable InputLayer getInputLayer() {
+        return !getLayers().isEmpty() && getLayers().getFirst() instanceof InputLayer inputLayer
+                ? inputLayer
+                : null;
+    }
+
     public boolean hasOutputLayer() {
         return getOutputLayer() != null;
+    }
+
+    public boolean hasInputLayer() {
+        return getInputLayer() != null;
     }
 
     @Override
