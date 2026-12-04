@@ -1,12 +1,13 @@
 package devs.lair.nn.impl.model.neurons;
 
 import devs.lair.nn.intefaces.enums.NeuronType;
+import devs.lair.nn.intefaces.item.Copyable;
 import devs.lair.nn.intefaces.model.LayerModel;
 import devs.lair.nn.intefaces.model.NeuronModel;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class TransparentNeuron implements NeuronModel {
+public class TransparentNeuron implements NeuronModel, Copyable<TransparentNeuron> {
     public static TransparentNeuron INSTANCE = new TransparentNeuron();
 
     private TransparentNeuron() {
@@ -35,5 +36,10 @@ public class TransparentNeuron implements NeuronModel {
     @Override
     public void setParent(@Nullable LayerModel parent) {
         //no op
+    }
+
+    @Override
+    public @NotNull TransparentNeuron copy() {
+        return INSTANCE;
     }
 }

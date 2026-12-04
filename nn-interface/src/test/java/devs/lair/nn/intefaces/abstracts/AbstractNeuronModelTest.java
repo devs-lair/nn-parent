@@ -9,6 +9,7 @@ import devs.lair.nn.intefaces.enums.NeuronType;
 import devs.lair.nn.intefaces.enums.WeightInitStrategy;
 import devs.lair.nn.intefaces.model.LayerModel;
 import devs.lair.nn.intefaces.model.NetworkModel;
+import devs.lair.nn.intefaces.model.NeuronModel;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -129,5 +130,22 @@ class AbstractNeuronModelTest {
         assertThat(layerModel).hasToString("Layer number 0 of " + "Network '%s'".formatted(myNetwork));
 
         assertThat(testNeuron).hasToString("Neuron number 0 of Layer number 0 of " + "Network '%s'".formatted(myNetwork));
+    }
+
+    @Test
+    @DisplayName("Copy constructor")
+    void copyable() {
+        AbstractNeuronModel original = new AbstractNeuronModel(NeuronType.BASIC) {};
+        LayerModel layerModel = new AbstractLayerModel(LayerType.DENSE) {};
+        original.setParent(layerModel);
+        original.setEnabled(false);
+
+        assertThat(original.getParent()).isEqualTo(layerModel);
+
+        NeuronModel copy = new AbstractNeuronModel(original) {};
+        assertThat(copy.getParent()).isNull();
+        assertThat(copy.isEnabled()).isFalse();
+        assertThat(copy.getType()).isEqualTo(NeuronType.BASIC);
+        assertThat(original.getParent()).isEqualTo(layerModel);
     }
 }

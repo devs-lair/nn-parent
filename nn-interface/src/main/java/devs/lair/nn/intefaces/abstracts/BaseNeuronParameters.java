@@ -16,6 +16,15 @@ public class BaseNeuronParameters implements NeuronParameters {
     private WeightInitStrategy weightInitStrategy;
     private ActivationFunction activationFunction;
 
+    public BaseNeuronParameters() {
+    }
+
+    public BaseNeuronParameters(@NotNull NeuronParameters other) {
+        this.weightInitStrategy = other.getWeightInitStrategy();
+        this.activationFunction = other.getActivationFunction();
+        this.customParameters = new HashMap<>(other.getCustomParameters());
+    }
+
     @Override
     public @Nullable WeightInitStrategy getWeightInitStrategy() {
         return weightInitStrategy;
@@ -66,6 +75,7 @@ public class BaseNeuronParameters implements NeuronParameters {
                 : Collections.unmodifiableMap(customParameters);
     }
 
+    //Maybe do not need now
     @Override
     public @NotNull NeuronParameters merge(@NotNull NeuronParameters other) {
         if (weightInitStrategy == null) {

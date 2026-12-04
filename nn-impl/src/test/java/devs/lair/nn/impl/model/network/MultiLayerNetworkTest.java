@@ -62,4 +62,19 @@ class MultiLayerNetworkTest {
 
         assertDoesNotThrow(()-> network.setLayerAt(1, new OutputLayer(LossFunction.MSE)));
     }
+
+    @Test
+    void copyable() {
+        MultiLayerNetwork network = new MultiLayerNetwork();
+        network.setName("MyNetwork").setSeed(101).setWeightInitStrategy(WeightInitStrategy.CUSTOM);
+        network.addLayers(List.of(new DenseLayer(4), new DenseLayer(5)));
+
+        MultiLayerNetwork copy = network.copy();
+        assertThat(copy.getSeed()).isEqualTo(101);
+        assertThat(copy.getName()).isEqualTo(network.getName());
+        assertThat(copy.getNeuronParameters().getWeightInitStrategy()).isEqualTo(WeightInitStrategy.CUSTOM);
+        assertThat(copy.getLayersCount()).isEqualTo(network.getLayersCount());
+        assertThat(copy.getLayerAt(0).getNeuronsCount()).isEqualTo(network.getLayerAt(0).getNeuronsCount());
+    }
+
 }

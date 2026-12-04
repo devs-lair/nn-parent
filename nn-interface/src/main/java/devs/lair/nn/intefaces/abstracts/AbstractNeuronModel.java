@@ -18,6 +18,14 @@ public abstract class AbstractNeuronModel extends BaseNeuronParameters implement
         this.type = type;
     }
 
+    protected AbstractNeuronModel(@NotNull AbstractNeuronModel other) {
+        super(other);
+
+        this.type = other.getType();
+        this.enabled = other.isEnabled();
+        this.layer = null;
+    }
+
     @Override
     public @NotNull NeuronType getType() {
         return type;

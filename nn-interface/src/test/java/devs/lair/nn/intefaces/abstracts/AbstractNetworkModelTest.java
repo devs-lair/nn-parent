@@ -1,6 +1,9 @@
 package devs.lair.nn.intefaces.abstracts;
 
 import devs.lair.nn.intefaces.abstracts.proto.LayerWithParameters;
+import devs.lair.nn.intefaces.abstracts.proto.TestLayer;
+import devs.lair.nn.intefaces.abstracts.proto.TestNetwork;
+import devs.lair.nn.intefaces.abstracts.proto.TestNeuron;
 import devs.lair.nn.intefaces.enums.LayerType;
 import devs.lair.nn.intefaces.enums.NetworkType;
 import devs.lair.nn.intefaces.model.LayerModel;
@@ -98,6 +101,27 @@ class AbstractNetworkModelTest {
         assertThat(layer3.getParent()).isEqualTo(network);
         assertThat(network.getLayerAt(1)).isEqualTo(layer3);
         assertThat(network.getLayerAt(1)).isEqualTo(layer3);
+    }
 
+    @Test
+    @DisplayName("Copyable")
+    void copyable() {
+        TestNetwork original = new TestNetwork();
+        String myNetwork = "MyNetwork";
+
+        original
+                .addLayer(new TestLayer()
+                        .addNeuron(new TestNeuron())
+                        .addNeuron(new TestNeuron()))
+                .addLayer(new TestLayer());
+        original.setName(myNetwork);
+
+
+        TestNetwork copy = new TestNetwork(original);
+        assertThat(copy.getName()).isEqualTo(original.getName());
+        assertThat(copy.getUuid()).isNotEqualTo(original.getUuid());
+        assertThat(copy.getLayersCount()).isEqualTo(original.getLayersCount());
+        assertThat(copy.getLayerAt(0)).isNotEqualTo(original.getLayerAt(0));
+        assertThat(copy.getLayerAt(0).getNeuronsCount()).isEqualTo(2);
     }
 }

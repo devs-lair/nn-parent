@@ -8,17 +8,17 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Map;
 
 public interface NeuronParameters extends NeuronParametersHolder {
-    @Nullable WeightInitStrategy getWeightInitStrategy();
-
     @NotNull NeuronParameters setWeightInitStrategy(@Nullable WeightInitStrategy weightInitStrategy);
-
-    @Nullable ActivationFunction getActivationFunction();
 
     @NotNull NeuronParameters setActivationFunction(@Nullable ActivationFunction activationFunction);
 
     @NotNull NeuronParameters setCustomParameter(@NotNull String key, @Nullable Object value);
 
     @NotNull NeuronParameters merge(@NotNull NeuronParameters other);
+
+    @Nullable WeightInitStrategy getWeightInitStrategy();
+
+    @Nullable ActivationFunction getActivationFunction();
 
     @Nullable Object getCustomParameter(@NotNull String key);
 

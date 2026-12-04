@@ -1,6 +1,7 @@
 package devs.lair.nn.intefaces.abstracts;
 
 import devs.lair.nn.intefaces.enums.LayerType;
+import devs.lair.nn.intefaces.item.Copyable;
 import devs.lair.nn.intefaces.model.LayerModel;
 import devs.lair.nn.intefaces.model.NetworkModel;
 import devs.lair.nn.intefaces.model.NeuronModel;
@@ -22,6 +23,19 @@ public abstract class AbstractLayerModel implements LayerModel {
 
     protected AbstractLayerModel(@NotNull LayerType type) {
         this.type = type;
+    }
+
+    protected AbstractLayerModel(@NotNull LayerModel other) {
+        this(other.getType());
+        this.network = null;
+
+        for (NeuronModel neuron : other.getNeurons()) {
+            if (neuron instanceof Copyable<?> copyable
+                    && copyable.copy() instanceof NeuronModel copy) {
+
+                addNeuron(copy);
+            }
+        }
     }
 
     @Override

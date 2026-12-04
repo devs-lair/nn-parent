@@ -2,6 +2,7 @@ package devs.lair.nn.intefaces.abstracts;
 
 import devs.lair.nn.intefaces.abstracts.proto.LayerWithParameters;
 import devs.lair.nn.intefaces.abstracts.proto.NetworkWithParameters;
+import devs.lair.nn.intefaces.abstracts.proto.TestLayer;
 import devs.lair.nn.intefaces.abstracts.proto.TestNeuron;
 import devs.lair.nn.intefaces.enums.*;
 import devs.lair.nn.intefaces.model.LayerModel;
@@ -109,8 +110,8 @@ class AbstractLayerModelTest {
     @Test
     @DisplayName("Relationships")
     void directCaleSetParent() {
-        NetworkModel firstModel = new AbstractNetworkModel(NetworkType.MULTILAYER);
-        NetworkModel secondModel = new AbstractNetworkModel(NetworkType.MULTILAYER);
+        NetworkModel firstModel = new AbstractNetworkModel(NetworkType.MULTILAYER) {};
+        NetworkModel secondModel = new AbstractNetworkModel(NetworkType.MULTILAYER) {};
 
         LayerModel layer = new AbstractLayerModel(LayerType.DENSE) {
         };
@@ -147,5 +148,24 @@ class AbstractLayerModelTest {
         assertThat(layer.getNeuronAt(1)).isEqualTo(historic);
         assertThat(layer.getNeuronAt(0)).isEqualTo(historic);
 
+    }
+
+    @Test
+    @DisplayName("Copyable")
+    void copyable() {
+        TestLayer original = new TestLayer();
+        AbstractNetworkModel networkModel = new AbstractNetworkModel(NetworkType.MULTILAYER) {};
+
+        networkModel.addLayer(original);
+        original
+                .addNeuron(new TestNeuron())
+                .addNeuron(new TestNeuron())
+                .addNeuron(new TestNeuron());
+
+        TestLayer copy = new TestLayer(original);
+        assertThat(copy.getNeuronsCount()).isEqualTo(original.getNeuronsCount());
+        assertThat(copy.getParent()).isNull();
+        assertThat(copy.getType()).isEqualTo(original.getType());
+        assertThat(original.getParent()).isEqualTo(networkModel);
     }
 }

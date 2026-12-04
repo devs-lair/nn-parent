@@ -1,24 +1,36 @@
 package devs.lair.nn.intefaces.abstracts;
 
 import devs.lair.nn.intefaces.enums.NetworkType;
-import devs.lair.nn.intefaces.item.NameHolder;
-import devs.lair.nn.intefaces.item.UuidHolder;
+import devs.lair.nn.intefaces.item.Copyable;
 import devs.lair.nn.intefaces.model.LayerModel;
 import devs.lair.nn.intefaces.model.NetworkModel;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
 
-public class AbstractNetworkModel implements NetworkModel {
+public abstract class AbstractNetworkModel implements NetworkModel {
     private final UUID uuid;
     private final NetworkType type;
     private final List<LayerModel> layers = new ArrayList<>();
 
     private String name = NetworkModel.UNNAMED;
 
-    public AbstractNetworkModel(@NotNull NetworkType type) {
+    protected AbstractNetworkModel(@NotNull NetworkType type) {
         this.uuid = UUID.randomUUID();
         this.type = type;
+    }
+
+    protected AbstractNetworkModel(@NotNull AbstractNetworkModel other) {
+        this.uuid = UUID.randomUUID();
+        this.type = other.getType();
+        this.name = other.getName();
+
+        for (LayerModel layer : other.getLayers()) {
+            if (layer instanceof Copyable<?> copyable
+                    && copyable.copy() instanceof LayerModel copy) {
+                addLayer(copy);
+            }
+        }
     }
 
     @Override

@@ -3,11 +3,14 @@ package devs.lair.nn.impl.model.network;
 import devs.lair.nn.impl.model.layers.InputLayer;
 import devs.lair.nn.impl.model.layers.OutputLayer;
 import devs.lair.nn.intefaces.abstracts.AbstractNetworkModel;
+import devs.lair.nn.intefaces.abstracts.BaseNetworkParameters;
 import devs.lair.nn.intefaces.abstracts.BaseNeuronParameters;
 import devs.lair.nn.intefaces.enums.ActivationFunction;
 import devs.lair.nn.intefaces.enums.NetworkType;
 import devs.lair.nn.intefaces.enums.WeightInitStrategy;
+import devs.lair.nn.intefaces.item.Copyable;
 import devs.lair.nn.intefaces.model.LayerModel;
+import devs.lair.nn.intefaces.model.NetworkParametersHolder;
 import devs.lair.nn.intefaces.model.NeuronParameters;
 import devs.lair.nn.intefaces.model.NeuronParametersHolder;
 import org.jetbrains.annotations.NotNull;
@@ -16,16 +19,23 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public class MultiLayerNetwork extends AbstractNetworkModel
-        implements NeuronParametersHolder, NetworkParametersHolder {
+        implements NeuronParametersHolder, NetworkParametersHolder, Copyable<MultiLayerNetwork> {
 
     private final NeuronParameters neuronParameters;
-    private final NetworkParameters networkParameters;
+    private final BaseNetworkParameters networkParameters;
 
     public MultiLayerNetwork() {
         super(NetworkType.MULTILAYER);
 
         this.neuronParameters = new BaseNeuronParameters();
-        this.networkParameters = new NetworkParameters();
+        this.networkParameters = new BaseNetworkParameters();
+    }
+
+    public MultiLayerNetwork(@NotNull MultiLayerNetwork other) {
+        super(other);
+
+        this.neuronParameters = new BaseNeuronParameters(other.getNeuronParameters());
+        this.networkParameters = new BaseNetworkParameters(other.getNetworkParameters());
     }
 
     @Override
@@ -93,7 +103,7 @@ public class MultiLayerNetwork extends AbstractNetworkModel
     }
 
     @Override
-    public @NotNull NetworkParameters getNetworkParameters() {
+    public @NotNull BaseNetworkParameters getNetworkParameters() {
         return networkParameters;
     }
 
@@ -114,5 +124,10 @@ public class MultiLayerNetwork extends AbstractNetworkModel
 
     public @Nullable Integer getSeed() {
         return networkParameters.getSeed();
+    }
+
+    @Override
+    public @NotNull MultiLayerNetwork copy() {
+        return new MultiLayerNetwork(this);
     }
 }

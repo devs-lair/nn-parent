@@ -3,8 +3,8 @@ package devs.lair.nn.impl.model.network.checks;
 import devs.lair.nn.impl.check.ItemCheckResult;
 import devs.lair.nn.impl.check.ItemCheckResultLevel;
 import devs.lair.nn.impl.check.PedanticCheck;
-import devs.lair.nn.impl.model.network.NetworkParameters;
-import devs.lair.nn.impl.model.network.NetworkParametersHolder;
+import devs.lair.nn.intefaces.model.NetworkParameters;
+import devs.lair.nn.intefaces.model.NetworkParametersHolder;
 import org.jetbrains.annotations.NotNull;
 
 public class NetworkSeedCheck extends PedanticCheck<NetworkParametersHolder> {

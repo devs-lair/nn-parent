@@ -92,5 +92,19 @@ class BaseNeuronParametersTest {
                 .isEqualTo(WeightInitStrategy.XAVIER);
     }
 
+    @Test
+    @DisplayName("Copyable")
+    void copyable() {
+        BaseNeuronParameters original = new BaseNeuronParameters();
+        original.setActivationFunction(ActivationFunction.CUSTOM);
+        original.setWeightInitStrategy(WeightInitStrategy.CUSTOM);
+        String myParameter = "MyParameter";
+        original.setCustomParameter(myParameter, true);
 
+        BaseNeuronParameters copy = new BaseNeuronParameters(original);
+        assertThat(copy.getActivationFunction()).isEqualTo(original.getActivationFunction());
+        assertThat(copy.getWeightInitStrategy()).isEqualTo(original.getWeightInitStrategy());
+        assertThat(copy.getCustomParameters()).isNotNull().isNotEmpty().hasSize(1);
+        assertThat(copy.getCustomParameter(myParameter)).isEqualTo(true);
+    }
 }

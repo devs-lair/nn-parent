@@ -1,7 +1,6 @@
 package devs.lair.nn.impl.check;
 
 import devs.lair.nn.impl.model.layers.checks.LayerEmptyCheck;
-import devs.lair.nn.impl.model.network.NetworkParametersHolder;
 import devs.lair.nn.impl.model.network.checks.NetworkEmptyCheck;
 import devs.lair.nn.impl.model.network.checks.NetworkHasInputLayerCheck;
 import devs.lair.nn.impl.model.network.checks.NetworkHasOutputLayerCheck;
@@ -13,6 +12,7 @@ import devs.lair.nn.intefaces.item.ModelItem;
 import devs.lair.nn.intefaces.item.ParentFor;
 import devs.lair.nn.intefaces.model.LayerModel;
 import devs.lair.nn.intefaces.model.NetworkModel;
+import devs.lair.nn.intefaces.model.NetworkParametersHolder;
 import devs.lair.nn.intefaces.model.NeuronParametersHolder;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;

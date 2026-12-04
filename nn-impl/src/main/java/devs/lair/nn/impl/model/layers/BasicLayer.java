@@ -15,14 +15,19 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class BasicLayer extends AbstractLayerModel
-        implements NeuronParametersHolder {
+public class BasicLayer extends AbstractLayerModel implements NeuronParametersHolder {
 
     private final NeuronParameters neuronParameters;
 
     public BasicLayer(@NotNull LayerType type) {
         super(type);
         this.neuronParameters = new BaseNeuronParameters();
+    }
+
+    public BasicLayer(@NotNull BasicLayer other) {
+        super(other);
+
+        this.neuronParameters = new BaseNeuronParameters(other.getNeuronParameters());
     }
 
     @Override
