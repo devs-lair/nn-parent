@@ -28,6 +28,8 @@ public class MainContentComponent extends JPanel {
             if (tabs.getTabCount() == 0) {
                 remove(0);
                 add(emptyLabel);
+                validate();
+                repaint();
             }
         });
 

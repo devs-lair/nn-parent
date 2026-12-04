@@ -6,6 +6,7 @@ import devs.lair.nn.intefaces.item.NameHolder;
 import devs.lair.nn.intefaces.item.UuidHolder;
 import org.greenrobot.eventbus.EventBus;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import javax.swing.*;
 import java.util.UUID;
@@ -20,8 +21,7 @@ public class ProjectItem<T extends UuidHolder & NameHolder> implements HasTabCom
     private boolean hasChanges = false;
 
     //TODO : name and type from content, project item just ui wrapper
-    public ProjectItem(@NotNull String name,
-                       @NotNull ProjectItemType type,
+    public ProjectItem(@NotNull ProjectItemType type,
                        @NotNull T content) {
         this.type = type;
         this.content = content;
@@ -62,5 +62,10 @@ public class ProjectItem<T extends UuidHolder & NameHolder> implements HasTabCom
     @Override
     public @NotNull String getTabTitle() {
         return content.getName();
+    }
+
+    @Override
+    public @Nullable Icon getIcon() {
+        return type.getIcon();
     }
 }

@@ -1,17 +1,25 @@
 package devs.lair.idenn.ui.maincontent;
 
+import devs.lair.idenn.ui.componets.tabs.CloseableTabComponent;
 import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
+import java.awt.*;
 
+//TODO need remove hover on tab
 public class MainTabs extends JTabbedPane {
 
     public void open(@NotNull HasTabComponent view) {
         if (!isOpen(view)) {
-            add(view.getTabTitle(), view.getComponent());
+            add(view);
         }
 
         focusOn(view);
+    }
+
+    public void add(@NotNull HasTabComponent view) {
+        add(view.getComponent());
+        setTabComponentAt(indexOf(view), new CloseableTabComponent(view, () -> close(view)));
     }
 
     public void focusOn(@NotNull HasTabComponent view) {
@@ -28,13 +36,17 @@ public class MainTabs extends JTabbedPane {
 
     public void onRename(@NotNull HasTabComponent view) {
         if (isOpen(view)) {
-            setTitleAt(indexOf(view), view.getTabTitle());
+            Component tabComponentAt = getTabComponentAt(indexOf(view));
+            if (tabComponentAt instanceof CloseableTabComponent tabComponent) {
+                tabComponent.setTitle(view.getTabTitle());
+            }
         }
     }
 
     public void close(@NotNull HasTabComponent view) {
         if (isOpen(view)) {
-            removeTabAt(indexOf(view));
+            int index = indexOf(view);
+            remove(index);
         }
     }
 }

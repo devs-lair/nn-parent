@@ -45,8 +45,8 @@ public class IdeIcons {
     }
 
     public static Image iconToImage(Icon icon) {
-        if (icon instanceof ImageIcon) {
-            return ((ImageIcon) icon).getImage();
+        if (icon instanceof ImageIcon imageIcon) {
+            return imageIcon.getImage();
         }
 
         if (icon instanceof FontIcon fontIcon) {

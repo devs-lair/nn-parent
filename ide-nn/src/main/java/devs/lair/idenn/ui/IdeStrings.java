@@ -35,6 +35,8 @@ public class IdeStrings {
         String EXPAND_PROJECT_TREE = bundle.getString("action.ExpandAll");
         String RENAME = bundle.getString("action.Rename");
         String RENAME_TOOLTIP = bundle.getString("action.Rename.tooltip");
+        String EDIT = bundle.getString("action.Edit.name");
+        String EDIT_TOOLTIP = bundle.getString("action.Edit.tooltip");
     }
 
     public interface Menus {

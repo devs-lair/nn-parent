@@ -16,12 +16,13 @@ public class ProjectToolbar extends IdeComponentToolBar {
         super(ownerComponent);
 
         setName(IdeUiNames.PROJECT_TOOLBAR);
-        setOrientation(JToolBar.HORIZONTAL);
+        setOrientation(SwingConstants.HORIZONTAL);
         setFloatable(false);
         setBorder(IdeBorders.bottomBorder(IdeColors.DEFAULT_BORDER_COLOR));
 
         add(IdeActions.getAction(AddProjectItemAction.class));
         add(IdeActions.getAction(RemoveProjectItemAction.class));
+        add(IdeActions.getAction(EditProjectItemAction.class));
         add(IdeActions.getAction(CloneProjectItemAction.class));
         add(Box.createHorizontalGlue());
 

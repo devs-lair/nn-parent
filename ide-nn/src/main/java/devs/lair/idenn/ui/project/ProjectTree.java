@@ -11,10 +11,7 @@ import devs.lair.idenn.ui.componets.tree.IdeTreeCellRenderer;
 import devs.lair.idenn.ui.keys.IdeUIKeys;
 import devs.lair.idenn.ui.keys.IdeUiNames;
 import devs.lair.idenn.ui.maincontent.HasTabComponent;
-import devs.lair.idenn.ui.project.actions.AddProjectItemAction;
-import devs.lair.idenn.ui.project.actions.CloneProjectItemAction;
-import devs.lair.idenn.ui.project.actions.RemoveProjectItemAction;
-import devs.lair.idenn.ui.project.actions.RenameProjectItemAction;
+import devs.lair.idenn.ui.project.actions.*;
 import devs.lair.idenn.ui.project.nodes.ProjectItemNode;
 import devs.lair.idenn.ui.project.nodes.ProjectTreeCategoryNode;
 import devs.lair.idenn.ui.project.nodes.ProjectTreeRoot;
@@ -99,6 +96,7 @@ public class ProjectTree extends JTree {
         //KeyStroke register by toolbar
         popupMenu.add(IdeActions.getAction(AddProjectItemAction.class), false);
         popupMenu.add(IdeActions.getAction(RemoveProjectItemAction.class), false);
+        popupMenu.add(IdeActions.getAction(EditProjectItemAction.class), false);
         popupMenu.add(IdeActions.getAction(CloneProjectItemAction.class), false);
 
         //Only popup items

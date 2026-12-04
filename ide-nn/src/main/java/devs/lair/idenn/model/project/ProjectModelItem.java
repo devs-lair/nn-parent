@@ -15,7 +15,7 @@ public class ProjectModelItem extends ProjectItem<NetworkModel> {
     private final JLabel label = new JLabel();
 
     public ProjectModelItem(@NotNull String name, @Nullable NetworkModel content) {
-        super(name, ProjectItemType.MODEL, createContentIfNull(name, content));
+        super(ProjectItemType.MODEL, createContentIfNull(name, content));
     }
 
     private static @NotNull NetworkModel createContentIfNull(@NotNull String name, @Nullable NetworkModel content) {

@@ -37,6 +37,14 @@ public class RemoveProjectItemAction extends IdeAction implements UpdatableActio
             return;
         }
 
+        int result = JOptionPane.showConfirmDialog(null,
+                "Are sure want to delete item?",
+                "Confirm delete", JOptionPane.YES_NO_OPTION);
+
+        if (result != 0) {
+            return;
+        }
+
         ProjectTree projectTree = IdeMainFrame.getByKeyOrThrow(IdeUIKeys.PROJECT_TREE);
         DefaultMutableTreeNode selectedNode = projectTree.getSelectedNode();
 

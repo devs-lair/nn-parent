@@ -28,7 +28,7 @@ public class ProjectItemService implements IProjectItemsService {
             return new ProjectModelItem(name, null);
         }
 
-        return new ProjectItem<>(name, type, new ProjectItemContent(name));
+        return new ProjectItem<>(type, new ProjectItemContent(name));
     }
 
 

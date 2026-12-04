@@ -21,6 +21,7 @@ public class IdeActions {
         registerAction(new CollapseProjectTreeAction());
         registerAction(new ProjectTreeToggleAction());
         registerAction(new RenameProjectItemAction());
+        registerAction(new EditProjectItemAction());
     }
 
     private IdeActions() {
