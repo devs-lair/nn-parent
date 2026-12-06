@@ -1,13 +1,18 @@
 package devs.lair.idenn.ui.maincontent;
 
 import devs.lair.idenn.ui.componets.tabs.CloseableTabComponent;
+import devs.lair.idenn.ui.componets.tabs.DnDTabbedPane;
 import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
 import java.awt.*;
 
 //TODO need remove hover on tab
-public class MainTabs extends JTabbedPane {
+public class MainTabs extends DnDTabbedPane {
+
+    public MainTabs() {
+        setTabLayoutPolicy(JTabbedPane.SCROLL_TAB_LAYOUT);
+    }
 
     public void open(@NotNull HasTabComponent view) {
         if (!isOpen(view)) {

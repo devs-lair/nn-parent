@@ -4,6 +4,7 @@ import devs.lair.nn.impl.model.layers.DenseLayer;
 import devs.lair.nn.impl.model.layers.InputLayer;
 import devs.lair.nn.impl.model.layers.OutputLayer;
 import devs.lair.nn.impl.model.network.MultiLayerNetwork;
+import devs.lair.nn.intefaces.item.Copyable;
 import devs.lair.nn.intefaces.model.NetworkModel;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -11,7 +12,7 @@ import org.jetbrains.annotations.Nullable;
 import javax.swing.*;
 import java.util.List;
 
-public class ProjectModelItem extends ProjectItem<NetworkModel> {
+public class ProjectModelItem extends ProjectItem<NetworkModel> implements Copyable<ProjectModelItem> {
     private final JLabel label = new JLabel();
 
     public ProjectModelItem(@NotNull String name, @Nullable NetworkModel content) {
@@ -35,5 +36,17 @@ public class ProjectModelItem extends ProjectItem<NetworkModel> {
     public @NotNull JComponent getComponent() {
         label.setText(getContent().toString());
         return label;
+    }
+
+    @Override
+    public @NotNull ProjectModelItem copy() throws IllegalStateException {
+        if (getContent() instanceof Copyable<?> copyable) {
+            Copyable<?> contentCopy = copyable.copy();
+            if (contentCopy instanceof NetworkModel copyModel) {
+                return new ProjectModelItem(this.getName(), copyModel);
+            }
+        }
+
+        throw new IllegalStateException("Can not copy content");
     }
 }

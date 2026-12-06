@@ -1,5 +1,7 @@
 package devs.lair.idenn.ui.componets.tabs;
 
+import org.jetbrains.annotations.NotNull;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.datatransfer.DataFlavor;
@@ -7,6 +9,7 @@ import java.awt.datatransfer.Transferable;
 import java.awt.dnd.*;
 import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
+import java.util.Objects;
 
 public class DnDTabbedPane extends JTabbedPane {
     private static final int LINEWIDTH = 3;
@@ -17,9 +20,9 @@ public class DnDTabbedPane extends JTabbedPane {
     private final GhostGlassPane glassPane = new GhostGlassPane();
     private final Rectangle2D lineRect = new Rectangle2D.Double();
 
-    private boolean isDrawRect = false;
     private TabAcceptor acceptor = null;
-    private boolean m_hasGhost = true;
+    private boolean isDrawRect = false;
+    private boolean hasGhost = true;
 
     public DnDTabbedPane() {
         super();
@@ -71,269 +74,45 @@ public class DnDTabbedPane extends JTabbedPane {
             initGlassPane(e.getComponent(), e.getDragOrigin(), dragTabIndex);
             try {
                 e.startDrag(DragSource.DefaultMoveDrop,
-                        new TabTransferable(DnDTabbedPane.this, dragTabIndex), dsl);
+                        new TabTransferable(dragTabIndex), dsl);
             } catch (InvalidDnDOperationException ignored) {
-
+                //must not happen
             }
         };
 
-        //dropTarget =
         new DropTarget(this, DnDConstants.ACTION_COPY_OR_MOVE, new CDropTargetListener(), true);
         new DragSource().createDefaultDragGestureRecognizer(this, DnDConstants.ACTION_COPY_OR_MOVE, dgl);
         acceptor = (component, index) -> true;
     }
 
-    public TabAcceptor getAcceptor() {
-        return acceptor;
-    }
-
-    public void setAcceptor(TabAcceptor a_value) {
-        acceptor = a_value;
-    }
-
-    private TabTransferData getTabTransferData(DropTargetDropEvent a_event) {
+    private TabTransferData getTabTransferData(DragSourceDragEvent event) {
         try {
-            TabTransferData data = (TabTransferData) a_event.getTransferable().getTransferData(flavor);
-            return data;
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        return null;
-    }
-
-    private TabTransferData getTabTransferData(DropTargetDragEvent a_event) {
-        try {
-            TabTransferData data = (TabTransferData) a_event.getTransferable().getTransferData(flavor);
-            return data;
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        return null;
-    }
-
-    private TabTransferData getTabTransferData(DragSourceDragEvent a_event) {
-        try {
-            TabTransferData data = (TabTransferData) a_event.getDragSourceContext()
+            return (TabTransferData) event.getDragSourceContext()
                     .getTransferable().getTransferData(flavor);
-            return data;
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (Exception ignored) {
+            return null;
         }
-
-        return null;
     }
 
-    private Point buildGhostLocation(Point a_location) {
-        Point retval = new Point(a_location);
+    private Point buildGhostLocation(Point aLocation) {
+        Point retval = new Point(aLocation);
 
-        switch (getTabPlacement()) {
-            case JTabbedPane.TOP: {
-                retval.y = 1;
-                retval.x -= glassPane.getGhostWidth() / 2;
-            }
-            break;
+        //Only top now
+        retval.y = 1;
+        retval.x -= glassPane.getGhostWidth() / 2;
 
-            case JTabbedPane.BOTTOM: {
-                retval.y = getHeight() - 1 - glassPane.getGhostHeight();
-                retval.x -= glassPane.getGhostWidth() / 2;
-            }
-            break;
-
-            case JTabbedPane.LEFT: {
-                retval.x = 1;
-                retval.y -= glassPane.getGhostHeight() / 2;
-            }
-            break;
-
-            case JTabbedPane.RIGHT: {
-                retval.x = getWidth() - 1 - glassPane.getGhostWidth();
-                retval.y -= glassPane.getGhostHeight() / 2;
-            }
-            break;
-        } // switch
-
-        retval = SwingUtilities.convertPoint(DnDTabbedPane.this,
-                retval, glassPane);
-        return retval;
-    }
-
-    public void setPaintGhost(boolean flag) {
-        m_hasGhost = flag;
+        return SwingUtilities.convertPoint(this, retval, glassPane);
     }
 
     public boolean hasGhost() {
-        return m_hasGhost;
+        return hasGhost;
     }
 
-    /**
-     * returns potential index for drop.
-     *
-     * @param a_point point given in the drop site component's coordinate
-     * @return returns potential index for drop.
-     */
-    private int getTargetTabIndex(Point a_point) {
-        boolean isTopOrBottom = getTabPlacement() == JTabbedPane.TOP
-                || getTabPlacement() == JTabbedPane.BOTTOM;
-
-        // if the pane is empty, the target index is always zero.
-        if (getTabCount() == 0) {
-            return 0;
-        } // if
-
-        for (int i = 0; i < getTabCount(); i++) {
-            Rectangle r = getBoundsAt(i);
-            if (isTopOrBottom) {
-                r.setRect(r.x - (double) r.width / 2, r.y, r.width, r.height);
-            } else {
-                r.setRect(r.x, r.y - r.height / 2, r.width, r.height);
-            } // if-else
-
-            if (r.contains(a_point)) {
-                return i;
-            } // if
-        } // for
-
-        Rectangle r = getBoundsAt(getTabCount() - 1);
-        if (isTopOrBottom) {
-            int x = r.x + r.width / 2;
-            r.setRect(x, r.y, getWidth() - x, r.height);
-        } else {
-            int y = r.y + r.height / 2;
-            r.setRect(r.x, y, r.width, getHeight() - y);
-        } // if-else
-
-        return r.contains(a_point) ? getTabCount() : -1;
-    }
-
-    private void convertTab(TabTransferData a_data, int a_targetIndex) {
-        DnDTabbedPane source = a_data.getTabbedPane();
-        int sourceIndex = a_data.getTabIndex();
-        if (sourceIndex < 0) {
-            return;
-        } // if
-
-        Component cmp = source.getComponentAt(sourceIndex);
-        Component tabComponentAt = source.getTabComponentAt(sourceIndex);
-        if (this != source) {
-            source.remove(sourceIndex);
-
-            if (a_targetIndex == getTabCount()) {
-                add(cmp);
-                setTabComponentAt(indexOfComponent(cmp), tabComponentAt);
-            } else {
-                if (a_targetIndex < 0) {
-                    a_targetIndex = 0;
-                } // if
-
-                insertTab("", null, cmp, null, a_targetIndex);
-                setTabComponentAt(a_targetIndex, tabComponentAt);
-
-            } // if
-
-            setSelectedComponent(cmp);
-            // System.out.println("press="+sourceIndex+" next="+a_targetIndex);
-            return;
-        } // if
-
-        if (a_targetIndex < 0 || sourceIndex == a_targetIndex) {
-            //System.out.println("press="+prev+" next="+next);
-            return;
-        } // if
-
-        if (a_targetIndex == getTabCount()) {
-            //System.out.println("last: press="+prev+" next="+next);
-            source.remove(sourceIndex);
-            add(cmp);
-            setTabComponentAt(indexOfComponent(cmp), tabComponentAt);
-            setSelectedIndex(getTabCount() - 1);
-        } else if (sourceIndex > a_targetIndex) {
-            //System.out.println("   >: press="+prev+" next="+next);
-            source.remove(sourceIndex);
-            insertTab("", null, cmp, null, a_targetIndex);
-            setTabComponentAt(a_targetIndex, tabComponentAt);
-            setSelectedIndex(a_targetIndex);
-        } else {
-            //System.out.println("   <: press="+prev+" next="+next);
-            source.remove(sourceIndex);
-            insertTab("", null, cmp, null, a_targetIndex - 1);
-            setTabComponentAt(a_targetIndex - 1, tabComponentAt);
-            setSelectedIndex(a_targetIndex - 1);
-        }
-    }
-
-    private void initTargetLeftRightLine(int next, TabTransferData a_data) {
-        if (next < 0) {
-            lineRect.setRect(0, 0, 0, 0);
-            isDrawRect = false;
-            return;
-        } // if
-
-        if ((a_data.getTabbedPane() == this)
-                && (a_data.getTabIndex() == next
-                || next - a_data.getTabIndex() == 1)) {
-            lineRect.setRect(0, 0, 0, 0);
-            isDrawRect = false;
-        } else if (getTabCount() == 0) {
-            lineRect.setRect(0, 0, 0, 0);
-            isDrawRect = false;
-            return;
-        } else if (next == 0) {
-            Rectangle rect = getBoundsAt(0);
-            lineRect.setRect(-LINEWIDTH / 2, rect.y, LINEWIDTH, rect.height);
-            isDrawRect = true;
-        } else if (next == getTabCount()) {
-            Rectangle rect = getBoundsAt(getTabCount() - 1);
-            lineRect.setRect(rect.x + rect.width - LINEWIDTH / 2, rect.y,
-                    LINEWIDTH, rect.height);
-            isDrawRect = true;
-        } else {
-            Rectangle rect = getBoundsAt(next - 1);
-            lineRect.setRect(rect.x + rect.width - LINEWIDTH / 2, rect.y,
-                    LINEWIDTH, rect.height);
-            isDrawRect = true;
-        }
-    }
-
-    private void initTargetTopBottomLine(int next, TabTransferData a_data) {
-        if (next < 0) {
-            lineRect.setRect(0, 0, 0, 0);
-            isDrawRect = false;
-            return;
-        } // if
-
-        if ((a_data.getTabbedPane() == this)
-                && (a_data.getTabIndex() == next
-                || next - a_data.getTabIndex() == 1)) {
-            lineRect.setRect(0, 0, 0, 0);
-            isDrawRect = false;
-        } else if (getTabCount() == 0) {
-            lineRect.setRect(0, 0, 0, 0);
-            isDrawRect = false;
-            return;
-        } else if (next == getTabCount()) {
-            Rectangle rect = getBoundsAt(getTabCount() - 1);
-            lineRect.setRect(rect.x, rect.y + rect.height - LINEWIDTH / 2,
-                    rect.width, LINEWIDTH);
-            isDrawRect = true;
-        } else if (next == 0) {
-            Rectangle rect = getBoundsAt(0);
-            lineRect.setRect(rect.x, -LINEWIDTH / 2, rect.width, LINEWIDTH);
-            isDrawRect = true;
-        } else {
-            Rectangle rect = getBoundsAt(next - 1);
-            lineRect.setRect(rect.x, rect.y + rect.height - LINEWIDTH / 2,
-                    rect.width, LINEWIDTH);
-            isDrawRect = true;
-        }
-    }
-
-    private void initGlassPane(Component c, Point tabPt, int a_tabIndex) {
+    private void initGlassPane(Component c, Point tabPt, int tabIndex) {
         //Point p = (Point) pt.clone();
         getRootPane().setGlassPane(glassPane);
         if (hasGhost()) {
-            Rectangle rect = getBoundsAt(a_tabIndex);
+            Rectangle rect = getBoundsAt(tabIndex);
             BufferedImage image = new BufferedImage(c.getWidth(),
                     c.getHeight(), BufferedImage.TYPE_INT_ARGB);
             Graphics g = image.getGraphics();
@@ -346,11 +125,8 @@ public class DnDTabbedPane extends JTabbedPane {
         glassPane.setVisible(true);
     }
 
-    private Rectangle getTabAreaBound() {
-        Rectangle lastTab = getUI().getTabBounds(this, getTabCount() - 1);
-        return new Rectangle(0, 0, getWidth(), lastTab.y + lastTab.height);
-    }
 
+    @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
 
@@ -358,23 +134,66 @@ public class DnDTabbedPane extends JTabbedPane {
             Graphics2D g2 = (Graphics2D) g;
             g2.setPaint(lineColor);
             g2.fill(lineRect);
-        } // if
+        }
     }
 
     public interface TabAcceptor {
-        boolean isDropAcceptable(DnDTabbedPane a_component, int a_index);
+        boolean isDropAcceptable(DnDTabbedPane component, int index);
     }
 
-    class TabTransferable implements Transferable {
-        private TabTransferData m_data = null;
+    private record TabTransferData(DnDTabbedPane tabbedPane, int tabIndex) {
+    }
 
-        public TabTransferable(DnDTabbedPane a_tabbedPane, int a_tabIndex) {
-            m_data = new TabTransferData(DnDTabbedPane.this, a_tabIndex);
+    private static class GhostGlassPane extends JPanel {
+
+        private final AlphaComposite composite;
+        private final Point location = new Point(0, 0);
+        private BufferedImage draggingGhost = null;
+
+        public GhostGlassPane() {
+            setOpaque(false);
+            composite = AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.7f);
         }
 
-        public Object getTransferData(DataFlavor flavor) {
-            return m_data;
-            // return DnDTabbedPane.this;
+        public void setImage(BufferedImage draggingGhost) {
+            this.draggingGhost = draggingGhost;
+        }
+
+        public void setPoint(Point location) {
+            this.location.x = location.x;
+            this.location.y = location.y;
+        }
+
+        public int getGhostWidth() {
+            if (draggingGhost == null) {
+                return 0;
+            }
+
+            return draggingGhost.getWidth(this);
+        }
+
+        @Override
+        public void paintComponent(Graphics g) {
+            if (draggingGhost == null) {
+                return;
+            } // if
+
+            Graphics2D g2 = (Graphics2D) g;
+            g2.setComposite(composite);
+
+            g2.drawImage(draggingGhost, (int) location.getX(), (int) location.getY(), null);
+        }
+    }
+
+    private class TabTransferable implements Transferable {
+        private final TabTransferData data;
+
+        public TabTransferable(int tabIndex) {
+            data = new TabTransferData(DnDTabbedPane.this, tabIndex);
+        }
+
+        public @NotNull Object getTransferData(DataFlavor flavor) {
+            return data;
         }
 
         public DataFlavor[] getTransferDataFlavors() {
@@ -388,63 +207,33 @@ public class DnDTabbedPane extends JTabbedPane {
         }
     }
 
-    class TabTransferData {
-        private DnDTabbedPane m_tabbedPane = null;
-        private int m_tabIndex = -1;
-
-        public TabTransferData() {
-        }
-
-        public TabTransferData(DnDTabbedPane a_tabbedPane, int a_tabIndex) {
-            m_tabbedPane = a_tabbedPane;
-            m_tabIndex = a_tabIndex;
-        }
-
-        public DnDTabbedPane getTabbedPane() {
-            return m_tabbedPane;
-        }
-
-        public void setTabbedPane(DnDTabbedPane pane) {
-            m_tabbedPane = pane;
-        }
-
-        public int getTabIndex() {
-            return m_tabIndex;
-        }
-
-        public void setTabIndex(int index) {
-            m_tabIndex = index;
-        }
-    }
-
     class CDropTargetListener implements DropTargetListener {
+        @Override
         public void dragEnter(DropTargetDragEvent e) {
-            // System.out.println("DropTarget.dragEnter: " + DnDTabbedPane.this);
-
             if (isDragAcceptable(e)) {
                 e.acceptDrag(e.getDropAction());
             } else {
                 e.rejectDrag();
-            } // if
+            }
         }
 
+        @Override
         public void dragExit(DropTargetEvent e) {
-            // System.out.println("DropTarget.dragExit: " + DnDTabbedPane.this);
             isDrawRect = false;
         }
 
+        @Override
         public void dropActionChanged(DropTargetDragEvent e) {
+            //no op
         }
 
+        @Override
         public void dragOver(final DropTargetDragEvent e) {
             TabTransferData data = getTabTransferData(e);
 
-            if (getTabPlacement() == JTabbedPane.TOP
-                    || getTabPlacement() == JTabbedPane.BOTTOM) {
+            if (getTabPlacement() == SwingConstants.TOP || getTabPlacement() == SwingConstants.BOTTOM) {
                 initTargetLeftRightLine(getTargetTabIndex(e.getLocation()), data);
-            } else {
-                initTargetTopBottomLine(getTargetTabIndex(e.getLocation()), data);
-            } // if-else
+            }
 
             repaint();
             if (hasGhost()) {
@@ -453,16 +242,15 @@ public class DnDTabbedPane extends JTabbedPane {
             }
         }
 
-        public void drop(DropTargetDropEvent a_event) {
-            // System.out.println("DropTarget.drop: " + DnDTabbedPane.this);
-
-            if (isDropAcceptable(a_event)) {
-                convertTab(getTabTransferData(a_event),
-                        getTargetTabIndex(a_event.getLocation()));
-                a_event.dropComplete(true);
+        @Override
+        public void drop(DropTargetDropEvent event) {
+            if (isDropAcceptable(event)) {
+                convertTab(Objects.requireNonNull(getTabTransferData(event)),
+                        getTargetTabIndex(event.getLocation()));
+                event.dropComplete(true);
             } else {
-                a_event.dropComplete(false);
-            } // if-else
+                event.dropComplete(false);
+            }
 
             isDrawRect = false;
             repaint();
@@ -472,25 +260,23 @@ public class DnDTabbedPane extends JTabbedPane {
             Transferable t = e.getTransferable();
             if (t == null) {
                 return false;
-            } // if
+            }
 
-            DataFlavor[] flavor = e.getCurrentDataFlavors();
-            if (!t.isDataFlavorSupported(flavor[0])) {
+            DataFlavor[] currentFlavor = e.getCurrentDataFlavors();
+            if (!t.isDataFlavorSupported(currentFlavor[0])) {
                 return false;
-            } // if
+            }
 
             TabTransferData data = getTabTransferData(e);
 
-            if (DnDTabbedPane.this == data.getTabbedPane()
-                    && data.getTabIndex() >= 0) {
+            if (data != null && DnDTabbedPane.this == data.tabbedPane()
+                    && data.tabIndex() >= 0) {
                 return true;
-            } // if
+            }
 
-            if (DnDTabbedPane.this != data.getTabbedPane()) {
-                if (acceptor != null) {
-                    return acceptor.isDropAcceptable(data.getTabbedPane(), data.getTabIndex());
-                } // if
-            } // if
+            if (data != null && DnDTabbedPane.this != data.tabbedPane() && acceptor != null) {
+                return acceptor.isDropAcceptable(data.tabbedPane(), data.tabIndex());
+            }
 
             return false;
         }
@@ -499,77 +285,124 @@ public class DnDTabbedPane extends JTabbedPane {
             Transferable t = e.getTransferable();
             if (t == null) {
                 return false;
-            } // if
+            }
 
-            DataFlavor[] flavor = e.getCurrentDataFlavors();
-            if (!t.isDataFlavorSupported(flavor[0])) {
+            DataFlavor[] currentFlavor = e.getCurrentDataFlavors();
+            if (!t.isDataFlavorSupported(currentFlavor[0])) {
                 return false;
-            } // if
+            }
 
             TabTransferData data = getTabTransferData(e);
 
-            if (DnDTabbedPane.this == data.getTabbedPane()
-                    && data.getTabIndex() >= 0) {
+            if (data != null && DnDTabbedPane.this == data.tabbedPane()
+                    && data.tabIndex() >= 0) {
                 return true;
-            } // if
+            }
 
-            if (DnDTabbedPane.this != data.getTabbedPane()) {
-                if (acceptor != null) {
-                    return acceptor.isDropAcceptable(data.getTabbedPane(), data.getTabIndex());
-                } // if
-            } // if
+            if (data != null && DnDTabbedPane.this != data.tabbedPane() && acceptor != null) {
+                return acceptor.isDropAcceptable(data.tabbedPane(), data.tabIndex());
+            }
 
             return false;
         }
-    }
-}
 
-class GhostGlassPane extends JPanel {
-    public static final long serialVersionUID = 1L;
-    private final AlphaComposite m_composite;
+        private TabTransferData getTabTransferData(DropTargetDropEvent evet) {
+            try {
+                return (TabTransferData) evet.getTransferable().getTransferData(flavor);
+            } catch (Exception ignored) {
+                return null;
+            }
 
-    private Point m_location = new Point(0, 0);
+        }
 
-    private BufferedImage m_draggingGhost = null;
+        private TabTransferData getTabTransferData(DropTargetDragEvent event) {
+            try {
+                return (TabTransferData) event.getTransferable().getTransferData(flavor);
+            } catch (Exception ignored) {
+                return null;
+            }
 
-    public GhostGlassPane() {
-        setOpaque(false);
-        m_composite = AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.7f);
-    }
+        }
 
-    public void setImage(BufferedImage draggingGhost) {
-        m_draggingGhost = draggingGhost;
-    }
+        private int getTargetTabIndex(Point point) {
+            if (getTabCount() == 0) {
+                return 0;
+            }
 
-    public void setPoint(Point a_location) {
-        m_location.x = a_location.x;
-        m_location.y = a_location.y;
-    }
+            for (int i = 0; i < getTabCount(); i++) {
+                Rectangle r = getBoundsAt(i);
+                r.setRect(r.x - (double) r.width / 2, r.y, r.width, r.height);
 
-    public int getGhostWidth() {
-        if (m_draggingGhost == null) {
-            return 0;
-        } // if
+                if (r.contains(point)) {
+                    return i;
+                }
+            }
 
-        return m_draggingGhost.getWidth(this);
-    }
+            Rectangle r = getBoundsAt(getTabCount() - 1);
+            int x = r.x + r.width / 2;
+            r.setRect(x, r.y, (double) getWidth() - x, r.height);
 
-    public int getGhostHeight() {
-        if (m_draggingGhost == null) {
-            return 0;
-        } // if
+            return r.contains(point) ? getTabCount() : -1;
+        }
 
-        return m_draggingGhost.getHeight(this);
-    }
+        private void convertTab(TabTransferData data, int targetIndex) {
+            DnDTabbedPane source = data.tabbedPane();
 
-    public void paintComponent(Graphics g) {
-        if (m_draggingGhost == null) {
-            return;
-        } // if
+            int sourceIndex = data.tabIndex();
+            if (sourceIndex < 0) {
+                return;
+            }
 
-        Graphics2D g2 = (Graphics2D) g;
-        g2.setComposite(m_composite);
+            Component cmp = source.getComponentAt(sourceIndex);
+            Component tabComponentAt = source.getTabComponentAt(sourceIndex);
 
-        g2.drawImage(m_draggingGhost, (int) m_location.getX(), (int) m_location.getY(), null);
+            if (targetIndex < 0 || sourceIndex == targetIndex) {
+                return;
+            }
+
+            if (targetIndex == getTabCount()) {
+                source.remove(sourceIndex);
+                add(cmp);
+                setTabComponentAt(indexOfComponent(cmp), tabComponentAt);
+                setSelectedIndex(getTabCount() - 1);
+            } else if (sourceIndex > targetIndex) {
+                source.remove(sourceIndex);
+                insertTab("", null, cmp, null, targetIndex);
+                setTabComponentAt(targetIndex, tabComponentAt);
+                setSelectedIndex(targetIndex);
+            } else {
+                source.remove(sourceIndex);
+                insertTab("", null, cmp, null, targetIndex - 1);
+                setTabComponentAt(targetIndex - 1, tabComponentAt);
+                setSelectedIndex(targetIndex - 1);
+            }
+        }
+
+        private void initTargetLeftRightLine(int next, TabTransferData data) {
+            if (next < 0) {
+                lineRect.setRect(0, 0, 0, 0);
+                isDrawRect = false;
+                return;
+            }
+
+            if (data.tabIndex() == next || next - data.tabIndex() == 1 || getTabCount() == 0) {
+                lineRect.setRect(0, 0, 0, 0);
+                isDrawRect = false;
+            } else if (next == 0) {
+                Rectangle rect = getBoundsAt(0);
+                lineRect.setRect(-LINEWIDTH / 2.0d, rect.y, LINEWIDTH, rect.height);
+                isDrawRect = true;
+            } else if (next == getTabCount()) {
+                Rectangle rect = getBoundsAt(getTabCount() - 1);
+                lineRect.setRect(rect.x + rect.width - LINEWIDTH / 2.0d, rect.y,
+                        LINEWIDTH, rect.height);
+                isDrawRect = true;
+            } else {
+                Rectangle rect = getBoundsAt(next - 1);
+                lineRect.setRect(rect.x + rect.width - LINEWIDTH / 2.0d, rect.y,
+                        LINEWIDTH, rect.height);
+                isDrawRect = true;
+            }
+        }
     }
 }

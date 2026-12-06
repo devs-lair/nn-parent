@@ -9,6 +9,9 @@ import org.jetbrains.annotations.Nullable;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyEvent;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 
 public abstract class IdeAction extends IdeSimpleAction {
@@ -16,6 +19,7 @@ public abstract class IdeAction extends IdeSimpleAction {
 
     protected Icon icon;
     protected Icon disabledIcon;
+    protected List<KeyStroke> alternativeKeyStrokes;
 
     protected IdeAction(@NotNull String name,
                      @Nullable String tooltip,
@@ -104,6 +108,20 @@ public abstract class IdeAction extends IdeSimpleAction {
 
     public boolean hasIcon() {
         return icon != null;
+    }
+
+    public List<KeyStroke> getAlternativeKeyStrokes() {
+        return alternativeKeyStrokes == null
+                ? Collections.emptyList()
+                : Collections.unmodifiableList(alternativeKeyStrokes);
+    }
+
+    public void addAlternativeKeyStoke(@NotNull KeyStroke keyStroke) {
+        if (alternativeKeyStrokes == null) {
+            alternativeKeyStrokes = new ArrayList<>();
+        }
+
+        alternativeKeyStrokes.add(keyStroke);
     }
 
     private String createHtmlTooltip(@NotNull String tooltip, @NotNull KeyStroke keyStroke) {

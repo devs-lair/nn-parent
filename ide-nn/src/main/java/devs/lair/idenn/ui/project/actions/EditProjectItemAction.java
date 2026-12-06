@@ -17,6 +17,7 @@ import org.kordamp.ikonli.coreui.CoreUiFree;
 import javax.swing.*;
 import javax.swing.tree.DefaultMutableTreeNode;
 import java.awt.event.ActionEvent;
+import java.awt.event.KeyEvent;
 
 public class EditProjectItemAction extends IdeAction implements UpdatableAction {
 
@@ -28,6 +29,7 @@ public class EditProjectItemAction extends IdeAction implements UpdatableAction 
                 null);
 
         setEnabled(false);
+        addAlternativeKeyStoke(KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, 0));
     }
 
     @Override
@@ -39,8 +41,9 @@ public class EditProjectItemAction extends IdeAction implements UpdatableAction 
         ProjectTree projectTree = IdeMainFrame.getByKeyOrThrow(IdeUIKeys.PROJECT_TREE);
         DefaultMutableTreeNode selectedNode = projectTree.getSelectedNode();
 
-        if (selectedNode instanceof ProjectItemNode) {
+        if (selectedNode instanceof ProjectItemNode itemNode) {
             projectTree.openSelectedItem();
+            postEvent(e, "Project item ('%s') was opened to edit".formatted(itemNode.getName()));
         }
     }
 

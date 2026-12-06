@@ -31,7 +31,6 @@ public class ProjectItemService implements IProjectItemsService {
         return new ProjectItem<>(type, new ProjectItemContent(name));
     }
 
-
     //Temporary class, before implements other
     private static final class ProjectItemContent implements UuidHolder, NameHolder {
         private final UUID uuid;

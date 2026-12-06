@@ -7,9 +7,9 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
-abstract public class IdeToolbar extends JToolBar {
+public abstract class IdeToolbar extends JToolBar {
 
-    public IdeToolbar(int orientation) {
+    protected IdeToolbar(int orientation) {
         super(orientation);
     }
 

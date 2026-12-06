@@ -23,8 +23,8 @@ public class ProjectItemNode extends DefaultMutableTreeNode implements HasIconNo
         return getProjectItem().getName();
     }
 
-    public @NotNull ProjectItem getProjectItem() {
-        return (ProjectItem) getUserObject();
+    public @NotNull ProjectItem<?> getProjectItem() {
+        return (ProjectItem<?>) getUserObject();
     }
 
     public @NotNull ProjectItemType getType() {

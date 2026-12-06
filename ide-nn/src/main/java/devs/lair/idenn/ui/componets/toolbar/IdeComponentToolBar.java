@@ -16,7 +16,7 @@ public class IdeComponentToolBar extends IdeToolbar {
     }
 
     public IdeComponentToolBar(@Nullable JComponent ownerComponent) {
-        this(ownerComponent, JToolBar.HORIZONTAL);
+        this(ownerComponent, SwingConstants.HORIZONTAL);
     }
 
     @Override

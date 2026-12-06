@@ -12,6 +12,7 @@ public class CloseableTabComponent extends JPanel {
     private final JLabel tabLabel;
 
     public CloseableTabComponent(@NotNull HasTabComponent view, @NotNull Runnable closeAction) {
+        setFocusable(false);
         setLayout(new FlowLayout(FlowLayout.LEFT, IdeSizes.SMALL_IDENT / 2, 0));
         setOpaque(false);
 

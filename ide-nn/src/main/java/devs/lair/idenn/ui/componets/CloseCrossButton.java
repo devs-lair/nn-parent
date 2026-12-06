@@ -19,6 +19,7 @@ public class CloseCrossButton extends JButton {
         setMinimumSize(new Dimension(IdeSizes.MEDIUM_IDENT, IdeSizes.MEDIUM_IDENT));
         setBorderPainted(false);
         setContentAreaFilled(false);
+        setFocusable(false);
 
         addMouseListener(new MouseAdapter() {
             @Override

@@ -21,8 +21,7 @@ import org.jetbrains.annotations.Nullable;
 
 import javax.swing.*;
 import javax.swing.tree.*;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
+import java.awt.event.ActionEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.Arrays;
@@ -43,22 +42,15 @@ public class ProjectTree extends JTree {
         setCellRenderer(new IdeTreeCellRenderer());
         getSelectionModel().setSelectionMode(TreeSelectionModel.SINGLE_TREE_SELECTION);
 
-        addTreeSelectionListener(e -> IdeActions.updateActions(IdeUIKeys.PROJECT_TREE));
+        addTreeSelectionListener(e ->
+                IdeActions.updateActions(IdeUIKeys.PROJECT_TREE));
 
         addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
                 if (e.getButton() == 1 && e.getClickCount() == 2) {
-                    openSelectedItem();
-                }
-            }
-        });
-
-        addKeyListener(new KeyAdapter() {
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if (e.getKeyCode() == KeyEvent.VK_ENTER) {
-                    openSelectedItem();
+                    IdeActions.getAction(EditProjectItemAction.class)
+                            .actionPerformed(new ActionEvent(this, 0, null));
                 }
             }
         });
