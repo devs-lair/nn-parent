@@ -18,6 +18,15 @@ class BaseNeuronParametersTest {
         assertThat(params.getWeightInitStrategy()).isNull();
         assertThat(params.getActivationFunction()).isNull();
         assertThat(params.getCustomParameters()).isEmpty();
+
+        BaseNeuronParameters defaults = new BaseNeuronParameters(true);
+        assertThat(defaults.getWeightInitStrategy())
+                .isEqualTo(NeuronParameters.Defaults.DEFAULT_WEIGHT_INIT_STRATEGY);
+        assertThat(defaults.getActivationFunction())
+                .isEqualTo(NeuronParameters.Defaults.DEFAULT_ACTIVATION_FUNCTION);
+
+        BaseNeuronParameters notDefaults = new BaseNeuronParameters(false);
+        assertThat(notDefaults.getActivationFunction()).isNull();
     }
 
 

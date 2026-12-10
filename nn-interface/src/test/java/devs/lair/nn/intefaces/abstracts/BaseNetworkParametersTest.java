@@ -23,4 +23,15 @@ class BaseNetworkParametersTest {
         BaseNetworkParameters copy = new BaseNetworkParameters(original);
         assertThat(copy.getSeed()).isEqualTo(original.getSeed());
     }
+
+    @Test
+    @DisplayName("Init by defaults")
+    void defaultsInit() {
+        BaseNetworkParameters networkParameters = new BaseNetworkParameters(true);
+        assertThat(networkParameters.getSeed()).isEqualTo(NetworkParameters.Defaults.DEFAULT_SEED);
+        assertThat(networkParameters.getNetworkParameters()).isEqualTo(networkParameters);
+
+        BaseNetworkParameters notDefaults = new BaseNetworkParameters(false);
+        assertThat(notDefaults.getSeed()).isNull();
+    }
 }

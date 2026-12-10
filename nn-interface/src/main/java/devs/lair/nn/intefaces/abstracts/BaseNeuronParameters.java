@@ -19,6 +19,13 @@ public class BaseNeuronParameters implements NeuronParameters {
     public BaseNeuronParameters() {
     }
 
+    public BaseNeuronParameters(boolean initByDefaults) {
+        if (initByDefaults) {
+            weightInitStrategy = Defaults.DEFAULT_WEIGHT_INIT_STRATEGY;
+            activationFunction = Defaults.DEFAULT_ACTIVATION_FUNCTION;
+        }
+    }
+
     public BaseNeuronParameters(@NotNull NeuronParameters other) {
         this.weightInitStrategy = other.getWeightInitStrategy();
         this.activationFunction = other.getActivationFunction();

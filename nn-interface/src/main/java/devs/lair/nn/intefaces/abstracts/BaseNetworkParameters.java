@@ -10,7 +10,13 @@ public class BaseNetworkParameters implements NetworkParameters {
     public BaseNetworkParameters() {
     }
 
-    public BaseNetworkParameters(@NotNull BaseNetworkParameters other) {
+    public BaseNetworkParameters(boolean initByDefaults) {
+        if (initByDefaults) {
+            seed = Defaults.DEFAULT_SEED;
+        }
+    }
+
+    public BaseNetworkParameters(@NotNull NetworkParameters other) {
         this.seed = other.getSeed();
     }
 
