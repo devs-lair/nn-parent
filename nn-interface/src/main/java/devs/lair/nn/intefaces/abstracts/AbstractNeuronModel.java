@@ -1,34 +1,39 @@
 package devs.lair.nn.intefaces.abstracts;
 
 import devs.lair.nn.intefaces.enums.NeuronType;
-import devs.lair.nn.intefaces.model.LayerModel;
-import devs.lair.nn.intefaces.model.NeuronModel;
+import devs.lair.nn.intefaces.model.*;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
 
-public abstract class AbstractNeuronModel extends BaseNeuronParameters implements NeuronModel {
+public abstract class AbstractNeuronModel implements NeuronParametersHolder, NeuronModel {
     private final NeuronType type;
+    private final NeuronParameters neuronParameters;
 
     private LayerModel layer;
     private boolean enabled = true;
 
     protected AbstractNeuronModel(@NotNull NeuronType type) {
+        this.neuronParameters = new BaseNeuronParameters();
         this.type = type;
     }
 
     protected AbstractNeuronModel(@NotNull AbstractNeuronModel other) {
-        super(other);
-
         this.type = other.getType();
         this.enabled = other.isEnabled();
         this.layer = null;
+        this.neuronParameters = new BaseNeuronParameters(other.getNeuronParameters());
     }
 
     @Override
     public @NotNull NeuronType getType() {
         return type;
+    }
+
+    @Override
+    public @NotNull NeuronParameters getNeuronParameters() {
+        return neuronParameters;
     }
 
     @Override

@@ -24,8 +24,8 @@ class AbstractNeuronModelTest {
         };
 
         assertThat(neuronModel.getParent()).isNull();
-        assertThat(neuronModel.getActivationFunction()).isNull();
-        assertThat(neuronModel.getWeightInitStrategy()).isNull();
+        assertThat(neuronModel.getNeuronParameters().getActivationFunction()).isNull();
+        assertThat(neuronModel.getNeuronParameters().getWeightInitStrategy()).isNull();
         assertThat(neuronModel.isEnabled()).isTrue();
         assertThat(neuronModel.getType()).isEqualTo(NeuronType.BASIC);
         assertThat(neuronModel.getNeuronParameters()).isNotNull();
@@ -67,10 +67,10 @@ class AbstractNeuronModelTest {
     void mergeParameters() {
         AbstractNeuronModel neuronModel = new AbstractNeuronModel(NeuronType.BASIC) {
         };
-        assertThat(neuronModel.getWeightInitStrategy()).isNull();
+        assertThat(neuronModel.getNeuronParameters().getWeightInitStrategy()).isNull();
 
-        neuronModel.setWeightInitStrategy(WeightInitStrategy.XAVIER);
-        assertThat(neuronModel.getWeightInitStrategy()).isEqualTo(WeightInitStrategy.XAVIER);
+        neuronModel.getNeuronParameters().setWeightInitStrategy(WeightInitStrategy.XAVIER);
+        assertThat(neuronModel.getNeuronParameters().getWeightInitStrategy()).isEqualTo(WeightInitStrategy.XAVIER);
 
         LayerWithParameters layerModel = new LayerWithParameters();
         layerModel.getNeuronParameters().setWeightInitStrategy(WeightInitStrategy.CUSTOM);
@@ -82,7 +82,7 @@ class AbstractNeuronModelTest {
         layerModel.addNeuron(neuronModel);
 
         assertThat(neuronModel.getParent()).isEqualTo(layerModel);
-        assertThat(neuronModel.getWeightInitStrategy()).isEqualTo(WeightInitStrategy.XAVIER);
+        assertThat(neuronModel.getNeuronParameters().getWeightInitStrategy()).isEqualTo(WeightInitStrategy.XAVIER);
     }
 
     @Test

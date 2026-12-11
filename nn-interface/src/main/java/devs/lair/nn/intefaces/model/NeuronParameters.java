@@ -38,4 +38,9 @@ public interface NeuronParameters extends NeuronParametersHolder {
         WeightInitStrategy DEFAULT_WEIGHT_INIT_STRATEGY = WeightInitStrategy.XAVIER;
         ActivationFunction DEFAULT_ACTIVATION_FUNCTION = ActivationFunction.SIGMOID;
     }
+
+    interface Names {
+        String ACTIVATION_FUNCTION = "activationFunction";
+        String WEIGHT_INIT_STRATEGY = "weightInitStrategy";
+    }
 }
