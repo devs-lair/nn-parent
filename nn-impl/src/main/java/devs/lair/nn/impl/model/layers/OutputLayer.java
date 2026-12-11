@@ -1,5 +1,7 @@
 package devs.lair.nn.impl.model.layers;
 
+import devs.lair.nn.impl.annotations.UiBinds;
+import devs.lair.nn.impl.annotations.UiBind;
 import devs.lair.nn.intefaces.enums.LayerType;
 import devs.lair.nn.intefaces.enums.LossFunction;
 import devs.lair.nn.intefaces.enums.NeuronType;
@@ -7,6 +9,7 @@ import devs.lair.nn.intefaces.item.Copyable;
 import devs.lair.nn.intefaces.model.LayerParameters;
 import org.jetbrains.annotations.NotNull;
 
+@UiBinds(@UiBind(getterName = "getLossFunction", nullable = false))
 public class OutputLayer extends BasicLayer implements Copyable<OutputLayer> {
     private LossFunction lossFunction;
 
@@ -43,8 +46,9 @@ public class OutputLayer extends BasicLayer implements Copyable<OutputLayer> {
         return lossFunction;
     }
 
-    public void setLossFunction(@NotNull LossFunction lossFunction) {
+    public OutputLayer setLossFunction(@NotNull LossFunction lossFunction) {
         this.lossFunction = lossFunction;
+        return this;
     }
 
     @Override

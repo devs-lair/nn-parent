@@ -58,6 +58,7 @@ public class NetworkChecksTest
     @DisplayName("Seed is set?")
     void seedTest() {
         MultiLayerNetwork network = new MultiLayerNetwork();
+        network.setSeed(null);
         List<ItemCheckResult> check = ModelChecker.check(network);
         ItemCheckResult itemCheckResult = check.stream()
                 .filter(c -> c.getCheck() instanceof NetworkSeedCheck).findFirst().orElse(null);

@@ -8,10 +8,10 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Objects;
 
 public abstract class AbstractNeuronModel implements NeuronParametersHolder, NeuronModel {
-    private final NeuronType type;
-    private final NeuronParameters neuronParameters;
+    protected final NeuronType type;
+    protected final NeuronParameters neuronParameters;
+    protected LayerModel layer;
 
-    private LayerModel layer;
     private boolean enabled = true;
 
     protected AbstractNeuronModel(@NotNull NeuronType type) {
@@ -19,11 +19,13 @@ public abstract class AbstractNeuronModel implements NeuronParametersHolder, Neu
         this.type = type;
     }
 
-    protected AbstractNeuronModel(@NotNull AbstractNeuronModel other) {
+    protected AbstractNeuronModel(@NotNull NeuronModel other) {
         this.type = other.getType();
         this.enabled = other.isEnabled();
         this.layer = null;
-        this.neuronParameters = new BaseNeuronParameters(other.getNeuronParameters());
+        this.neuronParameters = other instanceof NeuronParametersHolder holder
+                ? new BaseNeuronParameters(holder.getNeuronParameters())
+                : new BaseNeuronParameters();
     }
 
     @Override

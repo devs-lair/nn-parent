@@ -1,6 +1,6 @@
 package devs.lair.nn.impl.factory;
 
-import devs.lair.nn.impl.model.neurons.BasicNeuron;
+import devs.lair.nn.impl.model.neurons.SimpleNeuron;
 import devs.lair.nn.impl.model.neurons.HistoricNeuron;
 import devs.lair.nn.impl.model.neurons.TransparentNeuron;
 import devs.lair.nn.intefaces.enums.NeuronType;
@@ -15,7 +15,7 @@ public class NeuronFactory {
 
     public static @NotNull NeuronModel createNeuron(@NotNull NeuronType type) {
         return switch (type) {
-            case BASIC -> new BasicNeuron();
+            case BASIC -> new SimpleNeuron();
             case HISTORIC -> new HistoricNeuron();
             case TRANSPARENT -> TransparentNeuron.INSTANCE;
         };

@@ -9,18 +9,18 @@ import org.jetbrains.annotations.NotNull;
 import java.util.*;
 
 public abstract class AbstractNetworkModel implements NetworkModel {
-    private final UUID uuid;
-    private final NetworkType type;
-    private final List<LayerModel> layers = new ArrayList<>();
+    protected final UUID uuid;
+    protected final NetworkType type;
+    protected String name = NetworkModel.UNNAMED;
 
-    private String name = NetworkModel.UNNAMED;
+    private final List<LayerModel> layers = new ArrayList<>();
 
     protected AbstractNetworkModel(@NotNull NetworkType type) {
         this.uuid = UUID.randomUUID();
         this.type = type;
     }
 
-    protected AbstractNetworkModel(@NotNull AbstractNetworkModel other) {
+    protected AbstractNetworkModel(@NotNull NetworkModel other) {
         this.uuid = UUID.randomUUID();
         this.type = other.getType();
         this.name = other.getName();

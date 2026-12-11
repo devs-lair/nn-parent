@@ -6,9 +6,13 @@ import devs.lair.nn.intefaces.enums.ActivationFunction;
 import devs.lair.nn.intefaces.enums.LossFunction;
 import devs.lair.nn.intefaces.enums.WeightInitStrategy;
 import devs.lair.nn.intefaces.model.LayerModel;
+import devs.lair.nn.intefaces.model.NetworkParameters;
+import devs.lair.nn.intefaces.model.NeuronParameters;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -77,4 +81,50 @@ class MultiLayerNetworkTest {
         assertThat(copy.getLayerAt(0).getNeuronsCount()).isEqualTo(network.getLayerAt(0).getNeuronsCount());
     }
 
+    @Test
+    void observable() {
+        MultiLayerNetwork network = new MultiLayerNetwork();
+
+        Counter counter = new Counter();
+        network.addPropertyChangeListener(counter);
+
+        network.setActivationFunction(ActivationFunction.CUSTOM);
+        network.setWeightInitStrategy(WeightInitStrategy.CUSTOM);
+        String myName = "myName";
+        network.setName(myName);
+
+        assertThat(counter.getCounter()).isEqualTo(3);
+        network.removePropertyChangeListener(counter);
+
+        network.setName(myName);
+        assertThat(counter.getCounter()).isEqualTo(3);
+    }
+
+    @Test
+    void coverage() {
+        MultiLayerNetwork network = new MultiLayerNetwork();
+        NeuronParameters neuronParameters = network.getNeuronParameters();
+        NetworkParameters networkParameters = network.getNetworkParameters();
+
+        assertThat(neuronParameters).isNotNull();
+        assertThat(networkParameters).isNotNull();
+
+        neuronParameters.setWeightInitStrategy(null);
+        networkParameters.setSeed(null);
+
+        assertThat(network.getWeightInitStrategy()).isNotNull();
+        assertThat(network.getSeed()).isNotNull();
+    }
+
+    private static class Counter implements PropertyChangeListener {
+        public int counter = 0;
+        @Override
+        public void propertyChange(PropertyChangeEvent evt) {
+            counter++;
+        }
+
+        public int getCounter() {
+            return counter;
+        }
+    }
 }

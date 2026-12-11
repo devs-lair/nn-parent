@@ -1,6 +1,6 @@
 package devs.lair.nn.impl.model.layers;
 
-import devs.lair.nn.impl.model.neurons.BasicNeuron;
+import devs.lair.nn.impl.model.neurons.SimpleNeuron;
 import devs.lair.nn.impl.model.neurons.HistoricNeuron;
 import devs.lair.nn.impl.model.neurons.TransparentNeuron;
 import devs.lair.nn.intefaces.enums.ActivationFunction;
@@ -62,13 +62,13 @@ class DenseLayerTest {
         assertThat(emptyLayer.getNeuronsCount()).isZero();
         assertThat(emptyLayer.getNeurons()).isEmpty();
 
-        emptyLayer.addNeuron(new BasicNeuron())
+        emptyLayer.addNeuron(new SimpleNeuron())
                 .addNeurons(List.of(new HistoricNeuron(), new HistoricNeuron()))
                 .addNeurons(3, NeuronType.TRANSPARENT)
                 .setWeightInitStrategy(WeightInitStrategy.XAVIER);
 
         assertThat(emptyLayer.getNeurons()).hasSize(6);
-        assertThat(emptyLayer.getNeuronAt(0)).isInstanceOf(BasicNeuron.class);
+        assertThat(emptyLayer.getNeuronAt(0)).isInstanceOf(SimpleNeuron.class);
         assertThat(emptyLayer.getNeuronAt(1)).isInstanceOf(HistoricNeuron.class);
         assertThat(emptyLayer.getNeuronAt(2)).isInstanceOf(HistoricNeuron.class);
         assertThat(emptyLayer.getNeuronAt(3)).isInstanceOf(TransparentNeuron.class);

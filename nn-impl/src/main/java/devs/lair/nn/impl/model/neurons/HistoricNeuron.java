@@ -1,11 +1,10 @@
 package devs.lair.nn.impl.model.neurons;
 
-import devs.lair.nn.intefaces.abstracts.AbstractNeuronModel;
 import devs.lair.nn.intefaces.enums.NeuronType;
 import devs.lair.nn.intefaces.item.Copyable;
 import org.jetbrains.annotations.NotNull;
 
-public class HistoricNeuron extends AbstractNeuronModel implements Copyable<HistoricNeuron> {
+public class HistoricNeuron extends BasicNeuron implements Copyable<HistoricNeuron> {
     private boolean holdHistory = true;
 
     public HistoricNeuron() {
@@ -21,8 +20,9 @@ public class HistoricNeuron extends AbstractNeuronModel implements Copyable<Hist
         return holdHistory;
     }
 
-    public void setHoldHistory(boolean holdHistory) {
+    public HistoricNeuron setHoldHistory(boolean holdHistory) {
         this.holdHistory = holdHistory;
+        return this;
     }
 
     @Override

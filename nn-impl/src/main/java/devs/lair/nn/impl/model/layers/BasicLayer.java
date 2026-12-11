@@ -1,33 +1,43 @@
 package devs.lair.nn.impl.model.layers;
 
+import devs.lair.nn.impl.annotations.UiBinds;
+import devs.lair.nn.impl.beans.SyncPropertyChangeEvent;
 import devs.lair.nn.impl.factory.NeuronFactory;
+import devs.lair.nn.impl.model.intefaces.ObservableBean;
 import devs.lair.nn.intefaces.abstracts.AbstractLayerModel;
 import devs.lair.nn.intefaces.abstracts.BaseNeuronParameters;
+import devs.lair.nn.impl.annotations.UiBind;
 import devs.lair.nn.intefaces.enums.ActivationFunction;
 import devs.lair.nn.intefaces.enums.LayerType;
 import devs.lair.nn.intefaces.enums.NeuronType;
 import devs.lair.nn.intefaces.enums.WeightInitStrategy;
-import devs.lair.nn.intefaces.model.NeuronModel;
-import devs.lair.nn.intefaces.model.NeuronParameters;
-import devs.lair.nn.intefaces.model.NeuronParametersHolder;
+import devs.lair.nn.intefaces.model.*;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
 import java.util.List;
 
-public class BasicLayer extends AbstractLayerModel implements NeuronParametersHolder {
+@UiBinds({
+        @UiBind(getterName = "getWeightInitStrategy"),
+        @UiBind(getterName = "getActivationFunction")
+})
 
-    private final NeuronParameters neuronParameters;
+public class BasicLayer extends AbstractLayerModel implements NeuronParametersHolder, ObservableBean {
+    protected final NeuronParameters neuronParameters;
+    protected final PropertyChangeSupport changeSupport;
 
     public BasicLayer(@NotNull LayerType type) {
         super(type);
         this.neuronParameters = new BaseNeuronParameters();
+        this.changeSupport = new PropertyChangeSupport(this);
     }
 
     public BasicLayer(@NotNull BasicLayer other) {
         super(other);
-
         this.neuronParameters = new BaseNeuronParameters(other.getNeuronParameters());
+        this.changeSupport = new PropertyChangeSupport(this);
     }
 
     @Override
@@ -54,12 +64,46 @@ public class BasicLayer extends AbstractLayerModel implements NeuronParametersHo
     }
 
     public BasicLayer setWeightInitStrategy(@Nullable WeightInitStrategy weightInitStrategy) {
+        WeightInitStrategy oldValue = neuronParameters.getWeightInitStrategy();
         neuronParameters.setWeightInitStrategy(weightInitStrategy);
+        changeSupport.firePropertyChange(new SyncPropertyChangeEvent(
+                this, NeuronParameters.Names.WEIGHT_INIT_STRATEGY, oldValue, weightInitStrategy));
         return this;
     }
 
+    public @Nullable WeightInitStrategy getWeightInitStrategy() {
+        WeightInitStrategy selfWeightInitStrategy = neuronParameters.getWeightInitStrategy();
+        if (selfWeightInitStrategy == null && network instanceof NeuronParametersHolder holder) {
+            return holder.getNeuronParameters().getWeightInitStrategy();
+        } else {
+            return selfWeightInitStrategy;
+        }
+    }
+
     public BasicLayer setActivationFunction(@Nullable ActivationFunction activationFunction) {
+        ActivationFunction oldValue = neuronParameters.getActivationFunction();
         neuronParameters.setActivationFunction(activationFunction);
+        changeSupport.firePropertyChange(new SyncPropertyChangeEvent(
+                this, NeuronParameters.Names.ACTIVATION_FUNCTION, oldValue, activationFunction));
         return this;
+    }
+
+    public @Nullable ActivationFunction getActivationFunction() {
+        ActivationFunction selfActivationFunction = neuronParameters.getActivationFunction();
+        if (selfActivationFunction == null && network instanceof NeuronParametersHolder holder) {
+            return holder.getNeuronParameters().getActivationFunction();
+        } else {
+            return selfActivationFunction;
+        }
+    }
+
+    @Override
+    public void addPropertyChangeListener(@NotNull PropertyChangeListener listener) {
+        changeSupport.addPropertyChangeListener(listener);
+    }
+
+    @Override
+    public void removePropertyChangeListener(@NotNull PropertyChangeListener listener) {
+        changeSupport.addPropertyChangeListener(listener);
     }
 }

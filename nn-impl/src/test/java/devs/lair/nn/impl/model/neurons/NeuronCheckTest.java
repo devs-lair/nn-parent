@@ -19,7 +19,7 @@ class NeuronCheckTest {
     @Test
     @DisplayName("Holder checks")
     void holderChecks() {
-        BasicNeuron neuron = new BasicNeuron();
+        SimpleNeuron neuron = new SimpleNeuron();
 
         List<ItemCheckResult> checkResults = ModelChecker.check(neuron);
         assertThat(checkResults).hasSize(2);
@@ -35,13 +35,11 @@ class NeuronCheckTest {
         ItemCheckResult second = checkResults.get(1);
         assertThat(second.getCheck().getName()).isNotNull();
 
-
-
         List<ItemCheckResult> check = ModelChecker.check(neuron, ItemCheckType.CRITICAL);
         assertThat(check).isEmpty();
 
-        neuron.setActivationFunction(ActivationFunction.CUSTOM);
-        neuron.setWeightInitStrategy(WeightInitStrategy.XAVIER);
+        neuron.getNeuronParameters().setActivationFunction(ActivationFunction.CUSTOM);
+        neuron.getNeuronParameters().setWeightInitStrategy(WeightInitStrategy.XAVIER);
 
         List<ItemCheckResult> newChecks = ModelChecker.check(neuron);
         long okCount = newChecks.stream().filter(ItemCheckResult::isOk).count();

@@ -16,10 +16,10 @@ import java.util.Objects;
 public abstract class AbstractLayerModel implements LayerModel {
     public static final String UNPARENT_LAYER = "Unparent layer";
 
-    private final LayerType type;
-    private final List<NeuronModel> neurons = new ArrayList<>();
+    protected final LayerType type;
+    protected NetworkModel network;
 
-    private NetworkModel network;
+    private final List<NeuronModel> neurons = new ArrayList<>();
 
     protected AbstractLayerModel(@NotNull LayerType type) {
         this.type = type;
