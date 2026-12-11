@@ -1,17 +1,19 @@
 package devs.lair.nn.impl.model.layers;
 
+import devs.lair.nn.impl.annotations.UiBind;
 import devs.lair.nn.impl.annotations.UiBinds;
 import devs.lair.nn.impl.beans.SyncPropertyChangeEvent;
 import devs.lair.nn.impl.factory.NeuronFactory;
 import devs.lair.nn.impl.model.intefaces.ObservableBean;
 import devs.lair.nn.intefaces.abstracts.AbstractLayerModel;
 import devs.lair.nn.intefaces.abstracts.BaseNeuronParameters;
-import devs.lair.nn.impl.annotations.UiBind;
 import devs.lair.nn.intefaces.enums.ActivationFunction;
 import devs.lair.nn.intefaces.enums.LayerType;
 import devs.lair.nn.intefaces.enums.NeuronType;
 import devs.lair.nn.intefaces.enums.WeightInitStrategy;
-import devs.lair.nn.intefaces.model.*;
+import devs.lair.nn.intefaces.model.NeuronModel;
+import devs.lair.nn.intefaces.model.NeuronParameters;
+import devs.lair.nn.intefaces.model.NeuronParametersHolder;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 

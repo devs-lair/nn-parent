@@ -1,7 +1,10 @@
 package devs.lair.nn.intefaces.abstracts;
 
 import devs.lair.nn.intefaces.enums.NeuronType;
-import devs.lair.nn.intefaces.model.*;
+import devs.lair.nn.intefaces.model.LayerModel;
+import devs.lair.nn.intefaces.model.NeuronModel;
+import devs.lair.nn.intefaces.model.NeuronParameters;
+import devs.lair.nn.intefaces.model.NeuronParametersHolder;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 

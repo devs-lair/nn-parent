@@ -1,7 +1,7 @@
 package devs.lair.nn.impl.model.layers;
 
-import devs.lair.nn.impl.annotations.UiBinds;
 import devs.lair.nn.impl.annotations.UiBind;
+import devs.lair.nn.impl.annotations.UiBinds;
 import devs.lair.nn.intefaces.enums.LayerType;
 import devs.lair.nn.intefaces.enums.LossFunction;
 import devs.lair.nn.intefaces.enums.NeuronType;

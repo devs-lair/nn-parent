@@ -1,7 +1,7 @@
 package devs.lair.nn.impl.model.layers;
 
-import devs.lair.nn.impl.model.neurons.SimpleNeuron;
 import devs.lair.nn.impl.model.neurons.HistoricNeuron;
+import devs.lair.nn.impl.model.neurons.SimpleNeuron;
 import devs.lair.nn.impl.model.neurons.TransparentNeuron;
 import devs.lair.nn.intefaces.enums.ActivationFunction;
 import devs.lair.nn.intefaces.enums.LayerType;
