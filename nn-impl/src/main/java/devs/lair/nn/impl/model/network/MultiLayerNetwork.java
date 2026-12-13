@@ -2,7 +2,7 @@ package devs.lair.nn.impl.model.network;
 
 import devs.lair.nn.impl.annotations.UiBind;
 import devs.lair.nn.impl.annotations.UiBinds;
-import devs.lair.nn.impl.beans.SyncPropertyChangeEvent;
+import devs.lair.nn.impl.beans.BindPropertyChangeEvent;
 import devs.lair.nn.impl.model.intefaces.ObservableBean;
 import devs.lair.nn.impl.model.layers.InputLayer;
 import devs.lair.nn.impl.model.layers.OutputLayer;
@@ -61,7 +61,8 @@ public class MultiLayerNetwork extends AbstractNetworkModel
         if (!Objects.equals(name, newName)) {
             String oldName = name;
             name = newName;
-            changeSupport.firePropertyChange(NAME_FIELD, oldName, newName);
+            changeSupport.firePropertyChange(
+                    new BindPropertyChangeEvent(this, NAME_FIELD, oldName, newName));
         }
 
         return this;
@@ -133,8 +134,9 @@ public class MultiLayerNetwork extends AbstractNetworkModel
     public MultiLayerNetwork setWeightInitStrategy(@NotNull WeightInitStrategy weightInitStrategy) {
         WeightInitStrategy oldValue = neuronParameters.getWeightInitStrategy();
         neuronParameters.setWeightInitStrategy(weightInitStrategy);
-        changeSupport.firePropertyChange(new SyncPropertyChangeEvent(
-                this, NeuronParameters.Names.WEIGHT_INIT_STRATEGY, oldValue, weightInitStrategy));
+        changeSupport.firePropertyChange(new BindPropertyChangeEvent(
+                this, NeuronParameters.Names.WEIGHT_INIT_STRATEGY, oldValue, weightInitStrategy)
+                .setPromoteToChildren(true));
         return this;
     }
 
@@ -145,8 +147,9 @@ public class MultiLayerNetwork extends AbstractNetworkModel
     public MultiLayerNetwork setActivationFunction(@NotNull ActivationFunction activationFunction) {
         ActivationFunction oldValue = neuronParameters.getActivationFunction();
         neuronParameters.setActivationFunction(activationFunction);
-        changeSupport.firePropertyChange(new SyncPropertyChangeEvent(
-                this, NeuronParameters.Names.ACTIVATION_FUNCTION, oldValue, activationFunction));
+        changeSupport.firePropertyChange(new BindPropertyChangeEvent(
+                this, NeuronParameters.Names.ACTIVATION_FUNCTION, oldValue, activationFunction)
+                .setPromoteToChildren(true));
         return this;
     }
 
