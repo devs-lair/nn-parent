@@ -55,6 +55,10 @@ public class MainContentComponent extends JPanel {
         tabs.open(view);
     }
 
+    public MainTabs getTabs() {
+        return tabs;
+    }
+
     @Subscribe(threadMode = ThreadMode.ASYNC)
     public void onEvent(@NotNull ProjectItemEvent event) {
         if (event instanceof RenameProjectItemEvent) {

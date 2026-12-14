@@ -48,7 +48,6 @@ public class RenameProjectItemAction extends IdeAction implements UpdatableActio
                 String newName = dialog.getResult();
                 String oldName = projectItem.getName();
                 projectItem.setName(newName);
-                projectTree.updateNode(projectItemNode);
 
                 postEvent(e, "Project Item was renamed, old name = '%s', new name = '%s'".
                         formatted(oldName, newName));

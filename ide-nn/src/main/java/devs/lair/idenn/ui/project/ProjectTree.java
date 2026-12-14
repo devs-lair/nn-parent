@@ -2,7 +2,8 @@ package devs.lair.idenn.ui.project;
 
 import devs.lair.idenn.IdeMainFrame;
 import devs.lair.idenn.actions.IdeActions;
-import devs.lair.idenn.bus.RemoveProjectItemEvent;
+import devs.lair.idenn.bus.ProjectItemEvent;
+import devs.lair.idenn.bus.RenameProjectItemEvent;
 import devs.lair.idenn.model.project.ProjectCategory;
 import devs.lair.idenn.model.project.ProjectItem;
 import devs.lair.idenn.ui.IdeSizes;
@@ -16,6 +17,8 @@ import devs.lair.idenn.ui.project.nodes.ProjectItemNode;
 import devs.lair.idenn.ui.project.nodes.ProjectTreeCategoryNode;
 import devs.lair.idenn.ui.project.nodes.ProjectTreeRoot;
 import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -26,6 +29,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.Arrays;
 import java.util.Enumeration;
+import java.util.UUID;
 
 public class ProjectTree extends JTree {
     private ProjectTreeRoot root;
@@ -56,6 +60,8 @@ public class ProjectTree extends JTree {
         });
 
         expandAll();
+
+        EventBus.getDefault().register(this);
     }
 
     public void openSelectedItem() {
@@ -133,9 +139,7 @@ public class ProjectTree extends JTree {
     public @NotNull TreePath addItem(@NotNull ProjectItem<?> projectItem) {
         ProjectTreeCategoryNode categoryNode = findCategoryNode(projectItem.getType().getCategory());
         ProjectItemNode projectItemNode = new ProjectItemNode(projectItem);
-
         getMyModel().insertNodeInto(projectItemNode, categoryNode, categoryNode.getChildCount());
-
         TreeNode[] pathToRoot = getMyModel().getPathToRoot(projectItemNode);
         return new TreePath(pathToRoot);
     }
@@ -153,10 +157,53 @@ public class ProjectTree extends JTree {
 
     public void removeItem(@NotNull ProjectItemNode projectItemNode) {
         getMyModel().removeNodeFromParent(projectItemNode);
-        EventBus.getDefault().post(new RemoveProjectItemEvent(projectItemNode.getProjectItem()));
+        projectItemNode.getProjectItem().dispose();
     }
 
     public void updateNode(@NotNull ProjectItemNode projectItemNode) {
         getMyModel().nodeChanged(projectItemNode);
     }
+
+    @Subscribe(threadMode = ThreadMode.ASYNC)
+    public void onEvent(@NotNull ProjectItemEvent event) {
+        if (event instanceof RenameProjectItemEvent) {
+            UUID uuid = event.getProjectItem().getUuid();
+            ProjectItemNode nodeByUiid = findNodeByContentUiid(root, uuid);
+            if (nodeByUiid != null) {
+                updateNode(nodeByUiid);
+            }
+        }
+    }
+
+    private @Nullable ProjectItemNode findNodeByContentUiid(@NotNull TreeNode root, @NotNull UUID uuid) {
+        for (int i = 0; i < root.getChildCount(); i++) {
+            TreeNode childAt = root.getChildAt(i);
+            if (childAt instanceof ProjectItemNode itemNode
+                    && itemNode.getProjectItem().getUuid().equals(uuid)) {
+                return itemNode;
+            } else if (childAt instanceof ProjectTreeCategoryNode) {
+                return findNodeByContentUiid(childAt, uuid);
+            }
+        }
+
+        return null;
+    }
+
+    //    @Override
+//    public void propertyChange(@NotNull PropertyChangeEvent evt) {
+//        if (evt instanceof BindPropertyChangeEvent bindPropertyChangeEvent
+//                && ("name").equals(bindPropertyChangeEvent.getPropertyName())) {
+//
+//            Object source = bindPropertyChangeEvent.getSource();
+//            if (source instanceof UuidHolder uuidHolder) {
+//                ProjectItemNode itemNode = findNodeByContentUiid(root, uuidHolder.getUuid());
+//                if (itemNode != null) {
+//                    updateNode(itemNode);
+//                    IdeMainFrame.getByKeyOrThrow(IdeUIKeys.MAIN_CONTENT)
+//                            .getTabs().onRename(itemNode.getProjectItem());
+//                }
+//            }
+//        }
+//    }
+//
 }

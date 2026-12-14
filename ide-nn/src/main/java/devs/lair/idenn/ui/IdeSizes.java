@@ -4,6 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 
 public class IdeSizes {
+    public static int BIG_IDENT = scale(24);
 
     public static final int SCREEN_WIDTH = Toolkit.getDefaultToolkit().getScreenSize().width;
     public static final int SCREEN_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().height;
@@ -12,9 +13,12 @@ public class IdeSizes {
     public static float SCALE = 1.00f;
     public static int TOOLBAR_ICONS_SIZE = scale(16);
     public static int LINE_HEIGHT = getLineHeight();
-    ;
+
     public static int SMALL_IDENT = scale(6);
     public static int MEDIUM_IDENT = scale(12);
+    private IdeSizes() {
+        /* This utility class should not be instantiated */
+    }
 
     private static int getLineHeight() {
         return scale(new JLabel("1")

@@ -43,16 +43,16 @@ public class AddItemDialog extends IdeDialog<ProjectItem<?>> {
         centerPanel.add(new JLabel("Name"), helper.get());
 
         helper.nextCell().fillHorizontally();
-        centerPanel.add(creteNameTextfield(), helper.get());
+        centerPanel.add(creteNameTextField(), helper.get());
 
         helper.nextRow().nextCell().gap(IdeSizes.SMALL_IDENT).alignLeft();
         centerPanel.add(new JLabel("Type"), helper.get());
 
         helper.nextCell().fillHorizontally();
-        centerPanel.add(createProjectItemTypeCombobox(preferType), helper.get());
+        centerPanel.add(createProjectItemTypeComboBox(preferType), helper.get());
     }
 
-    private @NotNull JTextField creteNameTextfield() {
+    private @NotNull JTextField creteNameTextField() {
         nameTextField = new JTextField(10);
         nameTextField.getDocument().addDocumentListener((DocumentAdapter) e ->
                 getOkButton().setEnabled(!nameTextField.getText().isBlank()));
@@ -60,7 +60,7 @@ public class AddItemDialog extends IdeDialog<ProjectItem<?>> {
         return nameTextField;
     }
 
-    private @NotNull JComponent createProjectItemTypeCombobox(@Nullable ProjectItemType preferType) {
+    private @NotNull JComponent createProjectItemTypeComboBox(@Nullable ProjectItemType preferType) {
         typeCombox =
                 new JComboBox<>(new DefaultComboBoxModel<>(ProjectItemType.values()));
         typeCombox.setRenderer(new DefaultListCellRenderer() {

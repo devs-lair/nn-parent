@@ -1,11 +1,18 @@
 package devs.lair.idenn.ui;
 
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import java.util.Locale;
 import java.util.ResourceBundle;
 
 public class IdeStrings {
 
     public static final ResourceBundle bundle = ResourceBundle.getBundle("idenn-i18n", Locale.getDefault());
+
+    public static @Nullable String getByKey(@NotNull String key) {
+        return bundle.containsKey(key) ? bundle.getString(key) : null;
+    }
 
     public interface Titles {
         String FRAME_TITLE = bundle.getString("title.Idenn");

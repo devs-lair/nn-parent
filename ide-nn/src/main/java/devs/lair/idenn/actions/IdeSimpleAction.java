@@ -14,6 +14,10 @@ public abstract class IdeSimpleAction extends AbstractAction {
         super(name);
     }
 
+    protected IdeSimpleAction(@NotNull String name, @NotNull Icon icon) {
+        super(name, icon);
+    }
+
     public @NotNull String getName() {
         return getValue(Action.NAME).toString();
     }

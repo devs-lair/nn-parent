@@ -104,6 +104,7 @@ public abstract class IdeAction extends IdeSimpleAction {
 
     public void setIcon(@Nullable Icon icon) {
         this.icon = icon;
+        putValue(Action.SMALL_ICON, icon);
     }
 
     public boolean hasIcon() {
