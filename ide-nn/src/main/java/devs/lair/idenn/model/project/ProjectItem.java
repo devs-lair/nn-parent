@@ -1,6 +1,7 @@
 package devs.lair.idenn.model.project;
 
 import devs.lair.idenn.bus.RenameProjectItemEvent;
+import devs.lair.idenn.model.common.Disposable;
 import devs.lair.idenn.ui.maincontent.HasTabComponent;
 import devs.lair.nn.intefaces.item.NameHolder;
 import devs.lair.nn.intefaces.item.UuidHolder;
@@ -11,7 +12,7 @@ import org.jetbrains.annotations.Nullable;
 import javax.swing.*;
 import java.util.UUID;
 
-public class ProjectItem<T extends UuidHolder & NameHolder> implements HasTabComponent {
+public class ProjectItem<T extends UuidHolder & NameHolder> implements HasTabComponent, Disposable {
     private final ProjectItemType type;
     private final T content;
 
@@ -31,7 +32,7 @@ public class ProjectItem<T extends UuidHolder & NameHolder> implements HasTabCom
         return content;
     }
 
-    public @NotNull UUID getId() {
+    public @NotNull UUID getUuid() {
         return content.getUuid();
     }
 
@@ -43,6 +44,7 @@ public class ProjectItem<T extends UuidHolder & NameHolder> implements HasTabCom
         return content.getName();
     }
 
+    //TODO : can removed, for has changes?
     public void setName(@NotNull String name) {
         if (!content.getName().equals(name)) {
             content.setName(name);
@@ -67,5 +69,16 @@ public class ProjectItem<T extends UuidHolder & NameHolder> implements HasTabCom
     @Override
     public @Nullable Icon getIcon() {
         return type.getIcon();
+    }
+
+    @Override
+    public void dispose() {
+        if (content instanceof Disposable disposable) {
+            disposable.dispose();
+        }
+
+        if (getComponent() instanceof Disposable disposable) {
+            disposable.dispose();
+        }
     }
 }

@@ -13,7 +13,7 @@ import javax.swing.*;
 import java.util.List;
 
 public class ProjectModelItem extends ProjectItem<NetworkModel> implements Copyable<ProjectModelItem> {
-    private final JLabel label = new JLabel();
+    private JComponent contentComponent;
 
     public ProjectModelItem(@NotNull String name, @Nullable NetworkModel content) {
         super(ProjectItemType.MODEL, createContentIfNull(name, content));
@@ -24,9 +24,9 @@ public class ProjectModelItem extends ProjectItem<NetworkModel> implements Copya
             content = new MultiLayerNetwork()
                     .setName(name)
                     .addLayers(
-                    List.of(new InputLayer(3),
-                            new DenseLayer(3),
-                            new OutputLayer(3)));
+                            List.of(new InputLayer(3),
+                                    new DenseLayer(3),
+                                    new OutputLayer(3)));
         }
 
         return content;
@@ -34,8 +34,12 @@ public class ProjectModelItem extends ProjectItem<NetworkModel> implements Copya
 
     @Override
     public @NotNull JComponent getComponent() {
-        label.setText(getContent().toString());
-        return label;
+        if (contentComponent == null) {
+            JScrollPane scrollPane = new JScrollPane(new ProjectModelItemComponent(this, getContent()));
+            scrollPane.setBorder(null);
+            contentComponent = scrollPane;
+        }
+        return contentComponent;
     }
 
     @Override

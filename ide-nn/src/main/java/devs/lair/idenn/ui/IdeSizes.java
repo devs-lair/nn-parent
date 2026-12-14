@@ -4,7 +4,6 @@ import javax.swing.*;
 import java.awt.*;
 
 public class IdeSizes {
-    public static int BIG_IDENT = scale(24);
 
     public static final int SCREEN_WIDTH = Toolkit.getDefaultToolkit().getScreenSize().width;
     public static final int SCREEN_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().height;
@@ -16,6 +15,8 @@ public class IdeSizes {
 
     public static int SMALL_IDENT = scale(6);
     public static int MEDIUM_IDENT = scale(12);
+    public static int BIG_IDENT = scale(24);
+
     private IdeSizes() {
         /* This utility class should not be instantiated */
     }
