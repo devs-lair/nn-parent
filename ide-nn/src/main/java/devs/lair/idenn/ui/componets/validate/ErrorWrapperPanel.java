@@ -3,6 +3,8 @@ package devs.lair.idenn.ui.componets.validate;
 import com.formdev.flatlaf.FlatLaf;
 import devs.lair.idenn.ui.IdeColors;
 import devs.lair.idenn.ui.IdeSizes;
+import devs.lair.idenn.ui.componets.bind.BindComponent;
+import devs.lair.nn.impl.beans.BindPropertyChangeEvent;
 import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
@@ -13,7 +15,7 @@ import java.beans.PropertyChangeListener;
 import static java.awt.GridBagConstraints.NONE;
 import static java.awt.GridBagConstraints.WEST;
 
-public class ErrorWrapperPanel extends JPanel implements PropertyChangeListener {
+public class ErrorWrapperPanel extends JPanel implements PropertyChangeListener, BindComponent {
     private final JComponent component;
     private final JLabel errorLabel;
     private final Color normalBackgroundColor;
@@ -83,5 +85,19 @@ public class ErrorWrapperPanel extends JPanel implements PropertyChangeListener 
     public void setEnabled(boolean enabled) {
         super.setEnabled(enabled);
         component.setEnabled(enabled);
+    }
+
+    @Override
+    public void setName(String name) {
+        super.setName(name);
+        component.setName(name);
+    }
+
+    @Override
+    public void sync(@NotNull BindPropertyChangeEvent event) {
+        if (component instanceof BindComponent bindComponent
+                && event.getPropertyName().equals(component.getName())) {
+            bindComponent.sync(event);
+        }
     }
 }

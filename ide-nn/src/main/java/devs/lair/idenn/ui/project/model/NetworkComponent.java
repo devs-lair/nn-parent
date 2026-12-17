@@ -59,7 +59,7 @@ public class NetworkComponent extends JScrollPane {
                 LayerModel layer = network.getLayerAt(i);
 
                 c.gridy++;
-                mainPanel.add(new LayerComponent(this, layer, i), c);
+                mainPanel.add(new LayerComponent(this, layer), c);
             }
 
             c.weighty = 1;
@@ -76,8 +76,7 @@ public class NetworkComponent extends JScrollPane {
     private void addLayerAt(@NotNull LayerModel layer, int index) {
         int effectiveIndex = index + BEFORE_LAYERS_COMPONENTS_COUNT;
         c.gridy = effectiveIndex;
-        mainPanel.add(new LayerComponent(this, layer, index),
-                c, effectiveIndex);
+        mainPanel.add(new LayerComponent(this, layer), c, effectiveIndex);
 
         for (int i = effectiveIndex + 1; i < mainPanel.getComponentCount(); i++) {
             Component componentAt = mainPanel.getComponent(i);

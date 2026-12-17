@@ -3,6 +3,8 @@ package devs.lair.nn.impl.model.network;
 import devs.lair.nn.impl.annotations.UiBind;
 import devs.lair.nn.impl.annotations.UiBinds;
 import devs.lair.nn.impl.beans.BindPropertyChangeEvent;
+import devs.lair.nn.impl.beans.ChildAddedEvent;
+import devs.lair.nn.impl.beans.ChildRemovedEvent;
 import devs.lair.nn.impl.model.intefaces.ObservableBean;
 import devs.lair.nn.impl.model.layers.InputLayer;
 import devs.lair.nn.impl.model.layers.OutputLayer;
@@ -58,9 +60,12 @@ public class MultiLayerNetwork extends AbstractNetworkModel
     public @NotNull MultiLayerNetwork setName(@NotNull String newName) {
         if (!Objects.equals(name, newName)) {
             String oldName = name;
+
             name = newName;
-            changeSupport.firePropertyChange(
-                    new BindPropertyChangeEvent(this, NAME_FIELD, oldName, newName));
+            if (changeSupport != null) {
+                changeSupport.firePropertyChange(
+                        new BindPropertyChangeEvent(this, NAME_FIELD, oldName, newName));
+            }
         }
 
         return this;
@@ -68,15 +73,38 @@ public class MultiLayerNetwork extends AbstractNetworkModel
 
     @Override
     public @NotNull MultiLayerNetwork addLayer(@NotNull LayerModel newLayer) {
-        checkNewLayer(newLayer);
+        if (newLayer instanceof InputLayer && hasInputLayer()) {
+            throw new IllegalStateException("Network can has only one Input Layer");
+        }
+
+        if (hasOutputLayer()) {
+            throw new IllegalStateException("Can not add a new layer after Output layer");
+        }
+
         super.addLayer(newLayer);
+        if (changeSupport != null) {
+            changeSupport.firePropertyChange(
+                    new ChildAddedEvent(this, LAYERS_COUNT_FIELD, newLayer));
+        }
+
         return this;
     }
 
     @Override
     public void addLayerAt(int index, @NotNull LayerModel newLayer) {
-        checkNewLayer(newLayer);
+        if (newLayer instanceof OutputLayer && index != getLayers().size() - 1) {
+            throw new IllegalArgumentException("Output layer can be set only on last position");
+        }
+
+        if (newLayer instanceof InputLayer && index != 0) {
+            throw new IllegalArgumentException("Input layer can be set only on first position");
+        }
+
         super.addLayerAt(index, newLayer);
+        if (changeSupport != null) {
+            changeSupport.firePropertyChange(
+                    new ChildAddedEvent(this, LAYERS_COUNT_FIELD, newLayer));
+        }
     }
 
     public MultiLayerNetwork addLayers(@NotNull List<@NotNull LayerModel> newLayers) {
@@ -85,26 +113,36 @@ public class MultiLayerNetwork extends AbstractNetworkModel
     }
 
     @Override
-    public void setLayerAt(int index, @NotNull LayerModel layer) {
-        if (layer instanceof OutputLayer && index != getLayers().size() - 1) {
+    public void setLayerAt(int index, @NotNull LayerModel newLayer) {
+        if (newLayer instanceof OutputLayer && index != getLayers().size() - 1) {
             throw new IllegalArgumentException("Output layer can be set only on last position");
         }
 
-        if (layer instanceof InputLayer && index != 0) {
+        if (newLayer instanceof InputLayer && index != 0) {
             throw new IllegalArgumentException("Input layer can be set only on first position");
         }
 
-        super.setLayerAt(index, layer);
+        super.setLayerAt(index, newLayer);
+        if (changeSupport != null) {
+            changeSupport.firePropertyChange(
+                    new ChildAddedEvent(this, LAYERS_COUNT_FIELD, newLayer));
+        }
     }
 
-    private void checkNewLayer(@NotNull LayerModel newLayer) {
-        if (newLayer instanceof InputLayer && hasInputLayer()) {
-            throw new IllegalStateException("Network can has only one Input Layer");
+    @Override
+    public boolean removeLayer(@NotNull LayerModel layer) {
+        int removedIndex = indexOf(layer);
+        if (removedIndex < 0) {
+            return false;
         }
 
-        if (hasOutputLayer()) {
-            throw new IllegalStateException("Can not add a new layer after Output layer");
+        boolean removed = super.removeLayer(layer);
+        if (removed && changeSupport != null) {
+            changeSupport.firePropertyChange(
+                    new ChildRemovedEvent(this, LAYERS_COUNT_FIELD, layer, removedIndex));
         }
+
+        return removed;
     }
 
     //Or check getType() and return LayerModel

@@ -7,9 +7,11 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import javax.swing.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class BindLabel extends JLabel implements BindComponent {
-
+    private final List<String> syncProperties = new ArrayList<>();
     private final Getter<String> getter;
 
     public BindLabel(@Nullable Getter<String> getter) {
@@ -26,10 +28,20 @@ public class BindLabel extends JLabel implements BindComponent {
             return;
         }
 
-        if (!event.getPropertyName().equals(getName())) {
+        if (!syncProperties.contains(event.getPropertyName())) {
             return;
         }
 
         setText(getter.get());
+    }
+
+    @Override
+    public void setName(String name) {
+        super.setName(name);
+        syncProperties.add(name);
+    }
+
+    public void addSyncProperty(@NotNull String propertyName) {
+        syncProperties.add(propertyName);
     }
 }

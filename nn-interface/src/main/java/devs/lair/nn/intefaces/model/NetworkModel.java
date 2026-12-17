@@ -11,6 +11,7 @@ import java.util.List;
 
 public interface NetworkModel extends ParentFor<LayerModel>, NameHolder, UuidHolder, ModelItem {
     String UNNAMED = "Unnamed Network Model";
+    String LAYERS_COUNT_FIELD = "layersCount";
 
     @NotNull NetworkType getType();
 
