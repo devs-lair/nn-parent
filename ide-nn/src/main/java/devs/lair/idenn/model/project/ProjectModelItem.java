@@ -35,9 +35,7 @@ public class ProjectModelItem extends ProjectItem<NetworkModel> implements Copya
     @Override
     public @NotNull JComponent getComponent() {
         if (contentComponent == null) {
-            JScrollPane scrollPane = new JScrollPane(new ProjectModelItemComponent(this, getContent()));
-            scrollPane.setBorder(null);
-            contentComponent = scrollPane;
+            contentComponent = new NetworkModelComponent(this, getContent());
         }
         return contentComponent;
     }

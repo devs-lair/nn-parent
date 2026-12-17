@@ -6,12 +6,12 @@ import devs.lair.idenn.ui.IdeColors;
 import devs.lair.idenn.ui.IdeIcons;
 import devs.lair.idenn.ui.IdeSizes;
 import devs.lair.idenn.ui.componets.bind.BeanUI;
-import devs.lair.idenn.ui.componets.bind.impl.BindExpandPanel;
 import devs.lair.idenn.ui.componets.bind.impl.BindLabel;
 import devs.lair.idenn.ui.componets.bind.impl.BindPanel;
 import devs.lair.idenn.ui.componets.toolbar.IdeComponentToolBar;
 import devs.lair.idenn.ui.dialogs.RenameDialog;
 import devs.lair.nn.impl.model.network.MultiLayerNetwork;
+import devs.lair.nn.intefaces.item.NameHolder;
 import devs.lair.nn.intefaces.model.LayerModel;
 import devs.lair.nn.intefaces.model.NetworkModel;
 import org.greenrobot.eventbus.EventBus;
@@ -24,52 +24,66 @@ import java.awt.event.ActionEvent;
 import java.awt.font.TextAttribute;
 import java.util.Collections;
 
-public class ProjectModelItemComponent extends BindPanel {
+import static java.awt.GridBagConstraints.BOTH;
+import static java.awt.GridBagConstraints.WEST;
+
+public class NetworkModelComponent extends JScrollPane {
     @NotNull
     private final ProjectItem<?> parentItem;
     private final NetworkModel network;
+    private final BindPanel mainPanel;
+    private final GridBagConstraints c;
 
-    public ProjectModelItemComponent(@NotNull ProjectItem<?> parentItem, @NotNull NetworkModel network) {
+    public NetworkModelComponent(@NotNull ProjectItem<?> parentItem, @NotNull NetworkModel network) {
         this.parentItem = parentItem;
         this.network = network;
+        this.mainPanel = new BindPanel();
+        this.c = createBagConstrains();
 
         setFocusable(false);
-        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        setBorder(BorderFactory.createEmptyBorder(0, IdeSizes.SMALL_IDENT, 0, 0));
+        setBorder(null);
+        getViewport().setBorder(null);
+
+        mainPanel.setLayout(new GridBagLayout());
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(0, IdeSizes.SMALL_IDENT, 0, 0));
 
         if (network instanceof MultiLayerNetwork multiLayerNetwork) {
             addNetworkParametersPanel();
             for (int i = 0; i < network.getLayersCount(); i++) {
-                addLayerPanel(network.getLayerAt(i), i);
+                LayerModel layer = network.getLayerAt(i);
+
+                c.gridy++;
+                mainPanel.add(new LayerComponent(layer, i), c);
             }
 
-            addObservableBean(multiLayerNetwork);
+            c.weighty = 1;
+            mainPanel.add(new JLabel(), c);
+            mainPanel.addObservableBean(multiLayerNetwork);
         } else {
             //no op now
         }
 
-        add(Box.createVerticalGlue());
+        setViewportView(mainPanel);
     }
 
-    private void addLayerPanel(@NotNull LayerModel layer, int index) {
-        JLabel layerLabel = new JLabel("%s (Neuron count = %d)".formatted(fetchLayerName(layer, index), layer.getNeuronsCount()));
-        JPanel layerPanel = BeanUI.createFormForBean(layer, false);
+    private GridBagConstraints createBagConstrains() {
+        GridBagConstraints constraints = new GridBagConstraints();
+        constraints.gridwidth = 1;
+        constraints.gridx = 0;
+        constraints.gridy = 0;
+        constraints.weightx = 0;
+        constraints.weighty = 0;
+        constraints.fill = BOTH;
+        constraints.anchor = WEST;
+        constraints.weightx = 1.0;
 
-        BindExpandPanel layerExpandPanel = new BindExpandPanel(layerLabel, layerPanel);
-        add(layerExpandPanel);
-    }
 
-    private String fetchLayerName(@NotNull LayerModel layer, int index) {
-        return switch (layer.getType()) {
-            case INPUT -> "Input Layer";
-            case OUTPUT -> "Output Layer";
-            case DENSE -> "Dense Layer #" + index;
-        };
+        return constraints;
     }
 
     private void addNetworkParametersPanel() {
         BindLabel networkName = new BindLabel(() -> "Neuron network '%s'".formatted(network.getName()));
-        networkName.setName("name");
+        networkName.setName(NameHolder.NAME_FIELD);
 
         BindPanel headerPanel = new BindPanel();
         headerPanel.setLayout(new BoxLayout(headerPanel, BoxLayout.X_AXIS));
@@ -87,9 +101,11 @@ public class ProjectModelItemComponent extends BindPanel {
 
         JPanel networkParametersPanel = BeanUI.createFormForBean(network, false);
 
-        add(headerPanel);
-        add(Box.createVerticalStrut(IdeSizes.SMALL_IDENT));
-        add(networkParametersPanel);
+        mainPanel.add(headerPanel, c);
+
+        c.gridy++;
+        c.insets = new Insets(IdeSizes.SMALL_IDENT, 0, 0, 0);
+        mainPanel.add(networkParametersPanel, c);
     }
 
     private class NetworkToolbar extends IdeComponentToolBar {

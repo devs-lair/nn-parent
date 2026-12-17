@@ -34,8 +34,6 @@ import java.util.Objects;
 public class MultiLayerNetwork extends AbstractNetworkModel
         implements NeuronParametersHolder, NetworkParametersHolder, ObservableBean, Copyable<MultiLayerNetwork> {
 
-    public static final String NAME_FIELD = "name";
-
     private final NeuronParameters neuronParameters;
     private final NetworkParameters networkParameters;
     private final PropertyChangeSupport changeSupport;

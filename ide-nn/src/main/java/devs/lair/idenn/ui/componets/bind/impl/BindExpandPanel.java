@@ -1,6 +1,5 @@
 package devs.lair.idenn.ui.componets.bind.impl;
 
-import devs.lair.idenn.ui.IdeBorders;
 import devs.lair.idenn.ui.IdeColors;
 import devs.lair.idenn.ui.IdeIcons;
 import devs.lair.idenn.ui.IdeSizes;
@@ -24,7 +23,6 @@ public class BindExpandPanel extends BindPanel {
         this.titleLabel = label;
 
         setLayout(new BorderLayout());
-        setBorder(IdeBorders.emptyBorder(IdeSizes.SMALL_IDENT));
 
         initHeaderPanel();
         initContentPanel();
