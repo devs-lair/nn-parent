@@ -1,11 +1,11 @@
 package devs.lair.idenn.ui.project.dialogs;
 
-import devs.lair.idenn.model.project.ProjectItem;
-import devs.lair.idenn.model.project.ProjectItemType;
 import devs.lair.idenn.services.ProjectItemService;
 import devs.lair.idenn.ui.IdeSizes;
 import devs.lair.idenn.ui.IdeStrings;
 import devs.lair.idenn.ui.dialogs.IdeDialog;
+import devs.lair.idenn.ui.project.items.ProjectItem;
+import devs.lair.idenn.ui.project.items.ProjectItemType;
 import devs.lair.idenn.utils.DocumentAdapter;
 import devs.lair.idenn.utils.GridBagHelper;
 import org.jetbrains.annotations.NotNull;

@@ -1,4 +1,4 @@
-package devs.lair.idenn.model.project;
+package devs.lair.idenn.ui.project.model;
 
 import devs.lair.idenn.ui.componets.bind.BeanUI;
 import devs.lair.idenn.ui.componets.bind.impl.BindExpandPanel;

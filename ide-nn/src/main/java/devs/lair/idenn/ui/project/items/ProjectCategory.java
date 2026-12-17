@@ -1,4 +1,4 @@
-package devs.lair.idenn.model.project;
+package devs.lair.idenn.ui.project.items;
 
 import org.jetbrains.annotations.NotNull;
 

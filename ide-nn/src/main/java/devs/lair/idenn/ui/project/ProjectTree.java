@@ -4,8 +4,6 @@ import devs.lair.idenn.IdeMainFrame;
 import devs.lair.idenn.actions.IdeActions;
 import devs.lair.idenn.bus.ProjectItemEvent;
 import devs.lair.idenn.bus.RenameProjectItemEvent;
-import devs.lair.idenn.model.project.ProjectCategory;
-import devs.lair.idenn.model.project.ProjectItem;
 import devs.lair.idenn.ui.IdeSizes;
 import devs.lair.idenn.ui.componets.IdePopupMenu;
 import devs.lair.idenn.ui.componets.tree.IdeTreeCellRenderer;
@@ -13,6 +11,8 @@ import devs.lair.idenn.ui.keys.IdeUIKeys;
 import devs.lair.idenn.ui.keys.IdeUiNames;
 import devs.lair.idenn.ui.maincontent.HasTabComponent;
 import devs.lair.idenn.ui.project.actions.*;
+import devs.lair.idenn.ui.project.items.ProjectCategory;
+import devs.lair.idenn.ui.project.items.ProjectItem;
 import devs.lair.idenn.ui.project.nodes.ProjectItemNode;
 import devs.lair.idenn.ui.project.nodes.ProjectTreeCategoryNode;
 import devs.lair.idenn.ui.project.nodes.ProjectTreeRoot;
@@ -188,22 +188,4 @@ public class ProjectTree extends JTree {
 
         return null;
     }
-
-    //    @Override
-//    public void propertyChange(@NotNull PropertyChangeEvent evt) {
-//        if (evt instanceof BindPropertyChangeEvent bindPropertyChangeEvent
-//                && ("name").equals(bindPropertyChangeEvent.getPropertyName())) {
-//
-//            Object source = bindPropertyChangeEvent.getSource();
-//            if (source instanceof UuidHolder uuidHolder) {
-//                ProjectItemNode itemNode = findNodeByContentUiid(root, uuidHolder.getUuid());
-//                if (itemNode != null) {
-//                    updateNode(itemNode);
-//                    IdeMainFrame.getByKeyOrThrow(IdeUIKeys.MAIN_CONTENT)
-//                            .getTabs().onRename(itemNode.getProjectItem());
-//                }
-//            }
-//        }
-//    }
-//
 }

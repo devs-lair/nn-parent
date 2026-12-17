@@ -1,4 +1,4 @@
-package devs.lair.idenn.model.project;
+package devs.lair.idenn.ui.project.model;
 
 import devs.lair.idenn.actions.IdeSimpleAction;
 import devs.lair.idenn.bus.RenameProjectItemEvent;
@@ -10,6 +10,7 @@ import devs.lair.idenn.ui.componets.bind.impl.BindLabel;
 import devs.lair.idenn.ui.componets.bind.impl.BindPanel;
 import devs.lair.idenn.ui.componets.toolbar.IdeComponentToolBar;
 import devs.lair.idenn.ui.dialogs.RenameDialog;
+import devs.lair.idenn.ui.project.items.ProjectItem;
 import devs.lair.nn.impl.model.network.MultiLayerNetwork;
 import devs.lair.nn.intefaces.item.NameHolder;
 import devs.lair.nn.intefaces.model.LayerModel;

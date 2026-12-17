@@ -1,4 +1,4 @@
-package devs.lair.idenn.model.common;
+package devs.lair.idenn.services;
 
 public interface Disposable {
     void dispose();

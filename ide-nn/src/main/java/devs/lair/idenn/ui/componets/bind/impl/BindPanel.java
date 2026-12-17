@@ -1,7 +1,7 @@
 package devs.lair.idenn.ui.componets.bind.impl;
 
 import devs.lair.idenn.IdeMainFrame;
-import devs.lair.idenn.model.common.Disposable;
+import devs.lair.idenn.services.Disposable;
 import devs.lair.idenn.ui.componets.bind.BindComponent;
 import devs.lair.idenn.ui.componets.bind.BindContainer;
 import devs.lair.nn.impl.beans.BindPropertyChangeEvent;

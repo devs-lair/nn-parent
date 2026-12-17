@@ -1,7 +1,7 @@
-package devs.lair.idenn.model.project;
+package devs.lair.idenn.ui.project.items;
 
 import devs.lair.idenn.bus.RenameProjectItemEvent;
-import devs.lair.idenn.model.common.Disposable;
+import devs.lair.idenn.services.Disposable;
 import devs.lair.idenn.ui.maincontent.HasTabComponent;
 import devs.lair.nn.intefaces.item.NameHolder;
 import devs.lair.nn.intefaces.item.UuidHolder;

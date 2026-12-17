@@ -1,5 +1,7 @@
-package devs.lair.idenn.model.project;
+package devs.lair.idenn.ui.project.model;
 
+import devs.lair.idenn.ui.project.items.ProjectItem;
+import devs.lair.idenn.ui.project.items.ProjectItemType;
 import devs.lair.nn.impl.model.layers.DenseLayer;
 import devs.lair.nn.impl.model.layers.InputLayer;
 import devs.lair.nn.impl.model.layers.OutputLayer;

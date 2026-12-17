@@ -1,6 +1,6 @@
 package devs.lair.idenn.ui.project.nodes;
 
-import devs.lair.idenn.model.project.ProjectCategory;
+import devs.lair.idenn.ui.project.items.ProjectCategory;
 import org.jetbrains.annotations.NotNull;
 
 import javax.swing.tree.DefaultMutableTreeNode;

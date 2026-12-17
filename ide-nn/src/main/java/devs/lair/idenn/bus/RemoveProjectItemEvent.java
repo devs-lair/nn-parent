@@ -1,6 +1,6 @@
 package devs.lair.idenn.bus;
 
-import devs.lair.idenn.model.project.ProjectItem;
+import devs.lair.idenn.ui.project.items.ProjectItem;
 import org.jetbrains.annotations.NotNull;
 
 public class RemoveProjectItemEvent extends ProjectItemEvent {

@@ -1,4 +1,4 @@
-package devs.lair.idenn.model.project;
+package devs.lair.idenn.ui.project.items;
 
 import devs.lair.idenn.ui.IdeIcons;
 import org.jetbrains.annotations.NotNull;
@@ -7,8 +7,8 @@ import org.kordamp.ikonli.coreui.CoreUiFree;
 import javax.swing.*;
 import java.awt.*;
 
-import static devs.lair.idenn.model.project.ProjectCategory.*;
 import static devs.lair.idenn.ui.IdeStrings.Project.*;
+import static devs.lair.idenn.ui.project.items.ProjectCategory.*;
 
 public enum ProjectItemType {
     MODEL(ITEM_MODEL_LABEL, CATEGORY_MODEL, IdeIcons.getIcon(CoreUiFree.APPS_SETTINGS, Color.BLUE, 16)),
