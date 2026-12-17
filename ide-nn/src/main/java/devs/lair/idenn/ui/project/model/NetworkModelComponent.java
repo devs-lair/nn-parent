@@ -9,7 +9,7 @@ import devs.lair.idenn.ui.componets.bind.BeanUI;
 import devs.lair.idenn.ui.componets.bind.impl.BindLabel;
 import devs.lair.idenn.ui.componets.bind.impl.BindPanel;
 import devs.lair.idenn.ui.componets.toolbar.IdeComponentToolBar;
-import devs.lair.idenn.ui.dialogs.RenameDialog;
+import devs.lair.idenn.ui.project.dialogs.RenameDialog;
 import devs.lair.idenn.ui.project.items.ProjectItem;
 import devs.lair.nn.impl.model.network.MultiLayerNetwork;
 import devs.lair.nn.intefaces.item.NameHolder;

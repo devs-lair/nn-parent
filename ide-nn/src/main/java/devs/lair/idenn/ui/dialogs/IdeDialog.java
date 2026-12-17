@@ -22,11 +22,11 @@ public abstract class IdeDialog<T> extends JDialog {
 
     private boolean canceled = false;
 
-    public IdeDialog(@NotNull String title) {
+    protected IdeDialog(@NotNull String title) {
         this(title, true, false);
     }
 
-    public IdeDialog(@NotNull String title, boolean modal, boolean undecorated) {
+    protected IdeDialog(@NotNull String title, boolean modal, boolean undecorated) {
         super(IdeMainFrame.getInstance());
 
         setUndecorated(undecorated);
@@ -84,12 +84,12 @@ public abstract class IdeDialog<T> extends JDialog {
         return centerPanel;
     }
 
-    abstract public T getResult();
+    public abstract T getResult();
 
-    abstract protected void doMainAction();
+    protected abstract void doMainAction();
 
     //TODO : List of Validate Error
-    abstract protected boolean doValidate();
+    protected abstract boolean doValidate();
 
     protected void createBottomButtons() {
         okButton = new MainActionDialogButton(this);

@@ -1,6 +1,7 @@
-package devs.lair.idenn.ui.dialogs;
+package devs.lair.idenn.ui.project.dialogs;
 
 import devs.lair.idenn.ui.IdeStrings;
+import devs.lair.idenn.ui.dialogs.IdeDialog;
 import devs.lair.idenn.utils.DocumentAdapter;
 import devs.lair.nn.intefaces.item.NameHolder;
 import org.jetbrains.annotations.NotNull;
