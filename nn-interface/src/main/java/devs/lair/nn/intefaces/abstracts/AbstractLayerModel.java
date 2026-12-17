@@ -53,6 +53,15 @@ public abstract class AbstractLayerModel implements LayerModel {
         return this;
     }
 
+    @Override
+    public void addNeuronAt(int index, @NotNull NeuronModel neuron) {
+        neurons.add(index, neuron);
+
+        if (neuron.getParent() != this) {
+            neuron.setParent(this);
+        }
+    }
+
     public boolean removeNeuron(@NotNull NeuronModel neuron) {
         boolean removed = neurons.remove(neuron);
         if (removed && neuron.getParent() != null

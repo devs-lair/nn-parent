@@ -28,24 +28,29 @@ import java.util.Collections;
 import static java.awt.GridBagConstraints.BOTH;
 import static java.awt.GridBagConstraints.WEST;
 
-public class NetworkModelComponent extends JScrollPane {
-    @NotNull
+public class NetworkComponent extends JScrollPane {
+
+    //need be careful this it
+    public static final int BEFORE_LAYERS_COMPONENTS_COUNT = 2;
+
     private final ProjectItem<?> parentItem;
     private final NetworkModel network;
     private final BindPanel mainPanel;
     private final GridBagConstraints c;
+    private final GridBagLayout layout;
 
-    public NetworkModelComponent(@NotNull ProjectItem<?> parentItem, @NotNull NetworkModel network) {
+    public NetworkComponent(@NotNull ProjectItem<?> parentItem, @NotNull NetworkModel network) {
         this.parentItem = parentItem;
         this.network = network;
         this.mainPanel = new BindPanel();
         this.c = createBagConstrains();
+        this.layout = new GridBagLayout();
 
         setFocusable(false);
         setBorder(null);
         getViewport().setBorder(null);
 
-        mainPanel.setLayout(new GridBagLayout());
+        mainPanel.setLayout(layout);
         mainPanel.setBorder(BorderFactory.createEmptyBorder(0, IdeSizes.SMALL_IDENT, 0, 0));
 
         if (network instanceof MultiLayerNetwork multiLayerNetwork) {
@@ -54,11 +59,12 @@ public class NetworkModelComponent extends JScrollPane {
                 LayerModel layer = network.getLayerAt(i);
 
                 c.gridy++;
-                mainPanel.add(new LayerComponent(layer, i), c);
+                mainPanel.add(new LayerComponent(this, layer, i), c);
             }
 
             c.weighty = 1;
             mainPanel.add(new JLabel(), c);
+            c.weighty = 0;
             mainPanel.addObservableBean(multiLayerNetwork);
         } else {
             //no op now
@@ -67,19 +73,18 @@ public class NetworkModelComponent extends JScrollPane {
         setViewportView(mainPanel);
     }
 
-    private GridBagConstraints createBagConstrains() {
-        GridBagConstraints constraints = new GridBagConstraints();
-        constraints.gridwidth = 1;
-        constraints.gridx = 0;
-        constraints.gridy = 0;
-        constraints.weightx = 0;
-        constraints.weighty = 0;
-        constraints.fill = BOTH;
-        constraints.anchor = WEST;
-        constraints.weightx = 1.0;
+    private void addLayerAt(@NotNull LayerModel layer, int index) {
+        int effectiveIndex = index + BEFORE_LAYERS_COMPONENTS_COUNT;
+        c.gridy = effectiveIndex;
+        mainPanel.add(new LayerComponent(this, layer, index),
+                c, effectiveIndex);
 
-
-        return constraints;
+        for (int i = effectiveIndex + 1; i < mainPanel.getComponentCount(); i++) {
+            Component componentAt = mainPanel.getComponent(i);
+            GridBagConstraints constraints = layout.getConstraints(componentAt);
+            constraints.gridy++;
+            layout.setConstraints(componentAt, constraints);
+        }
     }
 
     private void addNetworkParametersPanel() {
@@ -107,6 +112,49 @@ public class NetworkModelComponent extends JScrollPane {
         c.gridy++;
         c.insets = new Insets(IdeSizes.SMALL_IDENT, 0, 0, 0);
         mainPanel.add(networkParametersPanel, c);
+    }
+
+    public void onLayerAdded(@NotNull LayerModel newLayer, int index) {
+        addLayerAt(newLayer, index);
+
+        revalidate();
+        repaint();
+    }
+
+    public void onLayerRemoved(@NotNull LayerModel removed) {
+        int removedComponentIndex = -1;
+
+        for (int i = BEFORE_LAYERS_COMPONENTS_COUNT + 1; i < mainPanel.getComponentCount() - 1; i++) {
+            if (mainPanel.getComponent(i) instanceof LayerComponent layerComponent
+                    && layerComponent.getLayer() == removed) {
+                mainPanel.remove(layerComponent);
+                removedComponentIndex = i;
+                break;
+            }
+        }
+
+        if (removedComponentIndex > 0) {
+            for (int i = removedComponentIndex; i < mainPanel.getComponentCount() - 1; i++) {
+                Component componentAt = mainPanel.getComponent(i);
+                GridBagConstraints constraints = layout.getConstraints(componentAt);
+                constraints.gridy--;
+                layout.setConstraints(componentAt, constraints);
+            }
+        }
+    }
+
+    private GridBagConstraints createBagConstrains() {
+        GridBagConstraints constraints = new GridBagConstraints();
+        constraints.gridwidth = 1;
+        constraints.gridx = 0;
+        constraints.gridy = 0;
+        constraints.weightx = 0;
+        constraints.weighty = 0;
+        constraints.fill = BOTH;
+        constraints.anchor = WEST;
+        constraints.weightx = 1.0;
+
+        return constraints;
     }
 
     private class NetworkToolbar extends IdeComponentToolBar {

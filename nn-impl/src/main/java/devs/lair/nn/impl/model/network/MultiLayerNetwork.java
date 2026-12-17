@@ -68,16 +68,15 @@ public class MultiLayerNetwork extends AbstractNetworkModel
 
     @Override
     public @NotNull MultiLayerNetwork addLayer(@NotNull LayerModel newLayer) {
-        if (newLayer instanceof InputLayer && hasInputLayer()) {
-            throw new IllegalStateException("Network can has only one Input Layer");
-        }
-
-        if (hasOutputLayer()) {
-            throw new IllegalStateException("Can not add a new layer after Output layer");
-        }
-
+        checkNewLayer(newLayer);
         super.addLayer(newLayer);
         return this;
+    }
+
+    @Override
+    public void addLayerAt(int index, @NotNull LayerModel newLayer) {
+        checkNewLayer(newLayer);
+        super.addLayerAt(index, newLayer);
     }
 
     public MultiLayerNetwork addLayers(@NotNull List<@NotNull LayerModel> newLayers) {
@@ -96,6 +95,16 @@ public class MultiLayerNetwork extends AbstractNetworkModel
         }
 
         super.setLayerAt(index, layer);
+    }
+
+    private void checkNewLayer(@NotNull LayerModel newLayer) {
+        if (newLayer instanceof InputLayer && hasInputLayer()) {
+            throw new IllegalStateException("Network can has only one Input Layer");
+        }
+
+        if (hasOutputLayer()) {
+            throw new IllegalStateException("Can not add a new layer after Output layer");
+        }
     }
 
     //Or check getType() and return LayerModel

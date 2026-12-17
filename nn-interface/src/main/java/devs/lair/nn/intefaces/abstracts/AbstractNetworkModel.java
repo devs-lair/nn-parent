@@ -41,8 +41,18 @@ public abstract class AbstractNetworkModel implements NetworkModel {
     @Override
     public @NotNull NetworkModel addLayer(@NotNull LayerModel newLayer) {
         layers.add(newLayer);
-        newLayer.setParent(this);
+        if (newLayer.getParent() != this) {
+            newLayer.setParent(this);
+        }
         return this;
+    }
+
+    @Override
+    public void addLayerAt(int index, @NotNull LayerModel newLayer) {
+        layers.add(index, newLayer);
+        if (newLayer.getParent() != this) {
+            newLayer.setParent(this);
+        }
     }
 
     @Override

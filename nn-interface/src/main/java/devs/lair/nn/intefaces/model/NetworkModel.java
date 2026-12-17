@@ -16,9 +16,11 @@ public interface NetworkModel extends ParentFor<LayerModel>, NameHolder, UuidHol
 
     @NotNull NetworkModel addLayer(@NotNull LayerModel layer);
 
-    boolean removeLayer(@NotNull LayerModel layer);
+    void addLayerAt(int index, @NotNull LayerModel layer);
 
     void setLayerAt(int index, @NotNull LayerModel layer);
+
+    boolean removeLayer(@NotNull LayerModel layer);
 
     default @NotNull List<@NotNull LayerModel> getLayers() {
         return getChildren();
