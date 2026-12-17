@@ -9,6 +9,7 @@ import org.jetbrains.annotations.Nullable;
 import java.lang.reflect.Method;
 
 public class BindIntTextField extends BindTextField<Integer> {
+    private boolean acceptNegative = true;
 
     public BindIntTextField(@Nullable Getter<Integer> getter,
                             @Nullable Setter<Integer> setter) {
@@ -21,6 +22,14 @@ public class BindIntTextField extends BindTextField<Integer> {
                             @NotNull Object object) {
         super(getter, setter, object);
         setColumns(10);
+    }
+
+    public boolean isAcceptNegative() {
+        return acceptNegative;
+    }
+
+    public void setAcceptNegative(boolean acceptNegative) {
+        this.acceptNegative = acceptNegative;
     }
 
     @Override
@@ -44,10 +53,22 @@ public class BindIntTextField extends BindTextField<Integer> {
 
     @Override
     public boolean validateText(@Nullable String text) {
+        if (acceptNegative && "-".equals(text)) {
+            if (getText().isEmpty()) {
+                return true;
+            }
+
+            return canParse(text + getText());
+        }
+
         if (text == null) {
             return false;
         }
 
+        return canParse(text);
+    }
+
+    private boolean canParse(@NotNull String text) {
         try {
             Integer.parseInt(text);
             return true;

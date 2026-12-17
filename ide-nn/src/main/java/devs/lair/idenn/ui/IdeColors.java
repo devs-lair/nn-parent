@@ -13,11 +13,16 @@ public class IdeColors {
 
     public static final Color DEFAULT_BORDER_COLOR = defaults.getColor("ToolBar.light");
     public static final Color DEFAULT_BACKGROUND = defaults.getColor("Panel.background");
+
     //TODO : need color
     public static final Color DEFAULT_SELECT_COLOR = defaults.getColor("Button.select");
     public static final Color TREE_BACKGROUND = defaults.getColor("Tree.background");
     public static final Color TOGGLE_BUTTON_BACKGROUND = defaults.getColor("ToggleButton.background");
 
+    public static final Color ERROR_TEXT_COLOR = Color.decode("#db5c5c");
+    public static final Color ERROR_BACKGROUND_DARK = Color.decode("#472b2b");
+    public static final Color ERROR_BACKGROUND = ERROR_TEXT_COLOR;
+    public static final Color DISABLED_TEXT_COLOR = defaults.getColor("Button.disabledText");
 
     private IdeColors() {
         throw new IllegalStateException();

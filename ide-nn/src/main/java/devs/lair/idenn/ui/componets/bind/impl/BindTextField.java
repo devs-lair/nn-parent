@@ -1,11 +1,12 @@
 package devs.lair.idenn.ui.componets.bind.impl;
 
-import devs.lair.idenn.ui.IdeBorders;
-import devs.lair.idenn.ui.IdeSizes;
+import devs.lair.idenn.ui.IdeColors;
+import devs.lair.idenn.ui.IdeStrings;
 import devs.lair.idenn.ui.componets.bind.BindComponent;
 import devs.lair.idenn.ui.componets.bind.BindConversionException;
 import devs.lair.idenn.ui.componets.bind.Getter;
 import devs.lair.idenn.ui.componets.bind.Setter;
+import devs.lair.idenn.ui.componets.validate.ErrorTextHolder;
 import devs.lair.idenn.utils.DocumentAdapter;
 import devs.lair.idenn.utils.ReflectionHelper;
 import devs.lair.nn.impl.beans.BindPropertyChangeEvent;
@@ -13,18 +14,23 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import javax.swing.*;
-import javax.swing.text.AbstractDocument;
-import javax.swing.text.AttributeSet;
-import javax.swing.text.BadLocationException;
-import javax.swing.text.DocumentFilter;
+import javax.swing.text.*;
 import java.awt.*;
+import java.awt.event.FocusEvent;
+import java.awt.event.FocusListener;
+import java.awt.geom.Rectangle2D;
+import java.beans.PropertyChangeSupport;
 import java.lang.reflect.Method;
 
-public abstract class BindTextField<T> extends JTextField implements BindComponent {
-    private final Getter<T> getter;
-    private final Setter<T> setter;
-    JPopupMenu errorMenu = new JPopupMenu();
+public abstract class BindTextField<T> extends JTextField implements BindComponent, ErrorTextHolder {
+    public static final String NOT_SET = IdeStrings.Labels.NOT_SET;
+
+    protected final PropertyChangeSupport changeSupport;
+    protected final Getter<T> getter;
+    protected final Setter<T> setter;
+
     protected boolean acceptNull = true;
+    protected String errorText;
 
     protected BindTextField(@Nullable Method getter, @Nullable Method setter, @NotNull Object object) {
         this(getter == null ? null : () -> ReflectionHelper.wrapToSilent(object, getter),
@@ -32,28 +38,27 @@ public abstract class BindTextField<T> extends JTextField implements BindCompone
     }
 
     protected BindTextField(@Nullable Getter<T> getter, @Nullable Setter<T> setter) {
-
         this.getter = getter;
         this.setter = setter;
+        this.changeSupport = new PropertyChangeSupport(this);
 
         if (getter != null) {
             T t = getter.get();
             setText(t == null ? "" : t.toString());
         }
 
-        if (setter != null) {
-            getDocument().addDocumentListener((DocumentAdapter) e -> {
-                try {
-                    setter.set(convertFromString(getText()));
-                } catch (BindConversionException ex) {
-                    errorMenu.setBackground(Color.red);
-                    errorMenu.setBorder(IdeBorders.emptyBorder(IdeSizes.SMALL_IDENT));
-                    errorMenu.removeAll();
-                    errorMenu.add(new JLabel(ex.getMessage()));
-                    errorMenu.show(BindTextField.this, 0, -(this.getHeight() + IdeSizes.SMALL_IDENT));
+        getDocument().addDocumentListener((DocumentAdapter) e -> {
+            try {
+                T t = convertFromString(getText());
+                setErrorText(null);
+
+                if (setter != null) {
+                    setter.set(t);
                 }
-            });
-        }
+            } catch (BindConversionException ex) {
+                setErrorText(ex.getMessage());
+            }
+        });
 
         ((AbstractDocument) getDocument()).setDocumentFilter(new DocumentFilter() {
             @Override
@@ -72,6 +77,8 @@ public abstract class BindTextField<T> extends JTextField implements BindCompone
                 }
             }
         });
+
+        addFocusListener(new RepaintFocusListener());
     }
 
     public boolean isNullAllow() {
@@ -101,9 +108,8 @@ public abstract class BindTextField<T> extends JTextField implements BindCompone
         }
 
         T t = getter.get();
-
         if (t == null && !acceptNull) {
-            //TODO : show error on component
+            setErrorText("Can not set null");
         }
 
         setText(t == null ? "" : t.toString());
@@ -118,4 +124,46 @@ public abstract class BindTextField<T> extends JTextField implements BindCompone
     public abstract @Nullable T convertFromString(@Nullable String text) throws BindConversionException;
 
     public abstract boolean validateText(@Nullable String text);
+
+    @Override
+    public @Nullable String getErrorText() {
+        return errorText;
+    }
+
+    public void setErrorText(@Nullable String errorText) {
+        String oldErrorText = this.errorText;
+        this.errorText = errorText;
+
+        firePropertyChange(ErrorTextHolder.ERROR_TEXT, oldErrorText, this.errorText);
+    }
+
+    @Override
+    protected void paintComponent(final Graphics g) {
+        super.paintComponent(g);
+        if (getText().isEmpty()) {
+            try {
+                final Rectangle2D rect = getUI().modelToView2D(this, 0, Position.Bias.Forward);
+                final Insets insets = getInsets();
+                g.setFont(getFont());
+                g.setColor(IdeColors.DISABLED_TEXT_COLOR);
+                ((Graphics2D) g).setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+                //TODO : need use font metrics
+                g.drawString(NOT_SET, (int) rect.getX(), (getHeight() - insets.bottom - insets.top));
+            } catch (final BadLocationException e) {
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
+    private class RepaintFocusListener implements FocusListener {
+        @Override
+        public void focusGained(final FocusEvent e) {
+            repaint();
+        }
+
+        @Override
+        public void focusLost(final FocusEvent e) {
+            repaint();
+        }
+    }
 }

@@ -54,6 +54,7 @@ public class IdeStrings {
     public interface Labels {
         String READY = bundle.getString("labels.ready");
         String SELECT_PROJECT_ITEM = bundle.getString("labels.selectProjectToOpenIt");
+        String NOT_SET = bundle.getString("labels.notSet");
     }
 
     public interface Project {

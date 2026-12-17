@@ -6,6 +6,7 @@ import devs.lair.idenn.ui.componets.bind.impl.BindEnumComboBox;
 import devs.lair.idenn.ui.componets.bind.impl.BindFormBuilder;
 import devs.lair.idenn.ui.componets.bind.impl.BindIntTextField;
 import devs.lair.idenn.ui.componets.bind.impl.BindUuidTextField;
+import devs.lair.idenn.ui.componets.validate.ErrorWrapperPanel;
 import devs.lair.idenn.utils.IdeStringUtils;
 import devs.lair.idenn.utils.ReflectionHelper;
 import devs.lair.nn.impl.annotations.UiBind;
@@ -123,7 +124,7 @@ public class BeanUI {
         }
     }
 
-    private static BindUuidTextField createUuidTextField(@NotNull Object object,
+    private static JComponent createUuidTextField(@NotNull Object object,
                                                          @Nullable Method getter,
                                                          @Nullable Method setter,
                                                          boolean nullable) {
@@ -132,10 +133,10 @@ public class BeanUI {
             uuidTextField.forbidNull(UUID.randomUUID());
         }
 
-        return uuidTextField;
+        return new ErrorWrapperPanel(uuidTextField);
     }
 
-    private static @NotNull BindIntTextField createIntTextField(@NotNull Object object,
+    private static @NotNull JComponent createIntTextField(@NotNull Object object,
                                                                 @Nullable Method getter,
                                                                 @Nullable Method setter,
                                                                 boolean nullable) {
@@ -145,10 +146,10 @@ public class BeanUI {
             intTextField.forbidNull(0);
         }
 
-        return intTextField;
+        return new ErrorWrapperPanel(intTextField);
     }
 
-    private static <R extends Enum<R>> BindEnumComboBox<R> createEnumComboBox(@NotNull Object object,
+    private static <R extends Enum<R>> JComponent createEnumComboBox(@NotNull Object object,
                                                                               @Nullable Method getter,
                                                                               @Nullable Method setter,
                                                                               @NotNull Class<R> enumType,
