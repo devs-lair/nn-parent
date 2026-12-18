@@ -32,8 +32,8 @@ public abstract class AbstractLayerModel implements LayerModel {
         for (NeuronModel neuron : other.getNeurons()) {
             if (neuron instanceof Copyable<?> copyable
                     && copyable.copy() instanceof NeuronModel copy) {
-
-                addNeuron(copy);
+                neurons.add(copy);
+                copy.setParent(this);
             }
         }
     }

@@ -28,7 +28,8 @@ public abstract class AbstractNetworkModel implements NetworkModel {
         for (LayerModel layer : other.getLayers()) {
             if (layer instanceof Copyable<?> copyable
                     && copyable.copy() instanceof LayerModel copy) {
-                addLayer(copy);
+                layers.add(copy);
+                copy.setParent(this);
             }
         }
     }
