@@ -6,7 +6,6 @@ import devs.lair.nn.intefaces.abstracts.proto.TestLayer;
 import devs.lair.nn.intefaces.abstracts.proto.TestNeuron;
 import devs.lair.nn.intefaces.enums.*;
 import devs.lair.nn.intefaces.model.LayerModel;
-import devs.lair.nn.intefaces.model.NetworkModel;
 import devs.lair.nn.intefaces.model.NeuronModel;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -27,7 +26,7 @@ class AbstractLayerModelTest {
 
     @Test
     void addNeuron() {
-        LayerModel layer = new LayerWithParameters();
+        AbstractLayerModel layer = new LayerWithParameters();
 
         TestNeuron first;
         TestNeuron second;
@@ -71,7 +70,7 @@ class AbstractLayerModelTest {
     @Test
     @DisplayName("Remove neuron")
     void removeNeuron() {
-        LayerModel layerModel = new AbstractLayerModel(LayerType.DENSE) {
+        AbstractLayerModel layerModel = new AbstractLayerModel(LayerType.DENSE) {
         };
 
         TestNeuron first;
@@ -93,7 +92,7 @@ class AbstractLayerModelTest {
     @Test
     @DisplayName("Get children")
     void getItems() {
-        LayerModel layerModel = new AbstractLayerModel(LayerType.DENSE) {
+        AbstractLayerModel layerModel = new AbstractLayerModel(LayerType.DENSE) {
         };
 
         assertThat(layerModel.getChildren()).isEmpty();
@@ -110,8 +109,8 @@ class AbstractLayerModelTest {
     @Test
     @DisplayName("Relationships")
     void directCaleSetParent() {
-        NetworkModel firstModel = new AbstractNetworkModel(NetworkType.MULTILAYER) {};
-        NetworkModel secondModel = new AbstractNetworkModel(NetworkType.MULTILAYER) {};
+        AbstractNetworkModel firstModel = new AbstractNetworkModel(NetworkType.MULTILAYER) {};
+        AbstractNetworkModel secondModel = new AbstractNetworkModel(NetworkType.MULTILAYER) {};
 
         LayerModel layer = new AbstractLayerModel(LayerType.DENSE) {
         };
@@ -167,5 +166,25 @@ class AbstractLayerModelTest {
         assertThat(copy.getParent()).isNull();
         assertThat(copy.getType()).isEqualTo(original.getType());
         assertThat(original.getParent()).isEqualTo(networkModel);
+    }
+
+    @Test
+    @DisplayName("Add Neuron At")
+    void addAt() {
+        TestLayer testLayer = new TestLayer();
+        testLayer.addNeuron(new TestNeuron());
+
+        TestNeuron insertNeuron = new TestNeuron();
+        testLayer.addNeuronAt(0, insertNeuron);
+
+        assertThat(testLayer.getNeuronsCount()).isEqualTo(2);
+        assertThat(testLayer.getNeuronAt(0)).isEqualTo(insertNeuron);
+
+        testLayer.addNeuronAt(2, insertNeuron);
+
+        assertThat(testLayer.getNeuronsCount()).isEqualTo(3);
+        assertThat(testLayer.getNeuronAt(2)).isEqualTo(insertNeuron);
+
+        assertThrows(IndexOutOfBoundsException.class, ()->testLayer.addNeuronAt(10, insertNeuron));
     }
 }

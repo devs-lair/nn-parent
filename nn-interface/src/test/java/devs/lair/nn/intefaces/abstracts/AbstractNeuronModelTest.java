@@ -7,7 +7,6 @@ import devs.lair.nn.intefaces.enums.LayerType;
 import devs.lair.nn.intefaces.enums.NetworkType;
 import devs.lair.nn.intefaces.enums.NeuronType;
 import devs.lair.nn.intefaces.enums.WeightInitStrategy;
-import devs.lair.nn.intefaces.model.LayerModel;
 import devs.lair.nn.intefaces.model.NetworkModel;
 import devs.lair.nn.intefaces.model.NeuronModel;
 import org.junit.jupiter.api.DisplayName;
@@ -88,9 +87,9 @@ class AbstractNeuronModelTest {
     @Test
     @DisplayName("Relationships")
     void directCaleSetParent() {
-        LayerModel firstLayer = new AbstractLayerModel(LayerType.DENSE) {
+        AbstractLayerModel firstLayer = new AbstractLayerModel(LayerType.DENSE) {
         };
-        LayerModel secondLayer = new AbstractLayerModel(LayerType.DENSE) {
+        AbstractLayerModel secondLayer = new AbstractLayerModel(LayerType.DENSE) {
         };
 
         AbstractNeuronModel neuron = new AbstractNeuronModel(NeuronType.BASIC) {
@@ -113,7 +112,7 @@ class AbstractNeuronModelTest {
         TestNeuron testNeuron = new TestNeuron();
         assertThat(testNeuron).hasToString(AbstractNeuronModel.UNPARENT_NEURON);
 
-        LayerModel layerModel = new LayerWithParameters();
+        LayerWithParameters layerModel = new LayerWithParameters();
         assertThat(layerModel).hasToString(AbstractLayerModel.UNPARENT_LAYER);
 
         AbstractNetworkModel networkModel = new NetworkWithParameters();
@@ -136,7 +135,7 @@ class AbstractNeuronModelTest {
     @DisplayName("Copy constructor")
     void copyable() {
         AbstractNeuronModel original = new AbstractNeuronModel(NeuronType.BASIC) {};
-        LayerModel layerModel = new AbstractLayerModel(LayerType.DENSE) {};
+        AbstractLayerModel layerModel = new AbstractLayerModel(LayerType.DENSE) {};
         original.setParent(layerModel);
         original.setEnabled(false);
 

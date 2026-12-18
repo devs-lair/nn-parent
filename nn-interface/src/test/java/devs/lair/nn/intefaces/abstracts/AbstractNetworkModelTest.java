@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class AbstractNetworkModelTest {
 
@@ -123,5 +124,25 @@ class AbstractNetworkModelTest {
         assertThat(copy.getLayersCount()).isEqualTo(original.getLayersCount());
         assertThat(copy.getLayerAt(0)).isNotEqualTo(original.getLayerAt(0));
         assertThat(copy.getLayerAt(0).getNeuronsCount()).isEqualTo(2);
+    }
+
+    @Test
+    @DisplayName("Add Layer At")
+    void addAt() {
+        TestNetwork testNetwork = new TestNetwork();
+        testNetwork.addLayer(new TestLayer());
+
+        TestLayer insertLayer = new TestLayer();
+        testNetwork.addLayerAt(0, insertLayer);
+
+        assertThat(testNetwork.getLayersCount()).isEqualTo(2);
+        assertThat(testNetwork.getLayerAt(0)).isEqualTo(insertLayer);
+
+        testNetwork.addLayerAt(2, insertLayer);
+
+        assertThat(testNetwork.getLayersCount()).isEqualTo(3);
+        assertThat(testNetwork.getLayerAt(0)).isEqualTo(insertLayer);
+
+        assertThrows(IndexOutOfBoundsException.class, ()->testNetwork.addLayerAt(10, insertLayer));
     }
 }
