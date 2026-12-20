@@ -9,7 +9,6 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
 public interface LayerModel extends ChildOf<NetworkModel>, ParentFor<NeuronModel>, ModelItem {
-    String NEURON_COUNT_FIELD = "neuronsCount";
 
     @NotNull LayerType getType();
 
@@ -31,5 +30,9 @@ public interface LayerModel extends ChildOf<NetworkModel>, ParentFor<NeuronModel
 
     default int getNeuronsCount() {
         return getChildren().size();
+    }
+
+    interface FieldsName {
+        String NEURON_COUNT = "neuronsCount";
     }
 }
