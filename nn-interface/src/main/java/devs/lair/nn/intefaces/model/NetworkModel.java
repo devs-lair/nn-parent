@@ -10,8 +10,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
 public interface NetworkModel extends ParentFor<LayerModel>, NameHolder, UuidHolder, ModelItem {
-    String UNNAMED = "Unnamed Network Model";
-    String LAYERS_COUNT_FIELD = "layersCount";
+
 
     @NotNull NetworkType getType();
 
@@ -33,5 +32,14 @@ public interface NetworkModel extends ParentFor<LayerModel>, NameHolder, UuidHol
 
     default int getLayersCount() {
         return getChildren().size();
+    }
+
+    interface FieldNames {
+        String LAYERS_COUNT = "layersCount";
+        String LAYERS_ORDER = "layersOrder";
+    }
+
+    interface Labels {
+        String UNNAMED = "Unnamed Network Model";
     }
 }

@@ -11,7 +11,7 @@ import java.util.*;
 public abstract class AbstractNetworkModel implements NetworkModel {
     protected final UUID uuid;
     protected final NetworkType type;
-    protected String name = NetworkModel.UNNAMED;
+    protected String name = NetworkModel.Labels.UNNAMED;
 
     private final List<LayerModel> layers = new ArrayList<>();
 

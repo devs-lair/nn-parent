@@ -39,7 +39,7 @@ public interface NeuronParameters extends NeuronParametersHolder {
         ActivationFunction DEFAULT_ACTIVATION_FUNCTION = ActivationFunction.SIGMOID;
     }
 
-    interface Names {
+    interface FieldNames {
         String ACTIVATION_FUNCTION = "activationFunction";
         String WEIGHT_INIT_STRATEGY = "weightInitStrategy";
     }

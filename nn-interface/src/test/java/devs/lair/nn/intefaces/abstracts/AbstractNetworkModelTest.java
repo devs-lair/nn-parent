@@ -24,7 +24,7 @@ class AbstractNetworkModelTest {
         AbstractNetworkModel network = new AbstractNetworkModel(NetworkType.MULTILAYER) {
         };
 
-        assertThat(network.getName()).isEqualTo(NetworkModel.UNNAMED);
+        assertThat(network.getName()).isEqualTo(NetworkModel.Labels.UNNAMED);
         assertThat(network.getUuid()).isNotNull().isInstanceOf(UUID.class);
         assertThat(network.getType()).isEqualTo(NetworkType.MULTILAYER);
 

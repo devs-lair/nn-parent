@@ -116,7 +116,7 @@ class AbstractNeuronModelTest {
         assertThat(layerModel).hasToString(AbstractLayerModel.UNPARENT_LAYER);
 
         AbstractNetworkModel networkModel = new NetworkWithParameters();
-        assertThat(networkModel).hasToString("Network '%s'".formatted(NetworkModel.UNNAMED));
+        assertThat(networkModel).hasToString("Network '%s'".formatted(NetworkModel.Labels.UNNAMED));
 
         String myNetwork = "MyNetwork";
         networkModel.setName(myNetwork);

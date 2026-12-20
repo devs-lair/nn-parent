@@ -99,8 +99,8 @@ class BaseNeuronParametersTest {
                 .isEqualTo(ActivationFunction.SIGMOID);
         assertThat(NeuronParameters.Defaults.DEFAULT_WEIGHT_INIT_STRATEGY)
                 .isEqualTo(WeightInitStrategy.XAVIER);
-        assertThat(NeuronParameters.Names.ACTIVATION_FUNCTION).isNotNull();
-        assertThat(NeuronParameters.Names.WEIGHT_INIT_STRATEGY).isNotNull();
+        assertThat(NeuronParameters.FieldNames.ACTIVATION_FUNCTION).isNotNull();
+        assertThat(NeuronParameters.FieldNames.WEIGHT_INIT_STRATEGY).isNotNull();
     }
 
     @Test

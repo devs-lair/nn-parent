@@ -11,5 +11,4 @@
     </parent>
 
     <artifactId>nn-interface</artifactId>
-    <version>0.0.1</version>
 </project>
