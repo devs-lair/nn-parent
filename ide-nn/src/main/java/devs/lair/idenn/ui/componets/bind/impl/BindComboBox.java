@@ -58,7 +58,7 @@ public abstract class BindComboBox<T> extends JComboBox<T> implements BindCompon
             return;
         }
 
-        if (!event.getPropertyName().equals(getName())) {
+        if (!event.getSyncFields().contains(getName())) {
             return;
         }
 

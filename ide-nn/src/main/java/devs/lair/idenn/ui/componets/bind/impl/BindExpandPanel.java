@@ -39,9 +39,7 @@ public class BindExpandPanel extends BindPanel {
     private void initHeaderPanel() {
         headerPanel.setLayout(new BoxLayout(headerPanel, BoxLayout.X_AXIS));
         headerPanel.setFocusable(false);
-        headerPanel.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(0, 0, 1, 0, IdeColors.MENU_BORDER_COLOR),
-                BorderFactory.createEmptyBorder(0, 0, IdeSizes.SMALL_IDENT, 0)));
+        headerPanel.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, IdeColors.MENU_BORDER_COLOR));
 
         toggleButton = new JButton();
         toggleButton.setPreferredSize(new Dimension(24, 24));

@@ -11,7 +11,7 @@ import devs.lair.idenn.utils.IdeStringUtils;
 import devs.lair.idenn.utils.ReflectionHelper;
 import devs.lair.nn.impl.annotations.UiBind;
 import devs.lair.nn.impl.annotations.UiBinds;
-import devs.lair.nn.impl.model.intefaces.ObservableBean;
+import devs.lair.nn.impl.beans.ObservableBean;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -66,7 +66,7 @@ public class BeanUI {
         }
 
         if (observable && bean instanceof ObservableBean observableBean) {
-            formBuilder.getPanel().addObservableBean(observableBean);
+            formBuilder.getPanel().addBean(observableBean);
         }
 
         return formBuilder.getPanel();

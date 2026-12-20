@@ -96,7 +96,7 @@ public class ErrorWrapperPanel extends JPanel implements PropertyChangeListener,
     @Override
     public void sync(@NotNull BindPropertyChangeEvent event) {
         if (component instanceof BindComponent bindComponent
-                && event.getPropertyName().equals(component.getName())) {
+                && event.getSyncFields().contains(component.getName())) {
             bindComponent.sync(event);
         }
     }

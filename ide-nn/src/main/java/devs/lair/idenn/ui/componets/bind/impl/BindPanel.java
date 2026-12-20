@@ -4,9 +4,9 @@ import devs.lair.idenn.IdeMainFrame;
 import devs.lair.idenn.services.Disposable;
 import devs.lair.idenn.ui.componets.bind.BindComponent;
 import devs.lair.idenn.ui.componets.bind.BindContainer;
-import devs.lair.nn.impl.beans.BindPropertyChangeEvent;
-import devs.lair.nn.impl.model.intefaces.ObservableBean;
+import devs.lair.nn.impl.beans.*;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import javax.swing.*;
 import java.awt.*;
@@ -24,9 +24,37 @@ public class BindPanel extends JPanel implements BindContainer, Disposable {
         super();
     }
 
+    public void addBean(@NotNull ObservableBean bean) {
+        this.bean = bean;
+        bean.addPropertyChangeListener(this);
+    }
+
+    public @Nullable ObservableBean getBean() {
+        return bean;
+    }
+
+    @Override
+    public void propertyChange(@NotNull PropertyChangeEvent event) {
+        if (event instanceof StructureChangedEvent structureChangedEvent && (bean != null && bean == event.getSource())) {
+            switch (structureChangedEvent) {
+                case ChildAddedEvent childAddedEvent -> onChildAdded(childAddedEvent);
+                case ChildRemovedEvent childRemovedEvent -> onChildRemoved(childRemovedEvent);
+                case ChildMovedEvent childMovedEvent -> onChildMoved(childMovedEvent);
+                case ChildSetEvent childSetEvent -> onChildSet(childSetEvent);
+                case ChildListAddedEvent childListAddedEvent -> onChildListAdded(childListAddedEvent);
+                default -> throw new IllegalStateException("Unexpected event type");
+
+                // why, StructureChangedEvent is sealed
+            }
+        }
+
+        if (event instanceof BindPropertyChangeEvent bindPropertyChangeEvent) {
+            sync(bindPropertyChangeEvent);
+        }
+    }
+
     @Override
     public void sync(@NotNull BindPropertyChangeEvent event) {
-        //self first
         for (int i = 0; i < getComponentCount(); i++) {
             Component component = getComponent(i);
             if (component instanceof BindComponent bindComponent) {
@@ -53,22 +81,6 @@ public class BindPanel extends JPanel implements BindContainer, Disposable {
                 }
             }
             parent = parent.getParent();
-        }
-    }
-
-    public void addObservableBean(@NotNull ObservableBean bean) {
-        this.bean = bean;
-        bean.addPropertyChangeListener(this);
-    }
-
-    public ObservableBean getBean() {
-        return bean;
-    }
-
-    @Override
-    public void propertyChange(@NotNull PropertyChangeEvent event) {
-        if (event instanceof BindPropertyChangeEvent bindPropertyChangeEvent) {
-            sync(bindPropertyChangeEvent);
         }
     }
 

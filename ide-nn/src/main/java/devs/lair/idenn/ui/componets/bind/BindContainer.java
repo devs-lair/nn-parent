@@ -5,6 +5,6 @@ import org.jetbrains.annotations.NotNull;
 
 import java.beans.PropertyChangeListener;
 
-public interface BindContainer extends PropertyChangeListener {
+public interface BindContainer extends PropertyChangeListener, BindStructureChangeListener {
     void sync(@NotNull BindPropertyChangeEvent event);
 }

@@ -107,6 +107,7 @@ public class ReflectionHelper {
         }
     }
 
+    //TODO : work with "isXXX"
     public static @Nullable Method findGetter(@NotNull Class<?> beanClass, @NotNull Method method) {
         String name = extractFieldNameFromMethod(method);
         String getterName = "get" + IdeStringUtils.capitalize(name);

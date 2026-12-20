@@ -9,9 +9,10 @@ import org.jetbrains.annotations.Nullable;
 import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class BindLabel extends JLabel implements BindComponent {
-    private final List<String> syncProperties = new ArrayList<>();
+    private final List<String> syneField = new ArrayList<>();
     private final Getter<String> getter;
 
     public BindLabel(@Nullable Getter<String> getter) {
@@ -28,7 +29,16 @@ public class BindLabel extends JLabel implements BindComponent {
             return;
         }
 
-        if (!syncProperties.contains(event.getPropertyName())) {
+        List<String> commons = new ArrayList<>(syneField);
+        commons.retainAll(event.getSyncFields());
+        if (commons.isEmpty()) {
+            return;
+        }
+
+        String getterString = getter.get();
+        String selfText = getText();
+
+        if (Objects.equals(getterString, selfText)) {
             return;
         }
 
@@ -38,10 +48,10 @@ public class BindLabel extends JLabel implements BindComponent {
     @Override
     public void setName(String name) {
         super.setName(name);
-        syncProperties.add(name);
+        syneField.add(name);
     }
 
-    public void addSyncProperty(@NotNull String propertyName) {
-        syncProperties.add(propertyName);
+    public void addSyncFields(@NotNull String propertyName) {
+        syneField.add(propertyName);
     }
 }

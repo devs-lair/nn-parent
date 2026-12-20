@@ -28,6 +28,7 @@ public abstract class BindTextField<T> extends JTextField implements BindCompone
     protected final PropertyChangeSupport changeSupport;
     protected final Getter<T> getter;
     protected final Setter<T> setter;
+    protected Object bean;
 
     protected boolean acceptNull = true;
     protected String errorText;
@@ -35,6 +36,7 @@ public abstract class BindTextField<T> extends JTextField implements BindCompone
     protected BindTextField(@Nullable Method getter, @Nullable Method setter, @NotNull Object object) {
         this(getter == null ? null : () -> ReflectionHelper.wrapToSilent(object, getter),
                 setter == null ? null : e -> ReflectionHelper.wrapToSilent(object, setter, e));
+        this.bean = object;
     }
 
     protected BindTextField(@Nullable Getter<T> getter, @Nullable Setter<T> setter) {
@@ -99,11 +101,8 @@ public abstract class BindTextField<T> extends JTextField implements BindCompone
 
     @Override
     public void sync(@NotNull BindPropertyChangeEvent event) {
-        if (getter == null) {
-            return;
-        }
-
-        if (!event.getPropertyName().equals(getName())) {
+        if (getter == null || !event.getSyncFields().contains(getName())
+                || (bean != null && event.getSource() == bean)) {
             return;
         }
 

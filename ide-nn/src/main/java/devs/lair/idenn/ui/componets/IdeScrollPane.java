@@ -10,5 +10,6 @@ public class IdeScrollPane extends JScrollPane {
         super(view, VERTICAL_SCROLLBAR_AS_NEEDED, HORIZONTAL_SCROLLBAR_AS_NEEDED);
         setBorder(null);
         getViewport().setBorder(null);
+        getVerticalScrollBar().setUnitIncrement(20);
     }
 }

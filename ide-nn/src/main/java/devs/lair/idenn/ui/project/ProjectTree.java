@@ -3,6 +3,7 @@ package devs.lair.idenn.ui.project;
 import devs.lair.idenn.IdeMainFrame;
 import devs.lair.idenn.actions.IdeActions;
 import devs.lair.idenn.bus.ProjectItemEvent;
+import devs.lair.idenn.bus.RemoveProjectItemEvent;
 import devs.lair.idenn.bus.RenameProjectItemEvent;
 import devs.lair.idenn.ui.IdeSizes;
 import devs.lair.idenn.ui.componets.IdePopupMenu;
@@ -158,6 +159,8 @@ public class ProjectTree extends JTree {
     public void removeItem(@NotNull ProjectItemNode projectItemNode) {
         getMyModel().removeNodeFromParent(projectItemNode);
         projectItemNode.getProjectItem().dispose();
+
+        EventBus.getDefault().post(new RemoveProjectItemEvent(projectItemNode.getProjectItem()));
     }
 
     public void updateNode(@NotNull ProjectItemNode projectItemNode) {
