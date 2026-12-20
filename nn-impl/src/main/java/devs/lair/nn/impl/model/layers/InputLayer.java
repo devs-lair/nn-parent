@@ -26,23 +26,22 @@ public class InputLayer extends AbstractLayerModel implements Copyable<InputLaye
 
     public InputLayer(int neuronCount) {
         this();
-        addNeurons(neuronCount, NeuronType.TRANSPARENT);
-    }
-
-    public InputLayer(int neuronCount, @NotNull NeuronType type) {
-        this();
-        addNeurons(neuronCount, type);
+        addNeurons(neuronCount);
     }
 
     @Override
     public @NotNull InputLayer addNeuron(@NotNull NeuronModel neuron) {
+        if (neuron.getType() != NeuronType.INPUT) {
+            throw new IllegalArgumentException("Input Layer can hold only inputs neurons");
+        }
+
         super.addNeuron(neuron);
         return this;
     }
 
-    public @NotNull InputLayer addNeurons(int neuronCount, @NotNull NeuronType type) {
+    public @NotNull InputLayer addNeurons(int neuronCount) {
         for (int i = 0; i < neuronCount; i++) {
-            addNeuron(NeuronFactory.createNeuron(type));
+            addNeuron(NeuronFactory.createNeuron(NeuronType.INPUT));
         }
         return this;
     }
