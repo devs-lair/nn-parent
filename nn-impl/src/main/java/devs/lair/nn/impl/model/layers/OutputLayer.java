@@ -25,13 +25,13 @@ public class OutputLayer extends BasicLayer implements Copyable<OutputLayer> {
 
     public OutputLayer(int neuronCount) {
         this(LayerParameters.Defaults.DEFAULT_LOSS_FUNCTION);
-        addNeurons(neuronCount, NeuronType.BASIC);
+        addNeurons(neuronCount, NeuronType.SIMPLE);
     }
 
     public OutputLayer(int neuronCount,
                        @NotNull LossFunction lossFunction) {
         this(lossFunction);
-        addNeurons(neuronCount, NeuronType.BASIC);
+        addNeurons(neuronCount, NeuronType.SIMPLE);
     }
 
     public OutputLayer(int neuronCount,

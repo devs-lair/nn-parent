@@ -24,7 +24,7 @@ public class OutputLayerTest {
         OutputLayer outputLayer1 = new OutputLayer(3, LossFunction.MSE);
         assertThat(outputLayer1.getNeuronsCount()).isEqualTo(3);
         assertThat(outputLayer1.getNeurons().stream()
-                .filter(n->n.getType() == NeuronType.BASIC).count()).isEqualTo(3);
+                .filter(n->n.getType() == NeuronType.SIMPLE).count()).isEqualTo(3);
 
         OutputLayer outputLayer2 = new OutputLayer(3, NeuronType.HISTORIC, LossFunction.MSE);
         assertThat(outputLayer2.getNeuronsCount()).isEqualTo(3);

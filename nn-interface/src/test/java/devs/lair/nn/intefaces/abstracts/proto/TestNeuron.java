@@ -8,7 +8,7 @@ import org.jetbrains.annotations.NotNull;
 public class TestNeuron extends AbstractNeuronModel implements Copyable<TestNeuron> {
 
     public TestNeuron() {
-        super(NeuronType.BASIC);
+        super(NeuronType.SIMPLE);
     }
 
     public TestNeuron(@NotNull TestNeuron other) {

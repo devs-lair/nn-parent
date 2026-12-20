@@ -17,7 +17,7 @@ public class DenseLayer extends BasicLayer implements Copyable<DenseLayer> {
 
     public DenseLayer(int neuronCount) {
         this();
-        addNeurons(neuronCount, NeuronType.BASIC);
+        addNeurons(neuronCount, NeuronType.SIMPLE);
     }
 
     public DenseLayer(int neuronCount, @NotNull NeuronType type) {

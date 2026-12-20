@@ -39,7 +39,7 @@ class DenseLayerTest {
 
         DenseLayer treeNeuronLayer = new DenseLayer(3);
         assertThat(treeNeuronLayer.getNeuronsCount()).isEqualTo(3);
-        assertThat(treeNeuronLayer.getNeuronAt(0).getType()).isEqualTo(NeuronType.BASIC);
+        assertThat(treeNeuronLayer.getNeuronAt(0).getType()).isEqualTo(NeuronType.SIMPLE);
         assertThat(treeNeuronLayer.getChildren()).hasSize(3);
 
 
@@ -90,7 +90,7 @@ class DenseLayerTest {
         DenseLayer denseLayer = new DenseLayer(5);
         assertThat(denseLayer.getNeuronsCount()).isEqualTo(5);
 
-        assertThat(denseLayer.getNeuronAt(0).getType()).isEqualTo(NeuronType.BASIC);
+        assertThat(denseLayer.getNeuronAt(0).getType()).isEqualTo(NeuronType.SIMPLE);
         denseLayer.setNeuronAt(0, TransparentNeuron.INSTANCE);
         assertThat(denseLayer.getNeuronAt(0).getType()).isEqualTo(NeuronType.TRANSPARENT);
     }

@@ -19,21 +19,21 @@ class AbstractNeuronModelTest {
     @Test
     @DisplayName("Create Instance")
     void createInstance() {
-        AbstractNeuronModel neuronModel = new AbstractNeuronModel(NeuronType.BASIC) {
+        AbstractNeuronModel neuronModel = new AbstractNeuronModel(NeuronType.SIMPLE) {
         };
 
         assertThat(neuronModel.getParent()).isNull();
         assertThat(neuronModel.getNeuronParameters().getActivationFunction()).isNull();
         assertThat(neuronModel.getNeuronParameters().getWeightInitStrategy()).isNull();
         assertThat(neuronModel.isEnabled()).isTrue();
-        assertThat(neuronModel.getType()).isEqualTo(NeuronType.BASIC);
+        assertThat(neuronModel.getType()).isEqualTo(NeuronType.SIMPLE);
         assertThat(neuronModel.getNeuronParameters()).isNotNull();
     }
 
     @Test
     @DisplayName("Work with enabled")
     void workWithEnabled() {
-        AbstractNeuronModel neuronModel = new AbstractNeuronModel(NeuronType.BASIC) {
+        AbstractNeuronModel neuronModel = new AbstractNeuronModel(NeuronType.SIMPLE) {
         };
 
         assertThat(neuronModel.isEnabled()).isTrue();
@@ -47,7 +47,7 @@ class AbstractNeuronModelTest {
     @Test
     @DisplayName("Link to Layer")
     void linkToLayer() {
-        AbstractNeuronModel neuronModel = new AbstractNeuronModel(NeuronType.BASIC) {
+        AbstractNeuronModel neuronModel = new AbstractNeuronModel(NeuronType.SIMPLE) {
         };
 
         AbstractLayerModel layerModel = new AbstractLayerModel(LayerType.DENSE) {
@@ -64,7 +64,7 @@ class AbstractNeuronModelTest {
     @Test
     @DisplayName("Link to Layer with parameters")
     void mergeParameters() {
-        AbstractNeuronModel neuronModel = new AbstractNeuronModel(NeuronType.BASIC) {
+        AbstractNeuronModel neuronModel = new AbstractNeuronModel(NeuronType.SIMPLE) {
         };
         assertThat(neuronModel.getNeuronParameters().getWeightInitStrategy()).isNull();
 
@@ -92,7 +92,7 @@ class AbstractNeuronModelTest {
         AbstractLayerModel secondLayer = new AbstractLayerModel(LayerType.DENSE) {
         };
 
-        AbstractNeuronModel neuron = new AbstractNeuronModel(NeuronType.BASIC) {
+        AbstractNeuronModel neuron = new AbstractNeuronModel(NeuronType.SIMPLE) {
         };
 
         firstLayer.addNeuron(neuron);
@@ -134,7 +134,7 @@ class AbstractNeuronModelTest {
     @Test
     @DisplayName("Copy constructor")
     void copyable() {
-        AbstractNeuronModel original = new AbstractNeuronModel(NeuronType.BASIC) {};
+        AbstractNeuronModel original = new AbstractNeuronModel(NeuronType.SIMPLE) {};
         AbstractLayerModel layerModel = new AbstractLayerModel(LayerType.DENSE) {};
         original.setParent(layerModel);
         original.setEnabled(false);
@@ -144,7 +144,7 @@ class AbstractNeuronModelTest {
         NeuronModel copy = new AbstractNeuronModel(original) {};
         assertThat(copy.getParent()).isNull();
         assertThat(copy.isEnabled()).isFalse();
-        assertThat(copy.getType()).isEqualTo(NeuronType.BASIC);
+        assertThat(copy.getType()).isEqualTo(NeuronType.SIMPLE);
         assertThat(original.getParent()).isEqualTo(layerModel);
     }
 }
