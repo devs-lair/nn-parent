@@ -7,9 +7,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class SyncPropertyChangeEventTest {
     @Test
     void create() {
-        String property = "property";
-        SyncPropertyChangeEvent event = new SyncPropertyChangeEvent(this, property, null, null);
+        SyncPropertyChangeEvent event = new SyncPropertyChangeEvent(this);
         assertThat(event.getSource()).isEqualTo(this);
-        assertThat(event.getPropertyName()).isEqualTo(property);
     }
 }

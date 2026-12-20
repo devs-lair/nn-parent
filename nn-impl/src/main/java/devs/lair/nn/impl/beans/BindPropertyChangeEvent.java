@@ -4,14 +4,34 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.beans.PropertyChangeEvent;
+import java.util.ArrayList;
+import java.util.List;
 
 public class BindPropertyChangeEvent extends PropertyChangeEvent {
     private boolean promoteToParent = false;
-    private boolean promoteToChildren = false;
+    private boolean promoteToChildren = true;
+    private List<String> syncFields;
 
-    public BindPropertyChangeEvent(@NotNull Object source, @NotNull String propertyName,
+    public BindPropertyChangeEvent(@NotNull Object source, @Nullable String fieldName,
                                    @Nullable Object oldValue, @Nullable Object newValue) {
-        super(source, propertyName, oldValue, newValue);
+        super(source, fieldName, oldValue, newValue);
+
+        if (fieldName != null) {
+            addDependField(fieldName);
+        }
+    }
+
+    public BindPropertyChangeEvent addDependField(@NotNull String fieldName) {
+        if (syncFields == null) {
+            syncFields = new ArrayList<>();
+        }
+
+        syncFields.add(fieldName);
+        return this;
+    }
+
+    public @NotNull List<String> getSyncFields() {
+        return syncFields;
     }
 
     public boolean isPromoteToParent() {

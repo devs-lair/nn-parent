@@ -3,7 +3,7 @@ package devs.lair.nn.impl.model.network;
 import devs.lair.nn.impl.annotations.UiBind;
 import devs.lair.nn.impl.annotations.UiBinds;
 import devs.lair.nn.impl.beans.*;
-import devs.lair.nn.impl.model.intefaces.ObservableBean;
+import devs.lair.nn.impl.beans.ObservableBean;
 import devs.lair.nn.impl.model.layers.InputLayer;
 import devs.lair.nn.impl.model.layers.OutputLayer;
 import devs.lair.nn.intefaces.abstracts.AbstractNetworkModel;
@@ -13,6 +13,7 @@ import devs.lair.nn.intefaces.enums.ActivationFunction;
 import devs.lair.nn.intefaces.enums.NetworkType;
 import devs.lair.nn.intefaces.enums.WeightInitStrategy;
 import devs.lair.nn.intefaces.item.Copyable;
+import devs.lair.nn.intefaces.item.NameHolder;
 import devs.lair.nn.intefaces.model.*;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -59,7 +60,7 @@ public class MultiLayerNetwork extends AbstractNetworkModel
             String oldName = name;
             name = newName;
             changeSupport.firePropertyChange(
-                        new BindPropertyChangeEvent(this, NAME_FIELD, oldName, newName));
+                    new BindPropertyChangeEvent(this, NameHolder.FieldNames.NAME, oldName, newName));
         }
         return this;
     }
@@ -70,7 +71,8 @@ public class MultiLayerNetwork extends AbstractNetworkModel
 
         super.addLayer(newLayer);
         changeSupport.firePropertyChange(
-                    new ChildAddedEvent(this, LAYERS_COUNT_FIELD, newLayer));
+                new ChildAddedEvent(this, getLayersCount() - 1).
+                        addDependField(NetworkModel.FieldNames.LAYERS_COUNT));
         return this;
     }
 
@@ -80,7 +82,8 @@ public class MultiLayerNetwork extends AbstractNetworkModel
 
         super.addLayerAt(index, newLayer);
         changeSupport.firePropertyChange(
-                    new ChildAddedEvent(this, LAYERS_COUNT_FIELD, newLayer));
+                new ChildAddedEvent(this, index)
+                        .addDependField(NetworkModel.FieldNames.LAYERS_COUNT));
     }
 
     public MultiLayerNetwork addLayers(@NotNull List<@NotNull LayerModel> newLayers) {
@@ -92,7 +95,8 @@ public class MultiLayerNetwork extends AbstractNetworkModel
         }
 
         changeSupport.firePropertyChange(
-                new ListChildAddedEvent(this, LAYERS_COUNT_FIELD, newLayers));
+                new ChildListAddedEvent(this, newLayers)
+                        .addDependField(NetworkModel.FieldNames.LAYERS_COUNT));
 
         return this;
     }
@@ -105,7 +109,8 @@ public class MultiLayerNetwork extends AbstractNetworkModel
         super.setLayerAt(index, newLayer);
 
         changeSupport.firePropertyChange(
-                    new ChildSetEvent(this, LAYERS_COUNT_FIELD, newLayer, layerAt));
+                new ChildSetEvent(this, index, layerAt)
+                        .addDependField(NetworkModel.FieldNames.LAYERS_COUNT));
     }
 
     @Override
@@ -119,7 +124,8 @@ public class MultiLayerNetwork extends AbstractNetworkModel
         boolean removed = super.removeLayer(layer);
         if (removed) {
             changeSupport.firePropertyChange(
-                    new ChildRemovedEvent(this, LAYERS_COUNT_FIELD, layer, removedIndex));
+                    new ChildRemovedEvent(this, removedIndex)
+                            .addDependField(NetworkModel.FieldNames.LAYERS_COUNT));
         }
 
         return removed;
@@ -135,7 +141,9 @@ public class MultiLayerNetwork extends AbstractNetworkModel
 
         super.removeLayer(layer);
         super.addLayerAt(indexOf - 1, layer);
-        changeSupport.firePropertyChange(new ChildMovedChangeEvent(this, layer));
+        changeSupport.firePropertyChange(
+                new ChildMovedEvent(this, indexOf, indexOf - 1)
+                        .addDependField(FieldNames.LAYERS_ORDER));
     }
 
     public void moveLayerDown(@NotNull LayerModel layer) {
@@ -143,13 +151,15 @@ public class MultiLayerNetwork extends AbstractNetworkModel
 
         int indexOf = indexOf(layer);
         int layersCount = getLayersCount();
-        if ((hasOutputLayer() && layersCount - indexOf <= 2) || indexOf == layersCount - 1 ) {
+        if ((hasOutputLayer() && layersCount - indexOf <= 2) || indexOf == layersCount - 1) {
             throw new IllegalArgumentException("Can not move this layer down");
         }
 
         super.removeLayer(layer);
         super.addLayerAt(indexOf + 1, layer);
-        changeSupport.firePropertyChange(new ChildMovedChangeEvent(this, layer));
+        changeSupport.firePropertyChange(
+                new ChildMovedEvent(this, indexOf, indexOf + 1)
+                .addDependField(FieldNames.LAYERS_ORDER));
     }
 
     public @Nullable OutputLayer getOutputLayer() {
@@ -186,7 +196,7 @@ public class MultiLayerNetwork extends AbstractNetworkModel
         WeightInitStrategy oldValue = neuronParameters.getWeightInitStrategy();
         neuronParameters.setWeightInitStrategy(weightInitStrategy);
         changeSupport.firePropertyChange(new BindPropertyChangeEvent(
-                this, NeuronParameters.Names.WEIGHT_INIT_STRATEGY, oldValue, weightInitStrategy)
+                this, NeuronParameters.FieldNames.WEIGHT_INIT_STRATEGY, oldValue, weightInitStrategy)
                 .setPromoteToChildren(true));
         return this;
     }
@@ -199,7 +209,7 @@ public class MultiLayerNetwork extends AbstractNetworkModel
         ActivationFunction oldValue = neuronParameters.getActivationFunction();
         neuronParameters.setActivationFunction(activationFunction);
         changeSupport.firePropertyChange(new BindPropertyChangeEvent(
-                this, NeuronParameters.Names.ACTIVATION_FUNCTION, oldValue, activationFunction)
+                this, NeuronParameters.FieldNames.ACTIVATION_FUNCTION, oldValue, activationFunction)
                 .setPromoteToChildren(true));
         return this;
     }

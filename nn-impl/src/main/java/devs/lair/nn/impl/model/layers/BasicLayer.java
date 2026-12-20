@@ -2,9 +2,9 @@ package devs.lair.nn.impl.model.layers;
 
 import devs.lair.nn.impl.annotations.UiBind;
 import devs.lair.nn.impl.annotations.UiBinds;
-import devs.lair.nn.impl.beans.SyncPropertyChangeEvent;
+import devs.lair.nn.impl.beans.BindPropertyChangeEvent;
 import devs.lair.nn.impl.factory.NeuronFactory;
-import devs.lair.nn.impl.model.intefaces.ObservableBean;
+import devs.lair.nn.impl.beans.ObservableBean;
 import devs.lair.nn.intefaces.abstracts.AbstractLayerModel;
 import devs.lair.nn.intefaces.abstracts.BaseNeuronParameters;
 import devs.lair.nn.intefaces.enums.ActivationFunction;
@@ -22,6 +22,7 @@ import java.beans.PropertyChangeSupport;
 import java.util.List;
 
 @UiBinds({
+        @UiBind(getterName = "getNeuronsCount", readonly = true),
         @UiBind(getterName = "getWeightInitStrategy"),
         @UiBind(getterName = "getActivationFunction")
 })
@@ -68,8 +69,8 @@ public class BasicLayer extends AbstractLayerModel implements NeuronParametersHo
     public BasicLayer setWeightInitStrategy(@Nullable WeightInitStrategy weightInitStrategy) {
         WeightInitStrategy oldValue = neuronParameters.getWeightInitStrategy();
         neuronParameters.setWeightInitStrategy(weightInitStrategy);
-        changeSupport.firePropertyChange(new SyncPropertyChangeEvent(
-                this, NeuronParameters.Names.WEIGHT_INIT_STRATEGY, oldValue, weightInitStrategy));
+        changeSupport.firePropertyChange(new BindPropertyChangeEvent(
+                this, NeuronParameters.FieldNames.WEIGHT_INIT_STRATEGY, oldValue, weightInitStrategy));
         return this;
     }
 
@@ -85,8 +86,8 @@ public class BasicLayer extends AbstractLayerModel implements NeuronParametersHo
     public BasicLayer setActivationFunction(@Nullable ActivationFunction activationFunction) {
         ActivationFunction oldValue = neuronParameters.getActivationFunction();
         neuronParameters.setActivationFunction(activationFunction);
-        changeSupport.firePropertyChange(new SyncPropertyChangeEvent(
-                this, NeuronParameters.Names.ACTIVATION_FUNCTION, oldValue, activationFunction));
+        changeSupport.firePropertyChange(new BindPropertyChangeEvent(
+                this, NeuronParameters.FieldNames.ACTIVATION_FUNCTION, oldValue, activationFunction));
         return this;
     }
 

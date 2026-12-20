@@ -1,15 +1,23 @@
 package devs.lair.nn.impl.beans;
 
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
-public class StructureChangedEvent extends BindPropertyChangeEvent {
+public sealed class StructureChangedEvent extends BindPropertyChangeEvent permits
+        ChildAddedEvent, ChildListAddedEvent, ChildMovedEvent, ChildRemovedEvent, ChildSetEvent {
 
-    public StructureChangedEvent(@NotNull Object source,
-                                 @NotNull String propertyName,
-                                 @Nullable Object oldValue,
-                                 @Nullable Object newValue) {
+    private final int index;
 
-        super(source, propertyName, oldValue, newValue);
+    public StructureChangedEvent(@NotNull Object source, int index) {
+        super(source, null, null, null);
+        this.index = index;
+    }
+
+    public StructureChangedEvent(@NotNull Object source) {
+        super(source, null, null, null);
+        this.index = -1;
+    }
+
+    public int getIndex() {
+        return index;
     }
 }

@@ -1,4 +1,4 @@
-package devs.lair.nn.impl.model.intefaces;
+package devs.lair.nn.impl.beans;
 
 import org.jetbrains.annotations.NotNull;
 

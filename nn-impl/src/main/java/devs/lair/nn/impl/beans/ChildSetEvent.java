@@ -1,13 +1,17 @@
 package devs.lair.nn.impl.beans;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-public class ChildSetEvent extends StructureChangedEvent {
+public final class ChildSetEvent extends StructureChangedEvent {
+    private final Object replacedElement;
 
-    public ChildSetEvent(@NotNull Object source,
-                         @NotNull String propertyName,
-                         @NotNull Object newElement,
-                         @NotNull Object oldElement) {
-        super(source, propertyName, oldElement, newElement);
+    public ChildSetEvent(@NotNull Object source, int index, @Nullable Object replacedElement) {
+        super(source, index);
+        this.replacedElement = replacedElement;
+    }
+
+    public Object getReplacedElement() {
+        return replacedElement;
     }
 }
