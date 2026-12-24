@@ -19,7 +19,7 @@ public class BindExpandPanel extends BindPanel {
     private JButton toggleButton;
     private boolean isExpanded = true;
 
-    public BindExpandPanel(@NotNull JLabel label, @NotNull JPanel content) {
+    public BindExpandPanel(@NotNull JLabel label, @NotNull JComponent content) {
         this.titleLabel = label;
 
         setLayout(new BorderLayout());

@@ -38,6 +38,15 @@ public class LayerComponent extends BindExpandPanel {
         getHeaderPanel().add(toolbar);
         getContentPanel().setBorder(BorderFactory.createEmptyBorder(IdeSizes.SMALL_IDENT,
                 IdeSizes.SMALL_IDENT, 0, 0));
+        addNeuronTable();
+    }
+
+    private void addNeuronTable() {
+        BindLabel bindLabel = new BindLabel(() -> "Neurons Table (%d)".formatted(layer.getNeuronsCount()));
+        bindLabel.setName(LayerModel.FieldsName.NEURON_COUNT);
+
+        BindExpandPanel neuronExpand = new BindExpandPanel(bindLabel, new NeuronsTable(layer));
+        getContentPanel().add(neuronExpand);
     }
 
     private static @NotNull BindLabel createLabel(@NotNull LayerModel layer) {
