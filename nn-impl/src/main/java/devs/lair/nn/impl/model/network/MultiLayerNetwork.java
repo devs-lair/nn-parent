@@ -3,7 +3,6 @@ package devs.lair.nn.impl.model.network;
 import devs.lair.nn.impl.annotations.UiBind;
 import devs.lair.nn.impl.annotations.UiBinds;
 import devs.lair.nn.impl.beans.*;
-import devs.lair.nn.impl.beans.ObservableBean;
 import devs.lair.nn.impl.model.layers.InputLayer;
 import devs.lair.nn.impl.model.layers.OutputLayer;
 import devs.lair.nn.intefaces.abstracts.AbstractNetworkModel;
@@ -105,11 +104,11 @@ public class MultiLayerNetwork extends AbstractNetworkModel
     public void setLayerAt(int index, @NotNull LayerModel newLayer) {
         checkLayerToInsert(index, newLayer);
 
-        LayerModel layerAt = getLayerAt(index);
+        LayerModel existLayer = getLayerAt(index);
         super.setLayerAt(index, newLayer);
 
         changeSupport.firePropertyChange(
-                new ChildSetEvent(this, index, layerAt)
+                new ChildSetEvent(this, index, existLayer)
                         .addDependField(NetworkModel.FieldNames.LAYERS_COUNT));
     }
 

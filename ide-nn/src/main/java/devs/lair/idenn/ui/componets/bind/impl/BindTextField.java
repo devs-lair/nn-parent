@@ -19,13 +19,11 @@ import java.awt.*;
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
 import java.awt.geom.Rectangle2D;
-import java.beans.PropertyChangeSupport;
 import java.lang.reflect.Method;
 
 public abstract class BindTextField<T> extends JTextField implements BindComponent, ErrorTextHolder {
     public static final String NOT_SET = IdeStrings.Labels.NOT_SET;
 
-    protected final PropertyChangeSupport changeSupport;
     protected final Getter<T> getter;
     protected final Setter<T> setter;
     protected Object bean;
@@ -42,7 +40,6 @@ public abstract class BindTextField<T> extends JTextField implements BindCompone
     protected BindTextField(@Nullable Getter<T> getter, @Nullable Setter<T> setter) {
         this.getter = getter;
         this.setter = setter;
-        this.changeSupport = new PropertyChangeSupport(this);
 
         if (getter != null) {
             T t = getter.get();
@@ -52,7 +49,9 @@ public abstract class BindTextField<T> extends JTextField implements BindCompone
         getDocument().addDocumentListener((DocumentAdapter) e -> {
             try {
                 T t = convertFromString(getText());
-                setErrorText(null);
+                if (errorText != null) {
+                    setErrorText(null);
+                }
 
                 if (setter != null) {
                     setter.set(t);

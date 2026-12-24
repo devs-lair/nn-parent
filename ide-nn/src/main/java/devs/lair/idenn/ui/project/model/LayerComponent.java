@@ -9,7 +9,6 @@ import devs.lair.idenn.ui.componets.bind.impl.BindLabel;
 import devs.lair.idenn.ui.componets.toolbar.IdeComponentToolBar;
 import devs.lair.nn.impl.beans.BindPropertyChangeEvent;
 import devs.lair.nn.impl.beans.StructureChangedEvent;
-import devs.lair.nn.impl.model.layers.DenseLayer;
 import devs.lair.nn.impl.model.layers.InputLayer;
 import devs.lair.nn.impl.model.layers.OutputLayer;
 import devs.lair.nn.impl.model.network.MultiLayerNetwork;
@@ -91,8 +90,15 @@ public class LayerComponent extends BindExpandPanel {
             add(new IdeSimpleAction("Add layer", IdeIcons.getIcon(CoreUiFree.PLUS)) {
                 @Override
                 public void actionPerformed(ActionEvent e) {
+                    CreateNewLayerDialog createNewLayerDialog = new CreateNewLayerDialog();
+                    createNewLayerDialog.setVisible(true);
+
+                    if (createNewLayerDialog.isCanceled()) {
+                        return;
+                    }
+
                     int currentLayerIndex = network.indexOf(layer);
-                    DenseLayer newLayer = new DenseLayer(5);
+                    LayerModel newLayer = createNewLayerDialog.getResult().createLayer();
                     network.addLayerAt(currentLayerIndex + 1, newLayer);
 
                     postEvent(e, "Layer %s was added".formatted(newLayer.toString()));

@@ -2,10 +2,7 @@ package devs.lair.idenn.ui.componets.bind;
 
 import devs.lair.idenn.ui.IdeSizes;
 import devs.lair.idenn.ui.IdeStrings;
-import devs.lair.idenn.ui.componets.bind.impl.BindEnumComboBox;
-import devs.lair.idenn.ui.componets.bind.impl.BindFormBuilder;
-import devs.lair.idenn.ui.componets.bind.impl.BindIntTextField;
-import devs.lair.idenn.ui.componets.bind.impl.BindUuidTextField;
+import devs.lair.idenn.ui.componets.bind.impl.*;
 import devs.lair.idenn.ui.componets.validate.ErrorWrapperPanel;
 import devs.lair.idenn.utils.IdeStringUtils;
 import devs.lair.idenn.utils.ReflectionHelper;
@@ -40,27 +37,29 @@ public class BeanUI {
         List<UiBinds> uiViews = new ArrayList<>();
         collectUiViews(beanClass, uiViews);
 
+        Map<String, Method> getters =
+                ReflectionHelper.collectGetters(beanClass);
+
         for (UiBinds uiView : uiViews) {
-            Map<String, Method> getters =
-                    ReflectionHelper.collectGetters(beanClass);
-
-            UiBind[] views = uiView.value();
-            for (UiBind view : views) {
-
-                String getterName = view.getterName();
-                boolean nullable = view.nullable();
-                boolean readOnly = view.readonly();
-
-                if (!getterName.isEmpty()) {
-                    Method method = getters.get(getterName);
-                    if (method != null) {
-                        addFormField(formBuilder, bean, method, nullable, readOnly);
+            UiBind[] binds = uiView.value();
+            for (UiBind bind : binds) {
+                if (bind.type() == UiBind.UiType.DEFAULT) {
+                    String getterName = bind.getterName();
+                    if (!getterName.isEmpty()) {
+                        Method method = getters.get(getterName);
+                        if (method != null) {
+                            addFormField(formBuilder, bean, method, bind);
+                        } else {
+                            LOG.warn("Method (getter) with name %s not found in %s"
+                                    .formatted(getterName, beanClass.getSimpleName()));
+                        }
                     } else {
-                        LOG.warn("Method (getter) with name %s not found in %s"
-                                .formatted(getterName, beanClass.getSimpleName()));
+                        LOG.warn("Annotation @UiView has empty 'getterName'");
                     }
-                } else {
-                    LOG.warn("Annotation @UiView has empty 'getterName'");
+                }
+
+                if (bind.type() == UiBind.UiType.HEADER) {
+                    addHeader(formBuilder, bind);
                 }
             }
         }
@@ -70,6 +69,13 @@ public class BeanUI {
         }
 
         return formBuilder.getPanel();
+    }
+
+    private static void addHeader(@NotNull BindFormBuilder formBuilder,
+                                  @NotNull UiBind bind) {
+        String byKey = IdeStrings.getByKey(BEAN_LABELS_PREFIX + bind.title());
+        String title = byKey == null ? bind.title() : byKey;
+        formBuilder.addComponent(new BindHeader(new JLabel(title)), IdeSizes.SMALL_IDENT);
     }
 
     private static void collectUiViews(@NotNull Class<?> beanClass, @NotNull List<UiBinds> uiViews) {
@@ -88,8 +94,10 @@ public class BeanUI {
     private static void addFormField(@NotNull BindFormBuilder formBuilder,
                                      @NotNull Object object,
                                      @NotNull Method method,
-                                     boolean nullable,
-                                     boolean readOnly) {
+                                     @NotNull UiBind bind) {
+        boolean nullable = bind.nullable();
+        boolean readOnly = bind.readonly();
+
         JComponent component = null;
         String fieldName = ReflectionHelper.extractFieldNameFromMethod(method);
         Class<?> returnType = method.getReturnType();
@@ -107,7 +115,8 @@ public class BeanUI {
         }
 
         if (returnType == Integer.class || returnType == int.class) {
-            component = createIntTextField(object, readMethod, writeMethod, nullable);
+            boolean onlyPositive = bind.positive();
+            component = createIntTextField(object, readMethod, writeMethod, nullable, onlyPositive);
         }
 
         if (returnType == UUID.class) {
@@ -120,14 +129,14 @@ public class BeanUI {
             }
 
             component.setName(fieldName);
-            formBuilder.addLabeledComponent(fetchLabelName(fieldName), component);
+            formBuilder.addLabeledComponent(fetchLabelName(bind, fieldName), component);
         }
     }
 
     private static JComponent createUuidTextField(@NotNull Object object,
-                                                         @Nullable Method getter,
-                                                         @Nullable Method setter,
-                                                         boolean nullable) {
+                                                  @Nullable Method getter,
+                                                  @Nullable Method setter,
+                                                  boolean nullable) {
         BindUuidTextField uuidTextField = new BindUuidTextField(getter, setter, object);
         if (!nullable) {
             uuidTextField.forbidNull(UUID.randomUUID());
@@ -137,23 +146,24 @@ public class BeanUI {
     }
 
     private static @NotNull JComponent createIntTextField(@NotNull Object object,
-                                                                @Nullable Method getter,
-                                                                @Nullable Method setter,
-                                                                boolean nullable) {
-
+                                                          @Nullable Method getter,
+                                                          @Nullable Method setter,
+                                                          boolean nullable,
+                                                          boolean onlyPositive) {
         BindIntTextField intTextField = new BindIntTextField(getter, setter, object);
         if (!nullable) {
             intTextField.forbidNull(0);
         }
 
+        intTextField.setAcceptNegative(!onlyPositive);
         return new ErrorWrapperPanel(intTextField);
     }
 
     private static <R extends Enum<R>> JComponent createEnumComboBox(@NotNull Object object,
-                                                                              @Nullable Method getter,
-                                                                              @Nullable Method setter,
-                                                                              @NotNull Class<R> enumType,
-                                                                              boolean nullable) {
+                                                                     @Nullable Method getter,
+                                                                     @Nullable Method setter,
+                                                                     @NotNull Class<R> enumType,
+                                                                     boolean nullable) {
         BindEnumComboBox<R> enumComboBox = new BindEnumComboBox<>(getter, setter, object);
         if (!nullable) {
             R[] enumConstants = enumType.getEnumConstants();
@@ -166,10 +176,13 @@ public class BeanUI {
         return enumComboBox;
     }
 
-    private static @NotNull String fetchLabelName(@NotNull String fieldName) {
+    private static @NotNull String fetchLabelName(@NotNull UiBind bind, @NotNull String fieldName) {
         String byKey = IdeStrings.getByKey(BEAN_LABELS_PREFIX + fieldName);
         if (byKey == null) {
-            return IdeStringUtils.separateCamelCaseName(fieldName);
+            byKey = IdeStrings.getByKey(bind.title());
+            if (byKey == null) {
+                return IdeStringUtils.separateCamelCaseName(fieldName);
+            }
         }
         return byKey;
     }

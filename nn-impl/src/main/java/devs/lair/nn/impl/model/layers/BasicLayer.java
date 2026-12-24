@@ -2,9 +2,8 @@ package devs.lair.nn.impl.model.layers;
 
 import devs.lair.nn.impl.annotations.UiBind;
 import devs.lair.nn.impl.annotations.UiBinds;
-import devs.lair.nn.impl.beans.BindPropertyChangeEvent;
+import devs.lair.nn.impl.beans.*;
 import devs.lair.nn.impl.factory.NeuronFactory;
-import devs.lair.nn.impl.beans.ObservableBean;
 import devs.lair.nn.intefaces.abstracts.AbstractLayerModel;
 import devs.lair.nn.intefaces.abstracts.BaseNeuronParameters;
 import devs.lair.nn.intefaces.enums.ActivationFunction;
@@ -18,7 +17,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.beans.PropertyChangeListener;
-import java.beans.PropertyChangeSupport;
 import java.util.List;
 
 @UiBinds({
@@ -29,36 +27,83 @@ import java.util.List;
 
 public class BasicLayer extends AbstractLayerModel implements NeuronParametersHolder, ObservableBean {
     protected final NeuronParameters neuronParameters;
-    protected final PropertyChangeSupport changeSupport;
+    protected final MutePropertyChangeSupport changeSupport;
 
     public BasicLayer(@NotNull LayerType type) {
         super(type);
         this.neuronParameters = new BaseNeuronParameters();
-        this.changeSupport = new PropertyChangeSupport(this);
+        this.changeSupport = new MutePropertyChangeSupport(this);
     }
 
     public BasicLayer(@NotNull BasicLayer other) {
         super(other);
         this.neuronParameters = new BaseNeuronParameters(other.getNeuronParameters());
-        this.changeSupport = new PropertyChangeSupport(this);
+        this.changeSupport = new MutePropertyChangeSupport(this);
     }
 
     @Override
     public @NotNull BasicLayer addNeuron(@NotNull NeuronModel neuron) {
         super.addNeuron(neuron);
+        changeSupport.firePropertyChange(
+                new ChildAddedEvent(this, getNeuronsCount() - 1));
         return this;
     }
 
+    @Override
+    public void addNeuronAt(int index, @NotNull NeuronModel neuron) {
+        super.addNeuronAt(index, neuron);
+        changeSupport.firePropertyChange(new ChildAddedEvent(this, index));
+    }
+
     public @NotNull BasicLayer addNeurons(@NotNull List<@NotNull NeuronModel> neurons) {
-        neurons.forEach(this::addNeuron);
+        changeSupport.mute();
+        try {
+            neurons.forEach(this::addNeuron);
+        } finally {
+            changeSupport.unmute();
+        }
+
+        changeSupport.firePropertyChange(
+                new ChildListAddedEvent(this, neurons));
         return this;
     }
 
     public @NotNull BasicLayer addNeurons(int neuronCount, @NotNull NeuronType type) {
-        for (int i = 0; i < neuronCount; i++) {
-            addNeuron(NeuronFactory.createNeuron(type));
+        int beforeLastIndex = getNeuronsCount() - 1;
+        changeSupport.mute();
+        try {
+            for (int i = 0; i < neuronCount; i++) {
+                addNeuron(NeuronFactory.createNeuron(type));
+            }
+        } finally {
+            changeSupport.unmute();
         }
+
+        changeSupport.firePropertyChange(new ChildListAddedEvent(
+                this, getNeurons().subList(beforeLastIndex + 1, getNeuronsCount())));
         return this;
+    }
+
+    @Override
+    public void setNeuronAt(int index, @NotNull NeuronModel neuron) {
+        NeuronModel replaced = getNeuronAt(index);
+        super.setNeuronAt(index, neuron);
+
+        changeSupport.firePropertyChange(new ChildSetEvent(this, index, replaced));
+    }
+
+    @Override
+    public boolean removeNeuron(@NotNull NeuronModel neuron) {
+        int removedIndex = indexOf(neuron);
+        if (removedIndex < 0) {
+            return false;
+        }
+
+        boolean removed = super.removeNeuron(neuron);
+        if (removed) {
+            changeSupport.firePropertyChange(new ChildRemovedEvent(this, removedIndex));
+        }
+        return removed;
     }
 
     @Override

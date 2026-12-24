@@ -71,6 +71,10 @@ public class BindFormBuilder  {
         return label;
     }
 
+    public BindFormBuilder addComponent(@NotNull JComponent component, final int topInset) {
+        return addLabeledComponent((JLabel)null, component, topInset, false);
+    }
+
     private BindFormBuilder addLabeledComponent(@Nullable JComponent label, @NotNull JComponent component, int topInset, boolean labelOnTop, boolean fillVertically) {
         GridBagConstraints c = new GridBagConstraints();
         topInset = lineCount > 0 ? topInset : 0;

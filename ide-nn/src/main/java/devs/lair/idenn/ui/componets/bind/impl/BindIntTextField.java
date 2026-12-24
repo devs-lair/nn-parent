@@ -32,16 +32,27 @@ public class BindIntTextField extends BindTextField<Integer> {
         this.acceptNegative = acceptNegative;
     }
 
+    //@Nls
     @Override
     public @Nullable Integer convertFromString(@Nullable String text) throws BindConversionException {
         throwIfNullNotAllowed(text);
 
+        //TODO : can happened?
         if (text == null) {
-            return null;
+            if (acceptNull) {
+                return null;
+            } else {
+                throw new BindConversionException("Can not set 'null', no allowed");
+            }
         }
 
+        //TODO : or acceptBlank?
         if (text.isBlank()) {
-            return null;
+            if (acceptNull) {
+                return null;
+            } else {
+                throw new BindConversionException("Value can be empty");
+            }
         }
 
         try {

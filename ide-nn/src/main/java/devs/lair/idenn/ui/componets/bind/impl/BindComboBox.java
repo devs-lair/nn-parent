@@ -82,7 +82,10 @@ public abstract class BindComboBox<T> extends JComboBox<T> implements BindCompon
         hasNullValue = false;
 
         removeItem(null);
-        setSelectedItem(notNull);
+
+        if (getSelectedItem() == null) {
+            setSelectedItem(notNull);
+        }
     }
 
     public void allowNull() {

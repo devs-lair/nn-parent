@@ -79,6 +79,10 @@ public class ErrorWrapperPanel extends JPanel implements PropertyChangeListener,
             errorLabel.setForeground(IdeColors.ERROR_TEXT_COLOR);
             component.setBackground(errorBackgroundColor);
         }
+
+        if (getParent() instanceof PropertyChangeListener listener) {
+            listener.propertyChange(evt);
+        }
     }
 
     @Override
@@ -95,8 +99,7 @@ public class ErrorWrapperPanel extends JPanel implements PropertyChangeListener,
 
     @Override
     public void sync(@NotNull BindPropertyChangeEvent event) {
-        if (component instanceof BindComponent bindComponent
-                && event.getSyncFields().contains(component.getName())) {
+        if (component instanceof BindComponent bindComponent) {
             bindComponent.sync(event);
         }
     }

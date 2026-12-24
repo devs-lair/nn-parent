@@ -2,17 +2,16 @@ package devs.lair.idenn.ui.project.model;
 
 import devs.lair.idenn.actions.IdeSimpleAction;
 import devs.lair.idenn.bus.RenameProjectItemEvent;
-import devs.lair.idenn.ui.IdeColors;
 import devs.lair.idenn.ui.IdeIcons;
 import devs.lair.idenn.ui.IdeSizes;
 import devs.lair.idenn.ui.componets.IdeScrollPane;
 import devs.lair.idenn.ui.componets.bind.BeanUI;
+import devs.lair.idenn.ui.componets.bind.impl.BindHeader;
 import devs.lair.idenn.ui.componets.bind.impl.BindLabel;
 import devs.lair.idenn.ui.componets.bind.impl.BindPanel;
 import devs.lair.idenn.ui.componets.toolbar.IdeComponentToolBar;
 import devs.lair.idenn.ui.project.dialogs.RenameDialog;
 import devs.lair.idenn.ui.project.items.ProjectItem;
-import devs.lair.idenn.utils.FontUtils;
 import devs.lair.nn.impl.beans.ChildAddedEvent;
 import devs.lair.nn.impl.beans.ChildMovedEvent;
 import devs.lair.nn.impl.beans.ChildRemovedEvent;
@@ -73,19 +72,9 @@ public class NetworkComponent extends BindPanel {
     }
 
     private void createHeader() {
-        BindPanel headerPanel = new BindPanel();
-        headerPanel.setLayout(new BoxLayout(headerPanel, BoxLayout.X_AXIS));
-        headerPanel.setFocusable(false);
-        headerPanel.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(0, 0, 1, 0, IdeColors.MENU_BORDER_COLOR),
-                BorderFactory.createEmptyBorder(0, 0, IdeSizes.SMALL_IDENT / 2, 0)));
-
-        //@Nls, think about label...
         BindLabel networkName = new BindLabel(() -> "Neuron network '%s'".formatted(network.getName()));
         networkName.setName(NameHolder.FieldNames.NAME);
-        FontUtils.makeBoldForComponent(networkName);
-
-        headerPanel.add(networkName);
+        BindHeader headerPanel = new BindHeader(networkName);
         headerPanel.add(new NetworkToolbar(this));
         headerPanel.add(Box.createHorizontalGlue());
 

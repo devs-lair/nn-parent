@@ -4,6 +4,7 @@ import devs.lair.idenn.IdeMainFrame;
 import devs.lair.idenn.actions.IdeSimpleAction;
 import devs.lair.idenn.ui.IdeBorders;
 import devs.lair.idenn.ui.IdeSizes;
+import devs.lair.idenn.ui.componets.IdeScrollPane;
 import devs.lair.idenn.utils.HtmlLabelsUtil;
 import org.jetbrains.annotations.NotNull;
 
@@ -42,7 +43,7 @@ public abstract class IdeDialog<T> extends JDialog {
             add(createTitlePanel(), BorderLayout.NORTH);
         }
 
-        add(centerPanel = new JPanel(), BorderLayout.CENTER);
+        add(new IdeScrollPane(centerPanel = new JPanel()), BorderLayout.CENTER);
         add(bottomButtonsPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0)), BorderLayout.SOUTH);
         bottomButtonsPanel.setBorder(BorderFactory.createEmptyBorder(IdeSizes.SMALL_IDENT, 0, 0, 0));
 

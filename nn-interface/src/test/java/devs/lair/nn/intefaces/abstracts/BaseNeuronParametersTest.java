@@ -35,16 +35,16 @@ class BaseNeuronParametersTest {
     void setByFlow() {
         String myParameter = "MyParameter";
 
-        NeuronParameters params = new BaseNeuronParameters()
+        BaseNeuronParameters params = new BaseNeuronParameters()
                 .setActivationFunction(ActivationFunction.SIGMOID)
                 .setWeightInitStrategy(WeightInitStrategy.CUSTOM)
-                .setCustomParameter(NeuronParameters.Keys.CUSTOM_ACTIVATION_FUNCTION, Object.class)
+                .setCustomParameter(BaseNeuronParameters.Keys.CUSTOM_ACTIVATION_FUNCTION, Object.class)
                 .setCustomParameter(myParameter, 1);
 
         assertThat(params.getActivationFunction()).isEqualTo(ActivationFunction.SIGMOID);
         assertThat(params.getWeightInitStrategy()).isEqualTo(WeightInitStrategy.CUSTOM);
-        assertThat(params.getCustomParameter(NeuronParameters.Keys.CUSTOM_ACTIVATION_FUNCTION)).isEqualTo(Object.class);
-        assertThat(params.getCustomParameter(NeuronParameters.Keys.CUSTOM_WEIGHT_INIT_STRATEGY)).isNull();
+        assertThat(params.getCustomParameter(BaseNeuronParameters.Keys.CUSTOM_ACTIVATION_FUNCTION)).isEqualTo(Object.class);
+        assertThat(params.getCustomParameter(BaseNeuronParameters.Keys.CUSTOM_WEIGHT_INIT_STRATEGY)).isNull();
         assertThat(params.getCustomParameter(myParameter)).isEqualTo(1);
         assertThat(params.getCustomParameters()).isNotEmpty();
     }
@@ -52,8 +52,8 @@ class BaseNeuronParametersTest {
     @Test
     @DisplayName("Merge with other")
     void mergeWithOther() {
-        NeuronParameters params = new BaseNeuronParameters();
-        NeuronParameters other = new BaseNeuronParameters()
+        BaseNeuronParameters params = new BaseNeuronParameters();
+        BaseNeuronParameters other = new BaseNeuronParameters()
                 .setActivationFunction(ActivationFunction.SIGMOID)
                 .setWeightInitStrategy(WeightInitStrategy.XAVIER);
 
@@ -71,7 +71,7 @@ class BaseNeuronParametersTest {
     @Test
     @DisplayName("Double set")
     void doubleSets() {
-        NeuronParameters params = new BaseNeuronParameters();
+        BaseNeuronParameters params = new BaseNeuronParameters();
 
         params.setActivationFunction(ActivationFunction.SIGMOID);
         params.setActivationFunction(ActivationFunction.SIGMOID);
@@ -89,7 +89,7 @@ class BaseNeuronParametersTest {
         params.setWeightInitStrategy(null);
         assertThat(params.getWeightInitStrategy()).isNull();
 
-        assertThat(params.getCustomParameter(NeuronParameters.Keys.CUSTOM_WEIGHT_INIT_STRATEGY)).isNull();
+        assertThat(params.getCustomParameter(BaseNeuronParameters.Keys.CUSTOM_WEIGHT_INIT_STRATEGY)).isNull();
     }
 
     @Test

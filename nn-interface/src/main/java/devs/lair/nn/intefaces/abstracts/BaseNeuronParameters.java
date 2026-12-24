@@ -29,7 +29,9 @@ public class BaseNeuronParameters implements NeuronParameters {
     public BaseNeuronParameters(@NotNull NeuronParameters other) {
         this.weightInitStrategy = other.getWeightInitStrategy();
         this.activationFunction = other.getActivationFunction();
-        this.customParameters = new HashMap<>(other.getCustomParameters());
+        if (other instanceof BaseNeuronParameters baseNeuronParameters) {
+            this.customParameters = new HashMap<>(baseNeuronParameters.getCustomParameters());
+        }
     }
 
     @Override
@@ -38,7 +40,7 @@ public class BaseNeuronParameters implements NeuronParameters {
     }
 
     @Override
-    public @NotNull NeuronParameters setWeightInitStrategy(@Nullable WeightInitStrategy weightInitStrategy) {
+    public @NotNull BaseNeuronParameters setWeightInitStrategy(@Nullable WeightInitStrategy weightInitStrategy) {
         if (!Objects.equals(this.weightInitStrategy, weightInitStrategy)) {
             this.weightInitStrategy = weightInitStrategy;
         }
@@ -52,7 +54,7 @@ public class BaseNeuronParameters implements NeuronParameters {
     }
 
     @Override
-    public @NotNull NeuronParameters setActivationFunction(@Nullable ActivationFunction activationFunction) {
+    public @NotNull BaseNeuronParameters setActivationFunction(@Nullable ActivationFunction activationFunction) {
         if (!Objects.equals(this.activationFunction, activationFunction)) {
             this.activationFunction = activationFunction;
         }
@@ -60,8 +62,7 @@ public class BaseNeuronParameters implements NeuronParameters {
         return this;
     }
 
-    @Override
-    public @NotNull NeuronParameters setCustomParameter(@NotNull String key, @Nullable Object value) {
+    public @NotNull BaseNeuronParameters setCustomParameter(@NotNull String key, @Nullable Object value) {
         if (customParameters == null) {
             customParameters = new HashMap<>();
         }
@@ -70,12 +71,10 @@ public class BaseNeuronParameters implements NeuronParameters {
         return this;
     }
 
-    @Override
     public @Nullable Object getCustomParameter(@NotNull String key) {
         return customParameters == null ? null : customParameters.get(key);
     }
 
-    @Override
     public @NotNull Map<String, Object> getCustomParameters() {
         return customParameters == null
                 ? Collections.emptyMap()
@@ -83,8 +82,7 @@ public class BaseNeuronParameters implements NeuronParameters {
     }
 
     //Maybe do not need now
-    @Override
-    public @NotNull NeuronParameters merge(@NotNull NeuronParameters other) {
+    public @NotNull BaseNeuronParameters merge(@NotNull NeuronParameters other) {
         if (weightInitStrategy == null) {
             setWeightInitStrategy(other.getWeightInitStrategy());
         }
@@ -94,5 +92,11 @@ public class BaseNeuronParameters implements NeuronParameters {
         }
 
         return this;
+    }
+
+    //try on future
+    interface Keys {
+        String CUSTOM_WEIGHT_INIT_STRATEGY = "CUSTOM_WEIGHT_INIT";
+        String CUSTOM_ACTIVATION_FUNCTION = "CUSTOM_ACTIVATION_FUNCTION";
     }
 }
