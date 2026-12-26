@@ -7,7 +7,7 @@ import devs.lair.nn.intefaces.item.Copyable;
 import org.jetbrains.annotations.NotNull;
 
 @UiBinds({
-        @UiBind(getterName = "isHoldHistory")
+   @UiBind(getterName = "isHoldHistory")
 })
 
 public class HistoricNeuron extends BasicNeuron implements Copyable<HistoricNeuron> {

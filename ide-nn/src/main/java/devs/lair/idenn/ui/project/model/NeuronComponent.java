@@ -10,6 +10,7 @@ import devs.lair.idenn.ui.componets.toolbar.IdeComponentToolBar;
 import devs.lair.idenn.utils.IdeStringUtils;
 import devs.lair.nn.impl.beans.BindPropertyChangeEvent;
 import devs.lair.nn.impl.beans.StructureChangedEvent;
+import devs.lair.nn.impl.model.neurons.TransparentNeuron;
 import devs.lair.nn.intefaces.model.LayerModel;
 import devs.lair.nn.intefaces.model.NetworkModel;
 import devs.lair.nn.intefaces.model.NeuronModel;
@@ -27,12 +28,12 @@ public class NeuronComponent extends BindExpandPanel {
     private final NeuronModel neuron;
     private final NeuronToolbar neuronToolbar;
 
-    public NeuronComponent(@NotNull NeuronModel neuron) {
+    public NeuronComponent(@NotNull LayerModel layer, @NotNull NeuronModel neuron) {
         super(createLabel(neuron), BeanUI.createFormForBean(neuron, false));
         toggleExpansion();
 
         this.neuron = neuron;
-        this.layer = Objects.requireNonNull(neuron.getParent(), "Neuron without parent");
+        this.layer = layer;
         this.network = Objects.requireNonNull(layer.getParent(), "Layer without parent");
         this.neuronToolbar = new NeuronToolbar(this);
 
@@ -42,13 +43,20 @@ public class NeuronComponent extends BindExpandPanel {
     }
 
     private static @NotNull BindLabel createLabel(@NotNull NeuronModel neuron) {
+        BindLabel bindLabel = new BindLabel(() -> fetchNeuronName(neuron));
+        bindLabel.setName(LayerModel.FieldsName.NEURONS_ORDER);
+        return bindLabel;
+    }
+
+    private static String fetchNeuronName(@NotNull NeuronModel neuron) {
         String typeLabel = neuron.getType().toString().toLowerCase();
         String capitalize = IdeStringUtils.capitalize(typeLabel);
 
-        BindLabel bindLabel = new BindLabel(() -> capitalize + " neuron #" + fetchNeuronIndex(neuron));
-
-        bindLabel.setName(LayerModel.FieldsName.NEURONS_ORDER);
-        return bindLabel;
+        if (neuron instanceof TransparentNeuron) {
+            return capitalize + " neuron";
+        } else {
+            return capitalize + " neuron #" + fetchNeuronIndex(neuron);
+        }
     }
 
     private static int fetchNeuronIndex(@NotNull NeuronModel neuron) {

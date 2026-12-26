@@ -100,8 +100,7 @@ public abstract class BindTextField<T> extends JTextField implements BindCompone
 
     @Override
     public void sync(@NotNull BindPropertyChangeEvent event) {
-        if (getter == null || !event.getSyncFields().contains(getName())
-                || (bean != null && event.getSource() == bean)) {
+        if (getter == null || !event.getSyncFields().contains(getName())) {
             return;
         }
 

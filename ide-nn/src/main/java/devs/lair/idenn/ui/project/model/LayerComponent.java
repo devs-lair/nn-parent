@@ -49,7 +49,7 @@ public class LayerComponent extends BindExpandPanel {
 
     private void addNeurons() {
         for (int i = 0; i < layer.getNeuronsCount(); i++) {
-            getContentPanel().add(new NeuronComponent(layer.getNeuronAt(i)));
+            getContentPanel().add(new NeuronComponent(layer, layer.getNeuronAt(i)));
         }
     }
 

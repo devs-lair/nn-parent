@@ -11,7 +11,6 @@ import java.util.List;
 
 public interface NetworkModel extends ParentFor<LayerModel>, NameHolder, UuidHolder, ModelItem {
 
-
     @NotNull NetworkType getType();
 
     @NotNull NetworkModel addLayer(@NotNull LayerModel layer);

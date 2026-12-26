@@ -2,6 +2,7 @@ package devs.lair.idenn.ui.project.model.dto;
 
 import devs.lair.nn.impl.annotations.UiBind;
 import devs.lair.nn.impl.annotations.UiBinds;
+import devs.lair.nn.impl.annotations.UiEnumExclude;
 import devs.lair.nn.impl.factory.LayerFactory;
 import devs.lair.nn.impl.factory.NeuronFactory;
 import devs.lair.nn.impl.model.layers.BasicLayer;
@@ -27,6 +28,7 @@ public class NewLayerDto extends BaseNeuronParameters {
     private NeuronType neuronType = NeuronType.SIMPLE;
     private int neuronCount = 1;
 
+    @UiEnumExclude({"INPUT", "OUTPUT"})
     public LayerType getType() {
         return type;
     }
@@ -35,6 +37,7 @@ public class NewLayerDto extends BaseNeuronParameters {
         this.type = type;
     }
 
+    @UiEnumExclude({"INPUT"})
     public NeuronType getNeuronType() {
         return neuronType;
     }

@@ -96,8 +96,9 @@ public class NetworkComponent extends BindPanel {
 
         GridBagConstraints bagConstrains = createBagConstrains();
         bagConstrains.gridy = index;
-
-        layersPanel.add(new LayerComponent(newLayer), bagConstrains, index);
+        LayerComponent layerComponent = new LayerComponent(newLayer);
+        layerComponent.toggleExpansion();
+        layersPanel.add(layerComponent, bagConstrains, index);
 
         for (int i = index + 1; i < layersPanel.getComponentCount(); i++) {
             Component componentAt = layersPanel.getComponent(i);
@@ -108,6 +109,11 @@ public class NetworkComponent extends BindPanel {
 
         revalidate();
         repaint();
+
+        //TODO : scroll to new layer
+        if (getParent() instanceof JViewport viewport
+                && viewport.getParent() instanceof JScrollPane scrollPane) {
+        }
     }
 
     @Override

@@ -8,6 +8,7 @@ import devs.lair.idenn.utils.IdeStringUtils;
 import devs.lair.idenn.utils.ReflectionHelper;
 import devs.lair.nn.impl.annotations.UiBind;
 import devs.lair.nn.impl.annotations.UiBinds;
+import devs.lair.nn.impl.annotations.UiEnumExclude;
 import devs.lair.nn.impl.beans.ObservableBean;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -177,6 +178,21 @@ public class BeanUI {
                 throw new IllegalStateException("Enum is empty");
             }
             enumComboBox.forbidNull(enumConstants[0]);
+        }
+
+        if (getter != null) {
+            UiEnumExclude exclude = getter.getAnnotation(UiEnumExclude.class);
+            if (exclude != null) {
+                String[] exludedString = exclude.value();
+                for (String enumString : exludedString) {
+                    R enumElement = ReflectionHelper.enumFromString(enumType, enumString);
+                    if (enumElement != null) {
+                        enumComboBox.removeItem(enumElement);
+                    } else {
+                        LOG.warn("Annotation @UiEnumExclude has wrong string enum value");
+                    }
+                }
+            }
         }
 
         return enumComboBox;

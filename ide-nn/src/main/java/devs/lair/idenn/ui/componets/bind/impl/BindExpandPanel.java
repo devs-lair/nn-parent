@@ -25,13 +25,13 @@ public class BindExpandPanel extends BindPanel {
 
         setLayout(new BorderLayout());
 
-        initHeaderPanel();
         initContentPanel();
-
         contentPanel.add(content);
         if (content.getComponentCount() == 0) {
-            toggleButton.setEnabled(false);
+            headerPanel.setEnabled(false);
         }
+
+        initHeaderPanel();
 
         add(headerPanel, BorderLayout.NORTH);
         add(contentPanel, BorderLayout.CENTER);
@@ -44,12 +44,15 @@ public class BindExpandPanel extends BindPanel {
                 IdeColors.MENU_BORDER_COLOR));
         headerPanel.setPreferredSize(new Dimension((int) headerPanel.getPreferredSize().getWidth(),
                 IdeSizes.BIG_IDENT + IdeSizes.SMALL_IDENT));
-        headerPanel.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                toggleExpansion();
-            }
-        });
+
+        if (headerPanel.isEnabled()) {
+            headerPanel.addMouseListener(new MouseAdapter() {
+                @Override
+                public void mouseClicked(MouseEvent e) {
+                    toggleExpansion();
+                }
+            });
+        }
 
 //        toggleButton = new JButton();
 //        toggleButton.setPreferredSize(new Dimension(IdeSizes.MEDIUM_IDENT * 2, IdeSizes.MEDIUM_IDENT * 2));

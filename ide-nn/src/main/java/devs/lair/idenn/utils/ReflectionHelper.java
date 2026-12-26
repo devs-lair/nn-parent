@@ -131,4 +131,18 @@ public class ReflectionHelper {
 
         return IdeStringUtils.lower(methodName);
     }
+
+    public static <T extends Enum<T>> @Nullable T enumFromString(@NotNull Class<T> enumClass,
+                                                                 @NotNull String name) {
+        for (T constant : enumClass.getEnumConstants()) {
+            if (constant.name().equalsIgnoreCase(name)) {
+                try {
+                    return Enum.valueOf(enumClass, name);
+                } catch (Exception ex) {
+                    return null;
+                }
+            }
+        }
+        return null;
+    }
 }
