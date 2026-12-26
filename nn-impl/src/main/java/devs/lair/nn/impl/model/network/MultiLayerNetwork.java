@@ -86,15 +86,17 @@ public class MultiLayerNetwork extends AbstractNetworkModel
     }
 
     public MultiLayerNetwork addLayers(@NotNull List<@NotNull LayerModel> newLayers) {
+        int lastIndex = getLayersCount() - 1;
+
         changeSupport.mute();
         try {
-            newLayers.forEach(this::addLayer);
+            newLayers.forEach(super::addLayer);
         } finally {
             changeSupport.unmute();
         }
 
         changeSupport.firePropertyChange(
-                new ChildListAddedEvent(this, newLayers)
+                new ChildListAddedEvent(this, lastIndex, newLayers)
                         .addDependField(NetworkModel.FieldNames.LAYERS_COUNT));
 
         return this;
@@ -108,8 +110,7 @@ public class MultiLayerNetwork extends AbstractNetworkModel
         super.setLayerAt(index, newLayer);
 
         changeSupport.firePropertyChange(
-                new ChildSetEvent(this, index, existLayer)
-                        .addDependField(NetworkModel.FieldNames.LAYERS_COUNT));
+                new ChildSetEvent(this, index, existLayer));
     }
 
     @Override

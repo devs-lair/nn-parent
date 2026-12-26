@@ -52,35 +52,40 @@ public class BasicLayer extends AbstractLayerModel implements NeuronParametersHo
     @Override
     public void addNeuronAt(int index, @NotNull NeuronModel neuron) {
         super.addNeuronAt(index, neuron);
-        changeSupport.firePropertyChange(new ChildAddedEvent(this, index));
+        changeSupport.firePropertyChange(new ChildAddedEvent(this, index)
+                .addDependField(FieldsName.NEURONS_COUNT));
     }
 
-    public @NotNull BasicLayer addNeurons(@NotNull List<@NotNull NeuronModel> neurons) {
-        changeSupport.mute();
-        try {
-            neurons.forEach(this::addNeuron);
-        } finally {
-            changeSupport.unmute();
+    public void addNeuronsAt(int index, @NotNull List<@NotNull NeuronModel> neurons) {
+        for (int i = 0; i < neurons.size(); i++) {
+            super.addNeuronAt(index + i, neurons.get(i));
         }
 
         changeSupport.firePropertyChange(
-                new ChildListAddedEvent(this, neurons));
+                new ChildListAddedEvent(this, index, neurons)
+                        .addDependField(FieldsName.NEURONS_COUNT));
+    }
+
+    public @NotNull BasicLayer addNeurons(@NotNull List<@NotNull NeuronModel> neurons) {
+        int lastIndex = getNeuronsCount() - 1;
+        neurons.forEach(super::addNeuron);
+        changeSupport.firePropertyChange(
+                new ChildListAddedEvent(this, lastIndex, neurons)
+                        .addDependField(FieldsName.NEURONS_COUNT));
         return this;
     }
 
     public @NotNull BasicLayer addNeurons(int neuronCount, @NotNull NeuronType type) {
-        int beforeLastIndex = getNeuronsCount() - 1;
-        changeSupport.mute();
-        try {
-            for (int i = 0; i < neuronCount; i++) {
-                addNeuron(NeuronFactory.createNeuron(type));
-            }
-        } finally {
-            changeSupport.unmute();
+        int lastIndex = getNeuronsCount() - 1;
+
+        for (int i = 0; i < neuronCount; i++) {
+            super.addNeuron(NeuronFactory.createNeuron(type));
         }
 
         changeSupport.firePropertyChange(new ChildListAddedEvent(
-                this, getNeurons().subList(beforeLastIndex + 1, getNeuronsCount())));
+                this, lastIndex, getNeurons().subList(lastIndex + 1, getNeuronsCount()))
+                .addDependField(FieldsName.NEURONS_COUNT));
+
         return this;
     }
 

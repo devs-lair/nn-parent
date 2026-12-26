@@ -6,7 +6,9 @@ import devs.lair.idenn.ui.IdeSizes;
 import devs.lair.idenn.ui.componets.bind.BeanUI;
 import devs.lair.idenn.ui.componets.bind.impl.BindExpandPanel;
 import devs.lair.idenn.ui.componets.bind.impl.BindLabel;
+import devs.lair.idenn.ui.componets.bind.impl.BindPanel;
 import devs.lair.idenn.ui.componets.toolbar.IdeComponentToolBar;
+import devs.lair.idenn.utils.GridBagHelper;
 import devs.lair.nn.impl.beans.BindPropertyChangeEvent;
 import devs.lair.nn.impl.beans.ObservableBean;
 import devs.lair.nn.impl.beans.StructureChangedEvent;
@@ -19,6 +21,7 @@ import org.jetbrains.annotations.NotNull;
 import org.kordamp.ikonli.coreui.CoreUiFree;
 
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.util.Objects;
 
@@ -26,6 +29,7 @@ public class LayerComponent extends BindExpandPanel {
     private final NetworkModel network;
     private final LayerModel layer;
     private final LayerToolbar layerToolbar;
+    private final BindPanel neuronPanel;
 
     public LayerComponent(@NotNull LayerModel layer) {
         super(createLabel(layer), BeanUI.createFormForBean(layer, false));
@@ -35,6 +39,7 @@ public class LayerComponent extends BindExpandPanel {
                 "Layer without parent");
         this.layer = layer;
         this.layerToolbar = new LayerToolbar(this);
+        this.neuronPanel = new BindPanel(new GridBagLayout());
 
         if (layer instanceof ObservableBean observableBean) {
             addBean(observableBean);
@@ -43,13 +48,15 @@ public class LayerComponent extends BindExpandPanel {
         getHeaderPanel().add(layerToolbar);
         getContentPanel().setBorder(BorderFactory.createEmptyBorder(IdeSizes.SMALL_IDENT,
                 IdeSizes.SMALL_IDENT, 0, 0));
-
+        getContentPanel().add(neuronPanel);
         addNeurons();
     }
 
     private void addNeurons() {
+        GridBagConstraints formConstrains = GridBagHelper.createFormConstrains();
         for (int i = 0; i < layer.getNeuronsCount(); i++) {
-            getContentPanel().add(new NeuronComponent(layer, layer.getNeuronAt(i)));
+            neuronPanel.add(new NeuronComponent(layer, i), formConstrains);
+            formConstrains.gridy++;
         }
     }
 
@@ -95,7 +102,7 @@ public class LayerComponent extends BindExpandPanel {
             add(new IdeSimpleAction("Add layer", IdeIcons.getIcon(CoreUiFree.PLUS)) {
                 @Override
                 public void actionPerformed(ActionEvent e) {
-                    CreateNewLayerDialog createNewLayerDialog = new CreateNewLayerDialog();
+                    AddLayerDialog createNewLayerDialog = new AddLayerDialog();
                     createNewLayerDialog.setVisible(true);
 
                     if (createNewLayerDialog.isCanceled()) {

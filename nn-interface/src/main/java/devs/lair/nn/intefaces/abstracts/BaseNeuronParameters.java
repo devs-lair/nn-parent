@@ -81,7 +81,7 @@ public class BaseNeuronParameters implements NeuronParameters {
                 : Collections.unmodifiableMap(customParameters);
     }
 
-    //Maybe do not need now
+    @Override
     public @NotNull BaseNeuronParameters merge(@NotNull NeuronParameters other) {
         if (weightInitStrategy == null) {
             setWeightInitStrategy(other.getWeightInitStrategy());

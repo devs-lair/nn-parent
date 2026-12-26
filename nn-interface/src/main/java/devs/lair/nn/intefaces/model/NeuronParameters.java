@@ -1,5 +1,6 @@
 package devs.lair.nn.intefaces.model;
 
+import devs.lair.nn.intefaces.abstracts.BaseNeuronParameters;
 import devs.lair.nn.intefaces.enums.ActivationFunction;
 import devs.lair.nn.intefaces.enums.WeightInitStrategy;
 import org.jetbrains.annotations.NotNull;
@@ -13,6 +14,8 @@ public interface NeuronParameters extends NeuronParametersHolder {
     @Nullable WeightInitStrategy getWeightInitStrategy();
 
     @Nullable ActivationFunction getActivationFunction();
+
+    @NotNull BaseNeuronParameters merge(@NotNull NeuronParameters other);
 
     @Override
     default @NotNull NeuronParameters getNeuronParameters() {

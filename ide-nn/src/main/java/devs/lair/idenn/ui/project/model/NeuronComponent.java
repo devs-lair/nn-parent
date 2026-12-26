@@ -7,19 +7,29 @@ import devs.lair.idenn.ui.componets.bind.BeanUI;
 import devs.lair.idenn.ui.componets.bind.impl.BindExpandPanel;
 import devs.lair.idenn.ui.componets.bind.impl.BindLabel;
 import devs.lair.idenn.ui.componets.toolbar.IdeComponentToolBar;
+import devs.lair.idenn.ui.dialogs.DtoDialog;
+import devs.lair.idenn.ui.project.model.dto.AddInputNeuronsDto;
+import devs.lair.idenn.ui.project.model.dto.AddNeuronsDto;
 import devs.lair.idenn.utils.IdeStringUtils;
 import devs.lair.nn.impl.beans.BindPropertyChangeEvent;
 import devs.lair.nn.impl.beans.StructureChangedEvent;
+import devs.lair.nn.impl.factory.NeuronFactory;
+import devs.lair.nn.impl.model.layers.BasicLayer;
+import devs.lair.nn.impl.model.layers.InputLayer;
 import devs.lair.nn.impl.model.neurons.TransparentNeuron;
 import devs.lair.nn.intefaces.model.LayerModel;
 import devs.lair.nn.intefaces.model.NetworkModel;
 import devs.lair.nn.intefaces.model.NeuronModel;
+import devs.lair.nn.intefaces.model.NeuronParametersHolder;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.kordamp.ikonli.coreui.CoreUiFree;
 
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 public class NeuronComponent extends BindExpandPanel {
@@ -28,11 +38,12 @@ public class NeuronComponent extends BindExpandPanel {
     private final NeuronModel neuron;
     private final NeuronToolbar neuronToolbar;
 
-    public NeuronComponent(@NotNull LayerModel layer, @NotNull NeuronModel neuron) {
-        super(createLabel(neuron), BeanUI.createFormForBean(neuron, false));
+    public NeuronComponent(@NotNull LayerModel layer, int neuronIndex) {
+        super(createLabel(layer, neuronIndex),
+                BeanUI.createFormForBean(layer.getNeuronAt(neuronIndex), false));
         toggleExpansion();
 
-        this.neuron = neuron;
+        this.neuron = layer.getNeuronAt(neuronIndex);
         this.layer = layer;
         this.network = Objects.requireNonNull(layer.getParent(), "Layer without parent");
         this.neuronToolbar = new NeuronToolbar(this);
@@ -42,26 +53,18 @@ public class NeuronComponent extends BindExpandPanel {
                 IdeSizes.SMALL_IDENT, 0, 0));
     }
 
-    private static @NotNull BindLabel createLabel(@NotNull NeuronModel neuron) {
-        BindLabel bindLabel = new BindLabel(() -> fetchNeuronName(neuron));
+    private static @NotNull BindLabel createLabel(@NotNull LayerModel layer, int neuronIndex) {
+        BindLabel bindLabel = new BindLabel(() -> fetchNeuronName(layer, neuronIndex));
         bindLabel.setName(LayerModel.FieldsName.NEURONS_ORDER);
         return bindLabel;
     }
 
-    private static String fetchNeuronName(@NotNull NeuronModel neuron) {
+    private static String fetchNeuronName(@NotNull LayerModel layer, int neuronIndex) {
+        NeuronModel neuron = layer.getNeuronAt(neuronIndex);
         String typeLabel = neuron.getType().toString().toLowerCase();
         String capitalize = IdeStringUtils.capitalize(typeLabel);
 
-        if (neuron instanceof TransparentNeuron) {
-            return capitalize + " neuron";
-        } else {
-            return capitalize + " neuron #" + fetchNeuronIndex(neuron);
-        }
-    }
-
-    private static int fetchNeuronIndex(@NotNull NeuronModel neuron) {
-        LayerModel parent = Objects.requireNonNull(neuron.getParent(), "Neuron without parent");
-        return parent.indexOf(neuron) + 1;
+        return capitalize + " neuron #" + (neuronIndex + 1);
     }
 
     @Override
@@ -84,18 +87,59 @@ public class NeuronComponent extends BindExpandPanel {
             add(new IdeSimpleAction("Add neuron(s)", IdeIcons.getIcon(CoreUiFree.PLUS)) {
                 @Override
                 public void actionPerformed(ActionEvent e) {
-                    CreateNewLayerDialog createNewLayerDialog = new CreateNewLayerDialog();
-                    createNewLayerDialog.setVisible(true);
+                    if (layer instanceof InputLayer inputLayer) {
+                        DtoDialog<AddInputNeuronsDto> dtoDialog =
+                                new DtoDialog<>("Add New Neurons", new AddInputNeuronsDto());
+                        dtoDialog.setVisible(true);
 
-                    if (createNewLayerDialog.isCanceled()) {
-                        return;
+                        if (dtoDialog.isCanceled()) {
+                            return;
+                        }
+
+                        int currentLayerIndex = layer.indexOf(neuron);
+                        AddInputNeuronsDto dto = dtoDialog.getResult();
+                        inputLayer.addNeuronsAt(currentLayerIndex, dto.getNeuronCount());
+
+                        postEvent(e, "%d neurons was added".formatted(dto.getNeuronCount()));
                     }
 
-                    int currentLayerIndex = network.indexOf(layer);
-                    LayerModel newLayer = createNewLayerDialog.getResult().createLayer();
-                    network.addLayerAt(currentLayerIndex + 1, newLayer);
+                    if (layer instanceof BasicLayer basicLayer) {
+                        DtoDialog<AddNeuronsDto> dtoDialog = new DtoDialog<>("Add New Neurons", new AddNeuronsDto());
+                        dtoDialog.setVisible(true);
 
-                    postEvent(e, "Layer %s was added".formatted(newLayer.toString()));
+                        if (dtoDialog.isCanceled()) {
+                            return;
+                        }
+
+                        int currentLayerIndex = neuron instanceof TransparentNeuron ?
+                                getIndexByComponent() : layer.indexOf(neuron);
+
+                        AddNeuronsDto dto = dtoDialog.getResult();
+                        List<NeuronModel> neuronList = new ArrayList<>();
+                        for (int i = 0; i < dto.getNeuronCount(); i++) {
+                            NeuronModel newNeuron = NeuronFactory.createNeuron(dto.getNeuronType());
+                            if (newNeuron instanceof NeuronParametersHolder holder) {
+                                holder.getNeuronParameters().merge(dto.getNeuronParameters());
+                            }
+
+                            neuronList.add(newNeuron);
+                        }
+
+                        basicLayer.addNeuronsAt(currentLayerIndex + 1, neuronList);
+                        postEvent(e, "%d neurons was added".formatted(dto.getNeuronCount()));
+                    }
+                }
+
+                private int getIndexByComponent() {
+                    Container parent = NeuronComponent.this.getParent();
+
+                    for (int i = 0; i < parent.getComponentCount(); i++) {
+                        Component component = parent.getComponent(i);
+                        if (component == NeuronComponent.this) {
+                            return i;
+                        }
+                    }
+                    return -1;
                 }
             });
         }

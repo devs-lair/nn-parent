@@ -2,6 +2,10 @@ package devs.lair.nn.impl.model.layers;
 
 import devs.lair.nn.impl.annotations.UiBind;
 import devs.lair.nn.impl.annotations.UiBinds;
+import devs.lair.nn.impl.beans.ChildAddedEvent;
+import devs.lair.nn.impl.beans.ChildListAddedEvent;
+import devs.lair.nn.impl.beans.MutePropertyChangeSupport;
+import devs.lair.nn.impl.beans.ObservableBean;
 import devs.lair.nn.impl.factory.NeuronFactory;
 import devs.lair.nn.intefaces.abstracts.AbstractLayerModel;
 import devs.lair.nn.intefaces.enums.LayerType;
@@ -10,23 +14,31 @@ import devs.lair.nn.intefaces.item.Copyable;
 import devs.lair.nn.intefaces.model.NeuronModel;
 import org.jetbrains.annotations.NotNull;
 
+import java.beans.PropertyChangeListener;
+
 @UiBinds({
         @UiBind(getterName = "getNeuronsCount", readonly = true)
 })
 
-public class InputLayer extends AbstractLayerModel implements Copyable<InputLayer> {
+public class InputLayer extends AbstractLayerModel implements ObservableBean, Copyable<InputLayer> {
+    protected final MutePropertyChangeSupport changeSupport;
 
     public InputLayer() {
         super(LayerType.INPUT);
+        changeSupport = new MutePropertyChangeSupport(this);
     }
 
     public InputLayer(@NotNull InputLayer other) {
         super(other);
+        changeSupport = new MutePropertyChangeSupport(this);
     }
 
     public InputLayer(int neuronCount) {
         this();
-        addNeurons(neuronCount);
+
+        for (int i = 0; i < neuronCount; i++) {
+            addNeuron(NeuronFactory.createNeuron(NeuronType.INPUT));
+        }
     }
 
     @Override
@@ -36,18 +48,37 @@ public class InputLayer extends AbstractLayerModel implements Copyable<InputLaye
         }
 
         super.addNeuron(neuron);
+
+        changeSupport.firePropertyChange(
+                new ChildAddedEvent(this, getNeuronsCount() - 1));
+
         return this;
     }
 
-    public @NotNull InputLayer addNeurons(int neuronCount) {
+    public @NotNull InputLayer addNeuronsAt(int index, int neuronCount) {
+        int lastIndex = getNeuronsCount() - 1;
         for (int i = 0; i < neuronCount; i++) {
-            addNeuron(NeuronFactory.createNeuron(NeuronType.INPUT));
+            super.addNeuronAt(index + i, NeuronFactory.createNeuron(NeuronType.INPUT));
         }
+
+        changeSupport.firePropertyChange(
+                new ChildListAddedEvent(this, index, getNeurons().subList(lastIndex, getNeuronsCount()))
+                        .addDependField(FieldsName.NEURONS_COUNT));
         return this;
     }
 
     @Override
     public @NotNull InputLayer copy() {
         return new InputLayer(this);
+    }
+
+    @Override
+    public void addPropertyChangeListener(@NotNull PropertyChangeListener listener) {
+        changeSupport.addPropertyChangeListener(listener);
+    }
+
+    @Override
+    public void removePropertyChangeListener(@NotNull PropertyChangeListener listener) {
+        changeSupport.addPropertyChangeListener(listener);
     }
 }

@@ -1,20 +1,19 @@
-package devs.lair.idenn.ui.project.model;
+package devs.lair.idenn.ui.dialogs;
 
 import devs.lair.idenn.ui.IdeStrings;
 import devs.lair.idenn.ui.componets.bind.BeanUI;
 import devs.lair.idenn.ui.componets.validate.ErrorTextHolder;
-import devs.lair.idenn.ui.dialogs.IdeDialog;
-import devs.lair.idenn.ui.project.model.dto.NewLayerDto;
+import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class CreateNewLayerDialog extends IdeDialog<NewLayerDto> {
-    private final NewLayerDto dto;
+public class DtoDialog<D extends ValidateDto> extends IdeDialog<D> {
+    private final D dto;
 
-    protected CreateNewLayerDialog() {
-        super("Create New Layer", true, true);
-        this.dto = new NewLayerDto();
+    public DtoDialog(@NotNull String title, @NotNull D dto) {
+        super(title, true, true);
+        this.dto = dto;
 
         setOkButtonText(IdeStrings.Buttons.ADD);
         createCenterPanel();
@@ -37,7 +36,7 @@ public class CreateNewLayerDialog extends IdeDialog<NewLayerDto> {
     }
 
     @Override
-    public NewLayerDto getResult() {
+    public D getResult() {
         return dto;
     }
 

@@ -12,6 +12,7 @@ import devs.lair.idenn.ui.componets.bind.impl.BindPanel;
 import devs.lair.idenn.ui.componets.toolbar.IdeComponentToolBar;
 import devs.lair.idenn.ui.project.dialogs.RenameDialog;
 import devs.lair.idenn.ui.project.items.ProjectItem;
+import devs.lair.idenn.utils.GridBagHelper;
 import devs.lair.nn.impl.beans.ChildAddedEvent;
 import devs.lair.nn.impl.beans.ChildMovedEvent;
 import devs.lair.nn.impl.beans.ChildRemovedEvent;
@@ -27,9 +28,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 
-import static java.awt.GridBagConstraints.BOTH;
-import static java.awt.GridBagConstraints.WEST;
-
 public class NetworkComponent extends BindPanel {
     private final ProjectItem<?> parentItem;
     private final NetworkModel network;
@@ -40,7 +38,7 @@ public class NetworkComponent extends BindPanel {
                             @NotNull NetworkModel network) {
         this.parentItem = parentItem;
         this.network = network;
-        this.c = createBagConstrains();
+        this.c = GridBagHelper.createFormConstrains();
         this.layersPanel = new BindPanel(new GridBagLayout());
 
         setLayout(new GridBagLayout());
@@ -58,7 +56,7 @@ public class NetworkComponent extends BindPanel {
     }
 
     private void createLayersPanel() {
-        GridBagConstraints layerConstraints = createBagConstrains();
+        GridBagConstraints layerConstraints = GridBagHelper.createFormConstrains();
         for (LayerModel layer : network.getChildren()) {
             layersPanel.add(new LayerComponent(layer), layerConstraints);
             layerConstraints.gridy++;
@@ -94,7 +92,7 @@ public class NetworkComponent extends BindPanel {
         LayerModel newLayer = network.getLayerAt(index);
         GridBagLayout layout = (GridBagLayout) layersPanel.getLayout();
 
-        GridBagConstraints bagConstrains = createBagConstrains();
+        GridBagConstraints bagConstrains = GridBagHelper.createFormConstrains();
         bagConstrains.gridy = index;
         LayerComponent layerComponent = new LayerComponent(newLayer);
         layerComponent.toggleExpansion();
@@ -189,19 +187,7 @@ public class NetworkComponent extends BindPanel {
         return ideScrollPane;
     }
 
-    private GridBagConstraints createBagConstrains() {
-        GridBagConstraints constraints = new GridBagConstraints();
-        constraints.gridwidth = 1;
-        constraints.gridx = 0;
-        constraints.gridy = 0;
-        constraints.weightx = 0;
-        constraints.weighty = 0;
-        constraints.fill = BOTH;
-        constraints.anchor = WEST;
-        constraints.weightx = 1.0;
 
-        return constraints;
-    }
 
     private class NetworkToolbar extends IdeComponentToolBar {
 

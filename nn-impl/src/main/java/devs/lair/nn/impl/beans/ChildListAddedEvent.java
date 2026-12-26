@@ -9,8 +9,9 @@ public final class ChildListAddedEvent extends StructureChangedEvent {
     private final List<?> added;
 
     public ChildListAddedEvent(@NotNull Object source,
+                               int index,
                                @NotNull List<?> addedChildren) {
-        super(source);
+        super(source, index);
         this.added = addedChildren;
     }
 

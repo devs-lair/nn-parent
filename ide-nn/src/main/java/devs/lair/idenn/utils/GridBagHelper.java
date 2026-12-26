@@ -1,7 +1,12 @@
 package devs.lair.idenn.utils;
 
+import org.jetbrains.annotations.NotNull;
+
 import javax.swing.*;
 import java.awt.*;
+
+import static java.awt.GridBagConstraints.BOTH;
+import static java.awt.GridBagConstraints.WEST;
 
 public class GridBagHelper {
     // координаты текущей ячейки
@@ -95,5 +100,19 @@ public class GridBagHelper {
         nextCell().nextRow().fillBoth().span().spanY().setWeights(1.0f, 1.0f);
         c.add(comp, get());
         nextRow();
+    }
+
+    public static @NotNull GridBagConstraints createFormConstrains() {
+        GridBagConstraints constraints = new GridBagConstraints();
+        constraints.gridwidth = 1;
+        constraints.gridx = 0;
+        constraints.gridy = 0;
+        constraints.weightx = 0;
+        constraints.weighty = 0;
+        constraints.fill = BOTH;
+        constraints.anchor = WEST;
+        constraints.weightx = 1.0;
+
+        return constraints;
     }
 }

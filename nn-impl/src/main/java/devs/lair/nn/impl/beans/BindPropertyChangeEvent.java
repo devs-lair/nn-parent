@@ -10,7 +10,7 @@ import java.util.List;
 public class BindPropertyChangeEvent extends PropertyChangeEvent {
     private boolean promoteToParent = false;
     private boolean promoteToChildren = true;
-    private List<String> syncFields;
+    private final List<String> syncFields = new ArrayList<>();
 
     public BindPropertyChangeEvent(@NotNull Object source, @Nullable String fieldName,
                                    @Nullable Object oldValue, @Nullable Object newValue) {
@@ -22,10 +22,6 @@ public class BindPropertyChangeEvent extends PropertyChangeEvent {
     }
 
     public BindPropertyChangeEvent addDependField(@NotNull String fieldName) {
-        if (syncFields == null) {
-            syncFields = new ArrayList<>();
-        }
-
         syncFields.add(fieldName);
         return this;
     }

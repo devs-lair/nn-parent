@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Objects;
 
 public class BindLabel extends JLabel implements BindComponent {
-    private final List<String> syneField = new ArrayList<>();
+    private final List<String> syncField = new ArrayList<>();
     private final Getter<String> getter;
 
     public BindLabel(@Nullable Getter<String> getter) {
@@ -29,7 +29,7 @@ public class BindLabel extends JLabel implements BindComponent {
             return;
         }
 
-        List<String> commons = new ArrayList<>(syneField);
+        List<String> commons = new ArrayList<>(syncField);
         commons.retainAll(event.getSyncFields());
         if (commons.isEmpty()) {
             return;
@@ -48,10 +48,10 @@ public class BindLabel extends JLabel implements BindComponent {
     @Override
     public void setName(String name) {
         super.setName(name);
-        syneField.add(name);
+        syncField.add(name);
     }
 
     public void addSyncFields(@NotNull String propertyName) {
-        syneField.add(propertyName);
+        syncField.add(propertyName);
     }
 }

@@ -11,7 +11,7 @@ public class ChildEventsTest {
     @Test
     void childList() {
         List<Integer> integers = List.of(1, 2);
-        ChildListAddedEvent childListAddedEvent = new ChildListAddedEvent(this, integers);
+        ChildListAddedEvent childListAddedEvent = new ChildListAddedEvent(this, 0, integers);
         assertThat(childListAddedEvent.getAddedChildren()).isEqualTo(integers);
     }
 

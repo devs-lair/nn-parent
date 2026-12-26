@@ -23,7 +23,7 @@ import org.jetbrains.annotations.NotNull;
         @UiBind(getterName = "getActivationFunction")}
 )
 
-public class NewLayerDto extends BaseNeuronParameters {
+public class AddLayerDto extends BaseNeuronParameters {
     private LayerType type = LayerType.DENSE;
     private NeuronType neuronType = NeuronType.SIMPLE;
     private int neuronCount = 1;
