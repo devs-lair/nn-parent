@@ -1,11 +1,17 @@
 package devs.lair.nn.impl.model.neurons;
 
+import devs.lair.nn.impl.annotations.UiBind;
+import devs.lair.nn.impl.annotations.UiBinds;
 import devs.lair.nn.intefaces.enums.NeuronType;
 import devs.lair.nn.intefaces.item.Copyable;
 import devs.lair.nn.intefaces.model.LayerModel;
 import devs.lair.nn.intefaces.model.NeuronModel;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+@UiBinds({
+        @UiBind(getterName = "isEnabled", readonly = true)
+})
 
 public class TransparentNeuron implements NeuronModel, Copyable<TransparentNeuron> {
     public static TransparentNeuron INSTANCE = new TransparentNeuron();

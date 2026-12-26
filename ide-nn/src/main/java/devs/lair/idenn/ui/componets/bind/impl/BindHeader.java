@@ -7,7 +7,7 @@ import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
 
-public class BindHeader extends JPanel {
+public class BindHeader extends BindPanel {
 
     private final @NotNull JLabel label;
 

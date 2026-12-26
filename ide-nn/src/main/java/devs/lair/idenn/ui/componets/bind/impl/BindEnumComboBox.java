@@ -26,7 +26,6 @@ public class BindEnumComboBox<T extends Enum<T>> extends BindComboBox<T> {
                             @NotNull Class<T> enumClass) {
 
         super(getter, setter, enumClass::getEnumConstants);
-
         this.bean = null;
     }
 

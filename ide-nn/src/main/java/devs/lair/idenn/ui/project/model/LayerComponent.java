@@ -8,6 +8,7 @@ import devs.lair.idenn.ui.componets.bind.impl.BindExpandPanel;
 import devs.lair.idenn.ui.componets.bind.impl.BindLabel;
 import devs.lair.idenn.ui.componets.toolbar.IdeComponentToolBar;
 import devs.lair.nn.impl.beans.BindPropertyChangeEvent;
+import devs.lair.nn.impl.beans.ObservableBean;
 import devs.lair.nn.impl.beans.StructureChangedEvent;
 import devs.lair.nn.impl.model.layers.InputLayer;
 import devs.lair.nn.impl.model.layers.OutputLayer;
@@ -24,34 +25,38 @@ import java.util.Objects;
 public class LayerComponent extends BindExpandPanel {
     private final NetworkModel network;
     private final LayerModel layer;
-    private final LayerToolbar toolbar;
+    private final LayerToolbar layerToolbar;
 
     public LayerComponent(@NotNull LayerModel layer) {
-        super(createLabel(layer), BeanUI.createFormForBean(layer, true));
+        super(createLabel(layer), BeanUI.createFormForBean(layer, false));
+        toggleExpansion();
 
         this.network = Objects.requireNonNull(layer.getParent(),
                 "Layer without parent");
         this.layer = layer;
-        this.toolbar = new LayerToolbar(this);
+        this.layerToolbar = new LayerToolbar(this);
 
-        getHeaderPanel().add(toolbar);
+        if (layer instanceof ObservableBean observableBean) {
+            addBean(observableBean);
+        }
+
+        getHeaderPanel().add(layerToolbar);
         getContentPanel().setBorder(BorderFactory.createEmptyBorder(IdeSizes.SMALL_IDENT,
                 IdeSizes.SMALL_IDENT, 0, 0));
-        addNeuronTable();
+
+        addNeurons();
     }
 
-    private void addNeuronTable() {
-        BindLabel bindLabel = new BindLabel(() -> "Neurons Table (%d)".formatted(layer.getNeuronsCount()));
-        bindLabel.setName(LayerModel.FieldsName.NEURON_COUNT);
-
-        BindExpandPanel neuronExpand = new BindExpandPanel(bindLabel, new NeuronsTable(layer));
-        getContentPanel().add(neuronExpand);
+    private void addNeurons() {
+        for (int i = 0; i < layer.getNeuronsCount(); i++) {
+            getContentPanel().add(new NeuronComponent(layer.getNeuronAt(i)));
+        }
     }
 
     private static @NotNull BindLabel createLabel(@NotNull LayerModel layer) {
         BindLabel bindLabel = new BindLabel(() -> "%s (Neuron count = %d)"
                 .formatted(fetchLayerName(layer), layer.getNeuronsCount()));
-        bindLabel.setName(LayerModel.FieldsName.NEURON_COUNT);
+        bindLabel.setName(LayerModel.FieldsName.NEURONS_COUNT);
         bindLabel.addSyncFields(NetworkModel.FieldNames.LAYERS_COUNT);
         bindLabel.addSyncFields(NetworkModel.FieldNames.LAYERS_ORDER);
         return bindLabel;
@@ -76,7 +81,7 @@ public class LayerComponent extends BindExpandPanel {
         super.sync(event);
 
         if (event instanceof StructureChangedEvent) {
-            toolbar.update();
+            layerToolbar.update();
         }
     }
 
@@ -181,7 +186,8 @@ public class LayerComponent extends BindExpandPanel {
         }
 
         private boolean canRemoveLayer() {
-            return (!(layer instanceof InputLayer) && !(layer instanceof OutputLayer));
+            //return (!(layer instanceof InputLayer) && !(layer instanceof OutputLayer));
+            return (!(layer instanceof InputLayer));
         }
     }
 }

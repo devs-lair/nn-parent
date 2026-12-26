@@ -9,11 +9,12 @@ import devs.lair.nn.intefaces.model.LayerModel;
 import devs.lair.nn.intefaces.model.NeuronModel;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
 import java.util.Objects;
 
 @UiBinds({
-        @UiBind(getterName = "isHoldHistory"), 
-        @UiBind(getterName = "isEnabled")
+        @UiBind(getterName = "isEnabled"),
+        @UiBind(getterName = "isHoldHistory")
 })
 
 public class InputNeuron implements NeuronModel, Copyable<InputNeuron> {

@@ -102,13 +102,11 @@ public class BeanUI {
         String fieldName = ReflectionHelper.extractFieldNameFromMethod(method);
         Class<?> returnType = method.getReturnType();
 
-        Method readMethod = method.getName().startsWith("get")
+        Method readMethod = method.getName().startsWith("get") || method.getName().startsWith("is")
                 ? method
                 : ReflectionHelper.findGetter(object.getClass(), method);
 
-        Method writeMethod = method.getName().startsWith("set")
-                ? method
-                : ReflectionHelper.findSetter(object.getClass(), method);
+        Method writeMethod = ReflectionHelper.findSetter(object.getClass(), method);
 
         if (returnType.isEnum()) {
             component = createEnumComboBox(object, readMethod, writeMethod, (Class<? extends Enum>) returnType, nullable);
@@ -123,6 +121,10 @@ public class BeanUI {
             component = createUuidTextField(object, readMethod, writeMethod, nullable);
         }
 
+        if (returnType == Boolean.class || returnType == boolean.class) {
+            component = createBindCheckBox(object, readMethod, writeMethod);
+        }
+
         if (component != null) {
             if (readOnly) {
                 component.setEnabled(false);
@@ -131,6 +133,10 @@ public class BeanUI {
             component.setName(fieldName);
             formBuilder.addLabeledComponent(fetchLabelName(bind, fieldName), component);
         }
+    }
+
+    private static JComponent createBindCheckBox(@NotNull Object object, Method readMethod, Method writeMethod) {
+        return new BindCheckBox(readMethod, writeMethod, object);
     }
 
     private static JComponent createUuidTextField(@NotNull Object object,

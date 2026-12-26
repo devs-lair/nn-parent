@@ -178,7 +178,9 @@ public class NetworkComponent extends BindPanel {
     }
 
     public IdeScrollPane getScrollPane() {
-        return new IdeScrollPane(this);
+        IdeScrollPane ideScrollPane = new IdeScrollPane(this);
+        ideScrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        return ideScrollPane;
     }
 
     private GridBagConstraints createBagConstrains() {

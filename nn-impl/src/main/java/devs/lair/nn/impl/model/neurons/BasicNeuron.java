@@ -1,5 +1,7 @@
 package devs.lair.nn.impl.model.neurons;
 
+import devs.lair.nn.impl.annotations.UiBind;
+import devs.lair.nn.impl.annotations.UiBinds;
 import devs.lair.nn.impl.model.layers.BasicLayer;
 import devs.lair.nn.intefaces.abstracts.AbstractNeuronModel;
 import devs.lair.nn.intefaces.enums.ActivationFunction;
@@ -8,6 +10,12 @@ import devs.lair.nn.intefaces.enums.WeightInitStrategy;
 import devs.lair.nn.intefaces.model.NeuronModel;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+@UiBinds({
+        @UiBind(getterName = "isEnabled"),
+        @UiBind(getterName = "getWeightInitStrategy"),
+        @UiBind(getterName = "getActivationFunction"),
+})
 
 public class BasicNeuron extends AbstractNeuronModel {
 

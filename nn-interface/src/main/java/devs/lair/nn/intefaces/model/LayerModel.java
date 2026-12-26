@@ -33,6 +33,7 @@ public interface LayerModel extends ChildOf<NetworkModel>, ParentFor<NeuronModel
     }
 
     interface FieldsName {
-        String NEURON_COUNT = "neuronsCount";
+        String NEURONS_COUNT = "neuronsCount";
+        String NEURONS_ORDER = "neuronsOrder";
     }
 }

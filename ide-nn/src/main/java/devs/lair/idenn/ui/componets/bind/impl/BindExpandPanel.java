@@ -3,13 +3,14 @@ package devs.lair.idenn.ui.componets.bind.impl;
 import devs.lair.idenn.ui.IdeColors;
 import devs.lair.idenn.ui.IdeIcons;
 import devs.lair.idenn.ui.IdeSizes;
+import devs.lair.idenn.utils.FontUtils;
 import org.jetbrains.annotations.NotNull;
 import org.kordamp.ikonli.coreui.CoreUiFree;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.font.TextAttribute;
-import java.util.Collections;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class BindExpandPanel extends BindPanel {
     private final BindPanel headerPanel = new BindPanel();
@@ -37,41 +38,48 @@ public class BindExpandPanel extends BindPanel {
     }
 
     private void initHeaderPanel() {
-        headerPanel.setLayout(new BoxLayout(headerPanel, BoxLayout.X_AXIS));
+        headerPanel.setLayout(new FlowLayout(FlowLayout.LEFT, 0,0));
         headerPanel.setFocusable(false);
-        headerPanel.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, IdeColors.MENU_BORDER_COLOR));
+        headerPanel.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0,
+                IdeColors.MENU_BORDER_COLOR));
+        headerPanel.setPreferredSize(new Dimension((int) headerPanel.getPreferredSize().getWidth(),
+                IdeSizes.BIG_IDENT + IdeSizes.SMALL_IDENT));
+        headerPanel.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                toggleExpansion();
+            }
+        });
 
-        toggleButton = new JButton();
-        toggleButton.setPreferredSize(new Dimension(24, 24));
-        toggleButton.setMinimumSize(new Dimension(24, 24));
-        toggleButton.setMaximumSize(new Dimension(IdeSizes.BIG_IDENT, IdeSizes.BIG_IDENT));
-        toggleButton.setFocusPainted(false);
-        toggleButton.setFocusable(false);
-        toggleButton.addActionListener(e -> toggleExpansion());
-        updateToggleButtonIcon();
+//        toggleButton = new JButton();
+//        toggleButton.setPreferredSize(new Dimension(IdeSizes.MEDIUM_IDENT * 2, IdeSizes.MEDIUM_IDENT * 2));
+//        toggleButton.setMinimumSize(new Dimension(IdeSizes.MEDIUM_IDENT * 2, IdeSizes.MEDIUM_IDENT * 2));
+//        toggleButton.setMaximumSize(new Dimension(IdeSizes.BIG_IDENT, IdeSizes.BIG_IDENT));
+//        toggleButton.setFocusPainted(false);
+//        toggleButton.setFocusable(false);
+//        toggleButton.setBackground(null);
+//        toggleButton.setBorder(null);
+//        toggleButton.addActionListener(e -> toggleExpansion());
+//        updateToggleButtonIcon();
 
-        headerPanel.add(toggleButton);
-        headerPanel.add(Box.createRigidArea(new Dimension(IdeSizes.SMALL_IDENT, 0)));
+        //headerPanel.add(toggleButton);
+        //headerPanel.add(Box.createRigidArea(new Dimension(IdeSizes.SMALL_IDENT, 0)));
 
-        Font font = titleLabel.getFont();
-        font = font.deriveFont(Collections.singletonMap(TextAttribute.WEIGHT, TextAttribute.WEIGHT_BOLD));
-        titleLabel.setFont(font);
+        FontUtils.makeBoldForComponent(titleLabel);
+        titleLabel.setHorizontalAlignment(SwingConstants.CENTER);
         headerPanel.add(titleLabel);
     }
 
     private void initContentPanel() {
         BoxLayout boxLayout = new BoxLayout(contentPanel, BoxLayout.Y_AXIS);
         contentPanel.setLayout(boxLayout);
-
-        if (contentPanel.getBorder() == null) {
-            contentPanel.setBorder(BorderFactory.createEmptyBorder(IdeSizes.SMALL_IDENT, 0, 0, 0));
-        }
+        contentPanel.setBorder(BorderFactory.createEmptyBorder(0, IdeSizes.SMALL_IDENT, 0, 0));
     }
 
-    private void toggleExpansion() {
+    public void toggleExpansion() {
         isExpanded = !isExpanded;
         contentPanel.setVisible(isExpanded);
-        updateToggleButtonIcon();
+        //updateToggleButtonIcon();
         revalidate();
         repaint();
     }
