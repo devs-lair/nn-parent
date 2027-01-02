@@ -7,6 +7,7 @@ import devs.lair.idenn.ui.componets.bind.BindConversionException;
 import devs.lair.idenn.ui.componets.bind.Getter;
 import devs.lair.idenn.ui.componets.bind.Setter;
 import devs.lair.idenn.ui.componets.validate.ErrorTextHolder;
+import devs.lair.idenn.ui.componets.validate.ValueValidator;
 import devs.lair.idenn.utils.DocumentAdapter;
 import devs.lair.idenn.utils.ReflectionHelper;
 import devs.lair.nn.impl.beans.BindPropertyChangeEvent;
@@ -20,6 +21,8 @@ import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
 import java.awt.geom.Rectangle2D;
 import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.List;
 
 public abstract class BindTextField<T> extends JTextField implements BindComponent, ErrorTextHolder {
     public static final String NOT_SET = IdeStrings.Labels.NOT_SET;
@@ -30,6 +33,8 @@ public abstract class BindTextField<T> extends JTextField implements BindCompone
 
     protected boolean acceptNull = true;
     protected String errorText;
+
+    protected List<ValueValidator<T>> validators = new ArrayList<>();
 
     protected BindTextField(@Nullable Method getter, @Nullable Method setter, @NotNull Object object) {
         this(getter == null ? null : () -> ReflectionHelper.wrapToSilent(object, getter),
@@ -51,6 +56,10 @@ public abstract class BindTextField<T> extends JTextField implements BindCompone
                 T t = convertFromString(getText());
                 if (errorText != null) {
                     setErrorText(null);
+                }
+
+                if (!validators.isEmpty()) {
+                    validateValue(t);
                 }
 
                 if (setter != null) {
@@ -80,6 +89,15 @@ public abstract class BindTextField<T> extends JTextField implements BindCompone
         });
 
         addFocusListener(new RepaintFocusListener());
+    }
+
+    private void validateValue(T t) throws BindConversionException {
+        for (ValueValidator<T> validator :validators) {
+            String errorMessage = validator.validate(t);
+            if (errorMessage != null) {
+                throw new BindConversionException(errorMessage);
+            }
+        }
     }
 
     public boolean isNullAllow() {
@@ -132,6 +150,14 @@ public abstract class BindTextField<T> extends JTextField implements BindCompone
         this.errorText = errorText;
 
         firePropertyChange(ErrorTextHolder.ERROR_TEXT, oldErrorText, this.errorText);
+    }
+
+    public void addValidator(@NotNull ValueValidator<T> valueValidator) {
+        validators.add(valueValidator);
+    }
+
+    public List<ValueValidator<T>> getValidators() {
+        return validators;
     }
 
     @Override

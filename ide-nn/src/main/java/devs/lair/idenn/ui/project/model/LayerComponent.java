@@ -8,6 +8,8 @@ import devs.lair.idenn.ui.componets.bind.impl.BindExpandPanel;
 import devs.lair.idenn.ui.componets.bind.impl.BindLabel;
 import devs.lair.idenn.ui.componets.bind.impl.BindPanel;
 import devs.lair.idenn.ui.componets.toolbar.IdeComponentToolBar;
+import devs.lair.idenn.ui.dialogs.DtoDialog;
+import devs.lair.idenn.ui.project.model.dto.AddLayerDto;
 import devs.lair.idenn.utils.GridBagHelper;
 import devs.lair.nn.impl.beans.BindPropertyChangeEvent;
 import devs.lair.nn.impl.beans.ObservableBean;
@@ -102,7 +104,8 @@ public class LayerComponent extends BindExpandPanel {
             add(new IdeSimpleAction("Add layer", IdeIcons.getIcon(CoreUiFree.PLUS)) {
                 @Override
                 public void actionPerformed(ActionEvent e) {
-                    AddLayerDialog createNewLayerDialog = new AddLayerDialog();
+                    DtoDialog<AddLayerDto> createNewLayerDialog =
+                            new DtoDialog<>("Create New Layer", new AddLayerDto());
                     createNewLayerDialog.setVisible(true);
 
                     if (createNewLayerDialog.isCanceled()) {

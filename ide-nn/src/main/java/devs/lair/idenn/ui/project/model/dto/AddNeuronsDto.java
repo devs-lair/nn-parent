@@ -4,6 +4,7 @@ import devs.lair.idenn.ui.dialogs.ValidateDto;
 import devs.lair.nn.impl.annotations.UiBind;
 import devs.lair.nn.impl.annotations.UiBinds;
 import devs.lair.nn.impl.annotations.UiEnumExclude;
+import devs.lair.nn.impl.annotations.UiIntBounds;
 import devs.lair.nn.intefaces.abstracts.BaseNeuronParameters;
 import devs.lair.nn.intefaces.enums.NeuronType;
 import org.jetbrains.annotations.NotNull;
@@ -34,6 +35,7 @@ public class AddNeuronsDto extends BaseNeuronParameters implements ValidateDto {
         return neuronCount;
     }
 
+    @UiIntBounds(min = 1)
     public void setNeuronCount(int neuronCount) {
         this.neuronCount = neuronCount;
     }

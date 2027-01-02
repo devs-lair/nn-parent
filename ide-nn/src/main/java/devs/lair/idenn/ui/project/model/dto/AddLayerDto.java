@@ -1,8 +1,10 @@
 package devs.lair.idenn.ui.project.model.dto;
 
+import devs.lair.idenn.ui.dialogs.ValidateDto;
 import devs.lair.nn.impl.annotations.UiBind;
 import devs.lair.nn.impl.annotations.UiBinds;
 import devs.lair.nn.impl.annotations.UiEnumExclude;
+import devs.lair.nn.impl.annotations.UiIntBounds;
 import devs.lair.nn.impl.factory.LayerFactory;
 import devs.lair.nn.impl.factory.NeuronFactory;
 import devs.lair.nn.impl.model.layers.BasicLayer;
@@ -23,7 +25,7 @@ import org.jetbrains.annotations.NotNull;
         @UiBind(getterName = "getActivationFunction")}
 )
 
-public class AddLayerDto extends BaseNeuronParameters {
+public class AddLayerDto extends BaseNeuronParameters implements ValidateDto {
     private LayerType type = LayerType.DENSE;
     private NeuronType neuronType = NeuronType.SIMPLE;
     private int neuronCount = 1;
@@ -50,6 +52,7 @@ public class AddLayerDto extends BaseNeuronParameters {
         return neuronCount;
     }
 
+    @UiIntBounds(min = 1)
     public void setNeuronCount(int neuronCount) {
         this.neuronCount = neuronCount;
     }

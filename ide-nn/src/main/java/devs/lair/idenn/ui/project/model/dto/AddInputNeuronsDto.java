@@ -3,6 +3,7 @@ package devs.lair.idenn.ui.project.model.dto;
 import devs.lair.idenn.ui.dialogs.ValidateDto;
 import devs.lair.nn.impl.annotations.UiBind;
 import devs.lair.nn.impl.annotations.UiBinds;
+import devs.lair.nn.impl.annotations.UiIntBounds;
 import devs.lair.nn.intefaces.enums.NeuronType;
 
 @UiBinds(value = {
@@ -22,6 +23,7 @@ public class AddInputNeuronsDto implements ValidateDto {
         return neuronCount;
     }
 
+    @UiIntBounds(min = 1)
     public void setNeuronCount(int neuronCount) {
         this.neuronCount = neuronCount;
     }

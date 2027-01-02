@@ -9,6 +9,7 @@ import devs.lair.idenn.ui.project.model.dto.AddNeuronsDto;
 import javax.swing.*;
 import java.awt.*;
 
+@Deprecated
 public class AddNeuronsDialog extends IdeDialog<AddNeuronsDto> {
     private final AddNeuronsDto dto;
 

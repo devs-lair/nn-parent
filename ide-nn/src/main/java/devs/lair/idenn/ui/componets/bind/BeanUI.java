@@ -4,11 +4,13 @@ import devs.lair.idenn.ui.IdeSizes;
 import devs.lair.idenn.ui.IdeStrings;
 import devs.lair.idenn.ui.componets.bind.impl.*;
 import devs.lair.idenn.ui.componets.validate.ErrorWrapperPanel;
+import devs.lair.idenn.ui.componets.validate.ValueValidators;
 import devs.lair.idenn.utils.IdeStringUtils;
 import devs.lair.idenn.utils.ReflectionHelper;
 import devs.lair.nn.impl.annotations.UiBind;
 import devs.lair.nn.impl.annotations.UiBinds;
 import devs.lair.nn.impl.annotations.UiEnumExclude;
+import devs.lair.nn.impl.annotations.UiIntBounds;
 import devs.lair.nn.impl.beans.ObservableBean;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -160,6 +162,28 @@ public class BeanUI {
         BindIntTextField intTextField = new BindIntTextField(getter, setter, object);
         if (!nullable) {
             intTextField.forbidNull(0);
+        }
+
+
+        if (setter != null) {
+            UiIntBounds annotation = setter.getAnnotation(UiIntBounds.class);
+
+            if (annotation != null) {
+                int min = annotation.min();
+                int max = annotation.max();
+
+                if (min == Integer.MIN_VALUE && max == Integer.MAX_VALUE) {
+                    LOG.warn("Annotation @UiIntBounds has not min and max values");
+                }
+
+                if (min != Integer.MIN_VALUE) {
+                    intTextField.addValidator(ValueValidators.getMinIntValidator(min));
+                }
+
+                if (max != Integer.MAX_VALUE) {
+                    intTextField.addValidator(ValueValidators.getMaxIntValidator(max));
+                }
+            }
         }
 
         intTextField.setAcceptNegative(!onlyPositive);
