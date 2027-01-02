@@ -24,7 +24,7 @@ public class InputNeuron implements NeuronModel, Copyable<InputNeuron> {
 
     public InputNeuron() {
     }
-    
+
     public InputNeuron(@NotNull InputNeuron other) {
         this.holdHistory = other.isHoldHistory();
         this.layer = null;
@@ -66,15 +66,15 @@ public class InputNeuron implements NeuronModel, Copyable<InputNeuron> {
 
     @Override
     public void setParent(@Nullable LayerModel newParent) {
-        if (!(newParent instanceof InputLayer)) {
+        if (newParent != null && !(newParent instanceof InputLayer)) {
             throw new IllegalArgumentException("Input neurons can be added only in input layer");
         }
-        
+
         if (!Objects.equals(this.layer, newParent)) {
             LayerModel oldParent = layer;
             this.layer = newParent;
-            
-            if (newParent.indexOf(this) < 0) {
+
+            if (newParent != null && newParent.indexOf(this) < 0) {
                 newParent.addNeuron(this);
             }
 
@@ -83,7 +83,7 @@ public class InputNeuron implements NeuronModel, Copyable<InputNeuron> {
             }
         }
     }
-    
+
     @Override
     public @NotNull InputNeuron copy() {
         return new InputNeuron(this);

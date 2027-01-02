@@ -187,8 +187,6 @@ public class NetworkComponent extends BindPanel {
         return ideScrollPane;
     }
 
-
-
     private class NetworkToolbar extends IdeComponentToolBar {
 
         public NetworkToolbar(@NotNull JComponent ownerComponent) {

@@ -20,6 +20,8 @@ public interface LayerModel extends ChildOf<NetworkModel>, ParentFor<NeuronModel
 
     boolean removeNeuron(@NotNull NeuronModel neuron);
 
+    @NotNull NeuronModel removeNeuronAt(int index);
+
     default @NotNull List<@NotNull NeuronModel> getNeurons() {
         return getChildren();
     }

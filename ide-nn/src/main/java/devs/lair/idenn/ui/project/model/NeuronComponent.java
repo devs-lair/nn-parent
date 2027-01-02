@@ -38,12 +38,11 @@ public class NeuronComponent extends BindExpandPanel {
     private final NeuronModel neuron;
     private final NeuronToolbar neuronToolbar;
 
-    public NeuronComponent(@NotNull LayerModel layer, int neuronIndex) {
-        super(createLabel(layer, neuronIndex),
-                BeanUI.createFormForBean(layer.getNeuronAt(neuronIndex), false));
+    public NeuronComponent(@NotNull LayerModel layer, @NotNull NeuronModel neuron) {
+        super(createLabel(layer, neuron), BeanUI.createFormForBean(neuron, false));
         toggleExpansion();
 
-        this.neuron = layer.getNeuronAt(neuronIndex);
+        this.neuron = neuron;
         this.layer = layer;
         this.network = Objects.requireNonNull(layer.getParent(), "Layer without parent");
         this.neuronToolbar = new NeuronToolbar(this);
@@ -53,18 +52,22 @@ public class NeuronComponent extends BindExpandPanel {
                 IdeSizes.SMALL_IDENT, 0, 0));
     }
 
-    private static @NotNull BindLabel createLabel(@NotNull LayerModel layer, int neuronIndex) {
-        BindLabel bindLabel = new BindLabel(() -> fetchNeuronName(layer, neuronIndex));
+    private static @NotNull BindLabel createLabel(@NotNull LayerModel layer, @NotNull NeuronModel neuron) {
+        BindLabel bindLabel = new BindLabel(() -> fetchNeuronName(layer, neuron));
+        bindLabel.setName(LayerModel.FieldsName.NEURONS_COUNT);
         bindLabel.setName(LayerModel.FieldsName.NEURONS_ORDER);
         return bindLabel;
     }
 
-    private static String fetchNeuronName(@NotNull LayerModel layer, int neuronIndex) {
-        NeuronModel neuron = layer.getNeuronAt(neuronIndex);
+    private static String fetchNeuronName(@NotNull LayerModel layer, @NotNull NeuronModel neuron) {
         String typeLabel = neuron.getType().toString().toLowerCase();
         String capitalize = IdeStringUtils.capitalize(typeLabel);
+        if (neuron instanceof TransparentNeuron) {
+            return capitalize + " neuron #";
+        } else {
+            return capitalize + " neuron #" + (layer.indexOf(neuron) + 1);
+        }
 
-        return capitalize + " neuron #" + (neuronIndex + 1);
     }
 
     @Override
@@ -74,6 +77,10 @@ public class NeuronComponent extends BindExpandPanel {
         if (event instanceof StructureChangedEvent) {
             neuronToolbar.update();
         }
+    }
+
+    public void updateToolbar() {
+        neuronToolbar.update();
     }
 
     private class NeuronToolbar extends IdeComponentToolBar {
@@ -96,9 +103,9 @@ public class NeuronComponent extends BindExpandPanel {
                             return;
                         }
 
-                        int currentLayerIndex = layer.indexOf(neuron);
+                        int currentNeuronIndex = layer.indexOf(neuron);
                         AddInputNeuronsDto dto = dtoDialog.getResult();
-                        inputLayer.addNeuronsAt(currentLayerIndex, dto.getNeuronCount());
+                        inputLayer.addNeuronsAt(currentNeuronIndex, dto.getNeuronCount());
 
                         postEvent(e, "%d neurons was added".formatted(dto.getNeuronCount()));
                     }
@@ -111,7 +118,7 @@ public class NeuronComponent extends BindExpandPanel {
                             return;
                         }
 
-                        int currentLayerIndex = neuron instanceof TransparentNeuron ?
+                        int currentNeuronIndex = neuron instanceof TransparentNeuron ?
                                 getIndexByComponent() : layer.indexOf(neuron);
 
                         AddNeuronsDto dto = dtoDialog.getResult();
@@ -125,30 +132,73 @@ public class NeuronComponent extends BindExpandPanel {
                             neuronList.add(newNeuron);
                         }
 
-                        basicLayer.addNeuronsAt(currentLayerIndex + 1, neuronList);
+                        basicLayer.addNeuronsAt(currentNeuronIndex + 1, neuronList);
                         postEvent(e, "%d neurons was added".formatted(dto.getNeuronCount()));
                     }
                 }
+            });
 
-                private int getIndexByComponent() {
-                    Container parent = NeuronComponent.this.getParent();
+            add(new IdeSimpleAction("Remove neuron", IdeIcons.getIcon(CoreUiFree.MINUS)) {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    int indexByComponent = getIndexByComponent();
+                    layer.removeNeuronAt(indexByComponent);
+                    postEvent(e, "Neuron with index %d of '%s' was removed"
+                            .formatted(indexByComponent, layer.toString()));
+                }
+            });
 
-                    for (int i = 0; i < parent.getComponentCount(); i++) {
-                        Component component = parent.getComponent(i);
-                        if (component == NeuronComponent.this) {
-                            return i;
-                        }
+            add(new IdeSimpleAction("Move Up", IdeIcons.getIcon(CoreUiFree.DATA_TRANSFER_UP)) {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    if (layer instanceof BasicLayer basicLayer) {
+                        basicLayer.moveNeuronUp(getIndexByComponent());
                     }
-                    return -1;
+
+                    postEvent(e, "Neuron %s was moved".formatted(neuron.toString()));
+                }
+            });
+
+            add(new IdeSimpleAction("Move Down", IdeIcons.getIcon(CoreUiFree.DATA_TRANSFER_DOWN)) {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    if (layer instanceof BasicLayer basicLayer) {
+                        basicLayer.moveNeuronDown(getIndexByComponent());
+                    }
+
+                    postEvent(e, "Neuron %s was moved".formatted(neuron.toString()));
                 }
             });
         }
 
+        private int getIndexByComponent() {
+            Container parent = NeuronComponent.this.getParent();
+
+            for (int i = 0; i < parent.getComponentCount(); i++) {
+                Component component = parent.getComponent(i);
+                if (component == NeuronComponent.this) {
+                    return i;
+                }
+            }
+            return -1;
+        }
+
         public void update() {
-//            getComponent(0).setVisible(canAddLayer());
-//            getComponent(1).setVisible(canRemoveLayer());
-//            getComponent(2).setVisible(canMoveUp());
-//            getComponent(3).setVisible(canMoveDown());
+            getComponent(1).setVisible(canRemoveLayer());
+            getComponent(2).setVisible(canMoveUp());
+            getComponent(3).setVisible(canMoveDown());
+        }
+
+        private boolean canMoveUp() {
+            return layer instanceof BasicLayer && getIndexByComponent() > 0;
+        }
+
+        private boolean canRemoveLayer() {
+            return layer.getNeuronsCount() > 1;
+        }
+
+        private boolean canMoveDown() {
+            return layer instanceof BasicLayer && getIndexByComponent() < layer.getNeuronsCount() - 1;
         }
     }
 }

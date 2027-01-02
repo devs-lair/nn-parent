@@ -10,6 +10,7 @@ import devs.lair.nn.intefaces.enums.ActivationFunction;
 import devs.lair.nn.intefaces.enums.LayerType;
 import devs.lair.nn.intefaces.enums.NeuronType;
 import devs.lair.nn.intefaces.enums.WeightInitStrategy;
+import devs.lair.nn.intefaces.model.LayerModel;
 import devs.lair.nn.intefaces.model.NeuronModel;
 import devs.lair.nn.intefaces.model.NeuronParameters;
 import devs.lair.nn.intefaces.model.NeuronParametersHolder;
@@ -110,6 +111,46 @@ public class BasicLayer extends AbstractLayerModel implements NeuronParametersHo
         }
         return removed;
     }
+
+    @Override
+    public @NotNull NeuronModel removeNeuronAt(int index) {
+        NeuronModel neuronModel = super.removeNeuronAt(index);
+        changeSupport.firePropertyChange(new ChildRemovedEvent(this, index)
+                .addDependField(LayerModel.FieldsName.NEURONS_ORDER));
+        return neuronModel;
+    }
+
+    public void moveNeuronUp(int indexOf) {
+        if (indexOf > getNeuronsCount() - 1) {
+            throw new IndexOutOfBoundsException("Index is big, max index = " + (getNeuronsCount() - 1));
+        }
+
+        if (indexOf <= 0) {
+            throw new IllegalArgumentException("Can not move this neuron up");
+        }
+
+        NeuronModel neuronAt = getNeuronAt(indexOf);
+        super.removeNeuronAt(indexOf);
+        super.addNeuronAt(indexOf - 1, neuronAt);
+
+        changeSupport.firePropertyChange(
+                new ChildMovedEvent(this, indexOf, indexOf - 1)
+                        .addDependField(LayerModel.FieldsName.NEURONS_ORDER));
+    }
+
+    public void moveNeuronDown(int indexOf) {
+        if (indexOf < 0 || (indexOf > getNeuronsCount() - 1)) {
+            throw new IllegalArgumentException("Wrong component index");
+        }
+
+        NeuronModel neuronAt = getNeuronAt(indexOf);
+        super.removeNeuronAt(indexOf);
+        super.addNeuronAt(indexOf + 1, neuronAt);
+        changeSupport.firePropertyChange(
+                new ChildMovedEvent(this, indexOf, indexOf + 1)
+                        .addDependField(LayerModel.FieldsName.NEURONS_ORDER));
+    }
+
 
     @Override
     public @NotNull NeuronParameters getNeuronParameters() {

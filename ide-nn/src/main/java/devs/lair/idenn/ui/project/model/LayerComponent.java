@@ -11,20 +11,20 @@ import devs.lair.idenn.ui.componets.toolbar.IdeComponentToolBar;
 import devs.lair.idenn.ui.dialogs.DtoDialog;
 import devs.lair.idenn.ui.project.model.dto.AddLayerDto;
 import devs.lair.idenn.utils.GridBagHelper;
-import devs.lair.nn.impl.beans.BindPropertyChangeEvent;
-import devs.lair.nn.impl.beans.ObservableBean;
-import devs.lair.nn.impl.beans.StructureChangedEvent;
+import devs.lair.nn.impl.beans.*;
 import devs.lair.nn.impl.model.layers.InputLayer;
 import devs.lair.nn.impl.model.layers.OutputLayer;
 import devs.lair.nn.impl.model.network.MultiLayerNetwork;
 import devs.lair.nn.intefaces.model.LayerModel;
 import devs.lair.nn.intefaces.model.NetworkModel;
+import devs.lair.nn.intefaces.model.NeuronModel;
 import org.jetbrains.annotations.NotNull;
 import org.kordamp.ikonli.coreui.CoreUiFree;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.util.List;
 import java.util.Objects;
 
 public class LayerComponent extends BindExpandPanel {
@@ -56,8 +56,14 @@ public class LayerComponent extends BindExpandPanel {
 
     private void addNeurons() {
         GridBagConstraints formConstrains = GridBagHelper.createFormConstrains();
-        for (int i = 0; i < layer.getNeuronsCount(); i++) {
-            neuronPanel.add(new NeuronComponent(layer, i), formConstrains);
+        for (NeuronModel neuron : layer.getNeurons()) {
+            NeuronComponent neuronComponent = new NeuronComponent(layer, neuron);
+            neuronPanel.add(neuronComponent, formConstrains);
+            
+            //after add need toggle update toolbar, because transparent neurons
+            //do not have index in parent
+            neuronComponent.updateToolbar();
+
             formConstrains.gridy++;
         }
     }
@@ -92,6 +98,96 @@ public class LayerComponent extends BindExpandPanel {
         if (event instanceof StructureChangedEvent) {
             layerToolbar.update();
         }
+    }
+
+    @Override
+    public void onChildListAdded(@NotNull ChildListAddedEvent event) {
+        int index = event.getIndex();
+        List<?> addedChildren = event.getAddedChildren();
+
+        GridBagConstraints bagConstrains = GridBagHelper.createFormConstrains();
+        bagConstrains.gridy = index;
+        int added = 0;
+        for (Object addedChild : addedChildren) {
+            if (addedChild instanceof NeuronModel neuron) {
+                NeuronComponent neuronComponent = new NeuronComponent(layer, neuron);
+                neuronPanel.add(neuronComponent, bagConstrains, index);
+                added++;
+                index++;
+                bagConstrains.gridy++;
+            }
+        }
+
+        GridBagLayout layout = (GridBagLayout) neuronPanel.getLayout();
+        for (int i = index; i < neuronPanel.getComponentCount(); i++) {
+            Component componentAt = neuronPanel.getComponent(i);
+            GridBagConstraints constraints = layout.getConstraints(componentAt);
+            constraints.gridy = constraints.gridy + added;
+            layout.setConstraints(componentAt, constraints);
+        }
+    }
+
+    @Override
+    public void onChildRemoved(@NotNull ChildRemovedEvent childRemovedEvent) {
+        int index = childRemovedEvent.getIndex();
+        neuronPanel.remove(index);
+        GridBagLayout layout = (GridBagLayout) neuronPanel.getLayout();
+
+        for (int i = index; i < neuronPanel.getComponentCount() - 1; i++) {
+            Component componentAt = neuronPanel.getComponent(i);
+            GridBagConstraints constraints = layout.getConstraints(componentAt);
+            constraints.gridy--;
+            layout.setConstraints(componentAt, constraints);
+        }
+    }
+
+    @Override
+    public void onChildMoved(@NotNull ChildMovedEvent childMovedEvent) {
+        int fromIndex = childMovedEvent.getFromIndex();
+        int toIndex = childMovedEvent.getToIndex();
+
+        if (fromIndex < toIndex) {
+            moveLayerDown(fromIndex, toIndex);
+        } else {
+            moveLayerUp(fromIndex, toIndex);
+        }
+    }
+
+    //TODO : can be combine to one method and move more then 1 position (DnD implements)
+    public void moveLayerUp(int fromIndex, int toIndex) {
+        GridBagLayout layout = (GridBagLayout) neuronPanel.getLayout();
+
+        Component component = neuronPanel.getComponent(fromIndex);
+        GridBagConstraints targetConstrains = layout.getConstraints(component);
+        targetConstrains.gridy--;
+
+        Component before = neuronPanel.getComponent(fromIndex - 1);
+        GridBagConstraints beforeConstrains = layout.getConstraints(before);
+        beforeConstrains.gridy++;
+
+        neuronPanel.remove(component);
+        neuronPanel.remove(before);
+
+        neuronPanel.add(component, targetConstrains, fromIndex - 1);
+        neuronPanel.add(before, beforeConstrains, fromIndex);
+    }
+
+    public void moveLayerDown(int fromIndex, int toIndex) {
+        GridBagLayout layout = (GridBagLayout) neuronPanel.getLayout();
+
+        Component component = neuronPanel.getComponent(fromIndex);
+        GridBagConstraints targetConstrains = layout.getConstraints(component);
+        targetConstrains.gridy++;
+
+        Component after = neuronPanel.getComponent(fromIndex + 1);
+        GridBagConstraints afterConstrains = layout.getConstraints(after);
+        afterConstrains.gridy--;
+
+        neuronPanel.remove(component);
+        neuronPanel.remove(after);
+
+        neuronPanel.add(after, afterConstrains, fromIndex);
+        neuronPanel.add(component, targetConstrains, fromIndex + 1);
     }
 
     private class LayerToolbar extends IdeComponentToolBar {
